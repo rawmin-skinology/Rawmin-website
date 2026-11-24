@@ -176,27 +176,58 @@ export default function InquiryModal() {
                     </p>
                   </div>
 
-                  <div className="bg-[#EDF8F9] border border-[#B2E8EB] rounded-2xl p-4 max-w-md mx-auto text-left space-y-2 text-xs text-[#16393C]">
+                  <div className="bg-[#EDF8F9] border border-[#B2E8EB] rounded-2xl p-4 max-w-md mx-auto text-left space-y-2.5 text-xs text-[#16393C]">
                     <p className="font-semibold text-[#136B75] uppercase tracking-wider text-[11px]">
                       Immediate Contact Options:
                     </p>
-                    <div className="flex flex-wrap gap-4 pt-1">
-                      <a
-                        href={`tel:${SITE.phone.replace(/[^0-9+]/g, "")}`}
-                        className="inline-flex items-center gap-1.5 text-[#187580] font-semibold hover:underline"
-                      >
-                        <Phone className="w-3.5 h-3.5" />
-                        <span>{SITE.phone}</span>
-                      </a>
-                      <a
-                        href={`https://wa.me/${SITE.whatsappNumber}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#187580] font-semibold hover:underline"
-                      >
-                        <MessageSquare className="w-3.5 h-3.5" />
-                        <span>WhatsApp Chat</span>
-                      </a>
+                    <div className="space-y-1.5 pt-0.5">
+                      {/* Number 1: 93114 22855 */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-white border border-[#B2E8EB]/70">
+                        <span className="font-bold text-[#144246] text-xs">+91 93114 22855</span>
+                        <div className="flex items-center gap-2">
+                          <a
+                            href="tel:+919311422855"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#136B75] hover:text-[#2CB6C4] underline"
+                          >
+                            <Phone className="w-3 h-3 text-[#2CB6C4]" />
+                            <span>Call</span>
+                          </a>
+                          <span className="text-gray-300">|</span>
+                          <a
+                            href="https://wa.me/919311422855"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E7E34] hover:text-[#25D366] underline"
+                          >
+                            <MessageSquare className="w-3 h-3 text-[#25D366]" />
+                            <span>WhatsApp</span>
+                          </a>
+                        </div>
+                      </div>
+
+                      {/* Number 2: 99103 93383 */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-white border border-[#B2E8EB]/70">
+                        <span className="font-bold text-[#144246] text-xs">+91 99103 93383</span>
+                        <div className="flex items-center gap-2">
+                          <a
+                            href="tel:+919910393383"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#136B75] hover:text-[#2CB6C4] underline"
+                          >
+                            <Phone className="w-3 h-3 text-[#2CB6C4]" />
+                            <span>Call</span>
+                          </a>
+                          <span className="text-gray-300">|</span>
+                          <a
+                            href="https://wa.me/919910393383"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1E7E34] hover:text-[#25D366] underline"
+                          >
+                            <MessageSquare className="w-3 h-3 text-[#25D366]" />
+                            <span>WhatsApp</span>
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </div>
 

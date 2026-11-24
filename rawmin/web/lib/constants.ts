@@ -1,4 +1,4 @@
-﻿import { IMAGES } from "./images";
+import { IMAGES } from "./images";
 
 export const CERTIFICATE_LINKS = {
   gmp: "/certificates/gmp.pdf",
@@ -21,12 +21,18 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rawminskinology.com",
   email: "info@rawminskinology.com",
   secondaryEmail: "info@romanstechnology.com",
-  phone: "+91 99103 93383",
-  secondaryPhone: "+91 93114 22855",
-  additionalPhone: "+91 93114 22855",
-  whatsapp: "+91 99103 93383",
-  whatsappNumber: "919910393383",
-  address: "2, Site No. 2, Plot No. NH-19, Block A, DLF Industrial Area, Sector 32, Faridabad, Haryana 121003",
+  phone: "+91 93114 22855",
+  secondaryPhone: "+91 99103 93383",
+  additionalPhone: "+91 99103 93383",
+  phone1: "+91 93114 22855",
+  phone2: "+91 99103 93383",
+  phone1Tel: "tel:+919311422855",
+  phone2Tel: "tel:+919910393383",
+  phone1Wa: "https://wa.me/919311422855",
+  phone2Wa: "https://wa.me/919910393383",
+  whatsapp: "+91 93114 22855",
+  whatsappNumber: "919311422855",
+  address: "Plot No. 2, Site No. 2, 14/3, Sector-31, Mathura Road, Faridabad, Haryana, India – 121003",
   logoSrc: IMAGES.brand.logo,
   logoOfficialSrc: IMAGES.brand.logoOfficial,
   logoAlt: "RAWMIN SKINOLOGY: Min it to Win it",

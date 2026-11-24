@@ -23,7 +23,6 @@ const CLIENT_BRANDS = [
   { id: "121-glam", name: "#121-GLAM", logo: IMAGES.brands.glam121 },
   { id: "purearth", name: "Pūrearth", logo: IMAGES.brands.purearth },
   { id: "gnv-commodities", name: "GNV Commodities", logo: IMAGES.brands.gnvCommodities },
-  { id: "loreal", name: "L’Oréal Paris", logo: IMAGES.brands.loreal },
 ];
 
 export default function TopClientsMarquee() {

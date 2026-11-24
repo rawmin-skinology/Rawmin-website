@@ -166,7 +166,7 @@ export default function ContactPage() {
                 <div className="space-y-3 pt-1 border-t border-[#B2E8EB]/60">
                   <p className="text-sm text-[#2C5256] leading-relaxed">
                     <strong className="text-[#144246] font-semibold">Address:</strong><br />
-                    2, Site No. 2, Plot No. NH-19, Block A, DLF Industrial Area, Sector 32, Faridabad, Haryana 121003, India
+                    Plot No. 2, Site No. 2, 14/3, Sector-31, Mathura Road, Faridabad, Haryana, India – 121003
                   </p>
 
                   <div className="text-xs text-[#2C5256] space-y-2 pt-1">
@@ -192,6 +192,30 @@ export default function ContactPage() {
                   <p className="text-xs text-[#2C5256] leading-relaxed">
                     Facility tours, formulation review sessions and quality audits are welcome by prior appointment to maintain GMP cleanroom standards.
                   </p>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-white border border-[#B2E8EB] space-y-2">
+                  <p className="text-xs font-bold text-[#144246] uppercase tracking-wider">
+                    Direct Contact Lines (Call &amp; WhatsApp)
+                  </p>
+                  <div className="space-y-1.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="font-semibold text-[#144246]">+91 93114 22855</span>
+                      <div className="flex items-center gap-2">
+                        <a href="tel:+919311422855" className="text-[#136B75] hover:text-[#2CB6C4] underline font-medium">Call</a>
+                        <span className="text-gray-300">|</span>
+                        <a href="https://wa.me/919311422855" target="_blank" rel="noopener noreferrer" className="text-[#1E7E34] hover:text-[#25D366] underline font-medium">WhatsApp</a>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="font-semibold text-[#144246]">+91 99103 93383</span>
+                      <div className="flex items-center gap-2">
+                        <a href="tel:+919910393383" className="text-[#136B75] hover:text-[#2CB6C4] underline font-medium">Call</a>
+                        <span className="text-gray-300">|</span>
+                        <a href="https://wa.me/919910393383" target="_blank" rel="noopener noreferrer" className="text-[#1E7E34] hover:text-[#25D366] underline font-medium">WhatsApp</a>
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">

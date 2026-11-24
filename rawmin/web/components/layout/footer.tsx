@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { SITE } from "@/lib/constants";
@@ -42,12 +42,36 @@ export default function Footer() {
                   {SITE.email}
                 </a>
               </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#187580] shrink-0" />
-                <div className="flex items-center gap-2 font-medium">
-                  <a href="tel:+919910393383" className="hover:text-[#2CB6C4] transition-colors">+91 99103 93383</a>
-                  <span>,</span>
-                  <a href="tel:+919311422855" className="hover:text-[#2CB6C4] transition-colors">+91 93114 22855</a>
+              <div className="space-y-1.5 pt-1 text-xs text-[#274F54]">
+                <div className="flex items-start gap-2">
+                  <Phone className="w-4 h-4 text-[#187580] shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    {/* Number 1: 93114 22855 */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-semibold text-[#144246]">+91 93114 22855</span>
+                      <span className="text-[10px] text-[#187580]/50">•</span>
+                      <a href="tel:+919311422855" className="text-[#136B75] hover:text-[#2CB6C4] underline font-medium">
+                        Call
+                      </a>
+                      <span className="text-[10px] text-[#187580]/50">|</span>
+                      <a href="https://wa.me/919311422855" target="_blank" rel="noopener noreferrer" className="text-[#1E7E34] hover:text-[#25D366] underline font-medium">
+                        WhatsApp
+                      </a>
+                    </div>
+
+                    {/* Number 2: 99103 93383 */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-semibold text-[#144246]">+91 99103 93383</span>
+                      <span className="text-[10px] text-[#187580]/50">•</span>
+                      <a href="tel:+919910393383" className="text-[#136B75] hover:text-[#2CB6C4] underline font-medium">
+                        Call
+                      </a>
+                      <span className="text-[10px] text-[#187580]/50">|</span>
+                      <a href="https://wa.me/919910393383" target="_blank" rel="noopener noreferrer" className="text-[#1E7E34] hover:text-[#25D366] underline font-medium">
+                        WhatsApp
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

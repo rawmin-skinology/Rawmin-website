@@ -28,25 +28,43 @@ export default function ServicesPage() {
   return (
     <div className="w-full">
       {/* 01. Opening Section */}
-      <section className="py-20 sm:py-24 bg-[#FBF9F5] text-[#121614] border-b border-[#121614]/10">
+      <section className="py-16 sm:py-20 lg:py-24 bg-[#FBF9F5] text-[#121614] border-b border-[#121614]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#144246] leading-[1.1]">
-              Formulation, Packaging and Manufacturing Services
-            </h1>
-            <p className="text-base sm:text-lg text-[#2C5256] leading-relaxed font-normal">
-              From ready formulations to fully custom products, Rawmin Skinology supports beauty and personal-care brands across product development and manufacturing.
-            </p>
-            <p className="text-sm sm:text-base text-[#2C5256]/80 leading-relaxed font-normal">
-              Our services combine formulation support, ingredient sourcing, packaging assistance, quality processes and manufacturing to take brands from product brief to market-ready production.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 bg-[#2CB6C4] hover:bg-[#239DAA] text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all shadow-md active:scale-95 apple-press"
-              >
-                <span>Start a Conversation →</span>
-              </Link>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Content */}
+            <div className="lg:col-span-6 space-y-5">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#144246] leading-[1.1]">
+                Formulation, Packaging and Manufacturing Services
+              </h1>
+              <p className="text-base sm:text-lg text-[#2C5256] leading-relaxed font-normal">
+                From ready formulations to fully custom products, Rawmin Skinology supports beauty and personal-care brands across product development and manufacturing.
+              </p>
+              <p className="text-sm sm:text-base text-[#2C5256]/80 leading-relaxed font-normal">
+                Our services combine formulation support, ingredient sourcing, packaging assistance, quality processes and manufacturing to take brands from product brief to market-ready production.
+              </p>
+              <div className="pt-2">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 bg-[#2CB6C4] hover:bg-[#239DAA] text-white px-7 py-3.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all shadow-md active:scale-95 apple-press"
+                >
+                  <span>Start a Conversation →</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Visual: Approved Original Asset (Formulation, Packaging & Manufacturing) */}
+            <div className="lg:col-span-6">
+              <div className="relative w-full aspect-[16/9] rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-[#B2E8EB] bg-[#F5F2EB] group" data-reveal="image">
+                <Image
+                  src="/images/services/services-hero-official.jpg"
+                  alt="Formulation, Packaging and Manufacturing Services at RAWMIN Skinology"
+                  fill
+                  priority
+                  unoptimized
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-center w-full h-full group-hover:scale-[1.015] transition-transform duration-700 ease-out"
+                />
+              </div>
             </div>
           </div>
         </div>

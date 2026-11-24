@@ -59,16 +59,16 @@ const MANUFACTURING_STAGES: ManufacturingStage[] = [
 ];
 
 export default function HorizontalManufacturingJourney() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const lineRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const section = sectionRef.current;
+    const container = containerRef.current;
     const track = trackRef.current;
-    if (!section || !track) return;
+    if (!container || !track) return;
 
     const ctx = gsap.context(() => {
       // Calculate total horizontal travel dynamically
@@ -76,17 +76,13 @@ export default function HorizontalManufacturingJourney() {
         return -(track.scrollWidth - window.innerWidth + (window.innerWidth < 640 ? 40 : 100));
       };
 
-      const scrollDistance = Math.max(track.scrollWidth - window.innerWidth + 500, 2400);
-
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: section,
-          pin: true,
-          scrub: 1,
+          trigger: container,
           start: "top top",
-          end: () => `+=${scrollDistance}`,
+          end: "bottom bottom",
+          scrub: 1,
           invalidateOnRefresh: true,
-          anticipatePin: 1,
         },
       });
 
@@ -126,7 +122,7 @@ export default function HorizontalManufacturingJourney() {
           segmentStart
         );
       });
-    }, section);
+    }, container);
 
     // Refresh measurements once layout stabilizes
     const refreshTimer = setTimeout(() => {
@@ -141,14 +137,15 @@ export default function HorizontalManufacturingJourney() {
 
   return (
     <section
-      ref={sectionRef}
+      ref={containerRef}
       id="manufacturing-journey"
       data-no-reveal="true"
-      className="relative w-full bg-[#FBF9F5] text-[#121614] overflow-hidden select-none border-b border-[#2E5A44]/15"
+      className="relative w-full bg-[#FBF9F5] text-[#121614] border-b border-[#2E5A44]/15"
+      style={{ height: "260vh" }}
       aria-label="From Formula to Finished Goods Manufacturing Journey"
     >
-      {/* Pinned Viewport Container - Height budget guarantees text is never cut off */}
-      <div className="w-full h-screen min-h-[660px] max-h-[960px] flex flex-col justify-between py-6 sm:py-8 lg:py-10">
+      {/* Sticky Viewport Container: Pure CSS sticky prevents any header-level leakage across routes or top-of-homepage flashing */}
+      <div className="sticky top-0 w-full h-screen min-h-[660px] max-h-[960px] flex flex-col justify-between py-6 sm:py-8 lg:py-10 overflow-hidden select-none">
         
         {/* Section Header */}
         <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 shrink-0">

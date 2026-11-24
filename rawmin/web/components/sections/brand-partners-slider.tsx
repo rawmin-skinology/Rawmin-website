@@ -33,21 +33,20 @@ const ALL_BRANDS: BrandPartner[] = [
   { id: "skinceutics", name: "Skin Ceutics", category: "Dermatological", logo: IMAGES.brands.skinceutics },
   { id: "seranyx", name: "Seranyx", category: "Clinical Beauty", logo: IMAGES.brands.seranyx },
 
-  // Slide 3 (7 brands)
+  // Slide 3 (6 brands)
   { id: "skindulge", name: "Skindulge", category: "Facial Care", logo: IMAGES.brands.skindulge },
   { id: "perr-cherry", name: "Perr Cherry", category: "Specialty Beauty", logo: IMAGES.brands.perrCherry },
   { id: "womenhood", name: "Womenhood", category: "Intimate & Body", logo: IMAGES.brands.womenhood },
   { id: "121-glam", name: "#121-GLAM", category: "Cosmetics & Glamour", logo: IMAGES.brands.glam121 },
   { id: "purearth", name: "Pūrearth", category: "Conscious Wellness", logo: IMAGES.brands.purearth },
   { id: "gnv-commodities", name: "GNV Commodities", category: "Raw Material & Trade", logo: IMAGES.brands.gnvCommodities },
-  { id: "loreal", name: "L’Oréal Paris", category: "Global Benchmark", logo: IMAGES.brands.loreal },
 ];
 
-// 3 slides partitioning all 19 brands
+// 3 slides partitioning all 18 brands
 const SLIDES: BrandPartner[][] = [
   ALL_BRANDS.slice(0, 6),
   ALL_BRANDS.slice(6, 12),
-  ALL_BRANDS.slice(12, 19),
+  ALL_BRANDS.slice(12, 18),
 ];
 
 export default function BrandPartnersSlider() {
@@ -98,7 +97,7 @@ export default function BrandPartnersSlider() {
             className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2CB6C4]/20 border border-[#2CB6C4]/40 text-[#8DE3E8] text-xs font-semibold uppercase tracking-widest mb-3 shadow-2xs"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#FFE89E]" />
-            <span>19 Verified Brand Partners</span>
+            <span>18 Verified Brand Partners</span>
           </motion.div>
 
           <motion.h2

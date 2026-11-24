@@ -147,7 +147,6 @@ export const clientBrands = [
   { id: "121-glam", name: "#121-Glam", category: "Cosmetics", logo: IMAGES.brands.glam121, theme: "light" },
   { id: "purearth", name: "Pūrearth", category: "Conscious Wellness", logo: IMAGES.brands.purearth, theme: "light" },
   { id: "gnv", name: "GNV Commodities", category: "Raw Material & Trade Partner", logo: IMAGES.brands.gnvCommodities, theme: "light" },
-  { id: "loreal", name: "L’Oréal Paris", category: "Global Benchmark Brand", logo: IMAGES.brands.loreal, theme: "light" },
 ];
 
 export const clientBrandPartners = [
@@ -169,7 +168,6 @@ export const clientBrandPartners = [
   { name: "#121-Glam", category: "Cosmetics" },
   { name: "Purearth", category: "Conscious Wellness" },
   { name: "GNV Commodities", category: "Strategic Partner" },
-  { name: "L’Oréal Paris", category: "Global Standard" },
 ];
 
 export const companyFaqs = [

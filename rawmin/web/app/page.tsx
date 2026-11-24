@@ -8,8 +8,6 @@ import InquiryForm from "@/components/InquiryForm";
 import ScrollFlipSection from "@/components/sections/scroll-flip-section";
 import BrandPartnersSlider from "@/components/sections/brand-partners-slider";
 import ExploreOurJourney from "@/components/sections/explore-our-journey";
-import ManufacturingScroll from "@/components/ManufacturingScroll";
-import ManufacturingTimeline, { TimelineStep } from "@/components/timeline/ManufacturingTimeline";
 import HorizontalManufacturingJourney from "@/components/sections/horizontal-manufacturing-journey";
 import { IMAGES } from "@/lib/images";
 import { SITE } from "@/lib/constants";
@@ -125,69 +123,6 @@ const whyPoints = [
     step: "06",
     title: "End-to-End Support",
     desc: "From formulation and sampling to packaging, production, QA and dispatch.",
-  },
-];
-
-const homeTimelineSteps: TimelineStep[] = [
-  {
-    id: "01",
-    title: "Ingredients",
-    tagline: "01 — Raw Materials & Actives",
-    description: "Sourcing quality-certified cosmetic raw materials, active ingredients, and botanical extracts under strict incoming quality checks.",
-    image: "/images/home-20-ingredients.jpg",
-    points: [
-      "Verified raw material sourcing & supplier certification",
-      "Active ingredient purity checks & batch traceability",
-      "Climate-controlled storage before production",
-    ],
-  },
-  {
-    id: "02",
-    title: "R&D",
-    tagline: "02 — Bench Chemistry & Emulsion Science",
-    description: "Our dedicated technical team researches, develops and optimizes formulas tailored to your target benefits, skin feel, and stability requirements.",
-    image: "/images/home-21-rnd.jpg",
-    points: [
-      "Custom formulation & base optimization",
-      "High-shear emulsification and texture crafting",
-      "pH, viscosity, and sensory evaluation",
-    ],
-  },
-  {
-    id: "03",
-    title: "Formulation",
-    tagline: "03 — Precision Compounding & Homogenisation",
-    description: "Controlled compounding and high-shear homogenisation in sanitary stainless-steel vessels under strict batch manufacturing records.",
-    image: "/images/services/process-step3-formulation.png",
-    points: [
-      "Sanitary jacketed stainless-steel compounding tanks",
-      "Controlled cleanrooms operating under GMP & ISO standards",
-      "Documented batch manufacturing records (BMR)",
-    ],
-  },
-  {
-    id: "04",
-    title: "Testing",
-    tagline: "04 — Analytical & Quality Validation",
-    description: "Rigorous analytical, physical, microbiological and stability testing to verify safety, shelf-life and regulatory compliance.",
-    image: "/images/home-22-testing.jpg",
-    points: [
-      "Microbiological purity & preservative efficacy testing",
-      "Accelerated thermal and physical stability checks",
-      "Certificate of Analysis (COA) and MSDS documentation",
-    ],
-  },
-  {
-    id: "05",
-    title: "Sampling",
-    tagline: "05 — Prototype Evaluation & Brand Approval",
-    description: "Production-grade samples prepared for brand evaluation, sensory testing and final formulation sign-off before full-scale commercial manufacturing.",
-    image: "/images/services/process-step4-sampling.png",
-    points: [
-      "Prototype sample evaluation by brand team",
-      "Refinement based on sensory and skin feel feedback",
-      "Final brand sign-off before commercial batch scheduling",
-    ],
   },
 ];
 
@@ -643,34 +578,50 @@ export default function HomePage() {
                     {SITE.email}
                   </a>
                 </div>
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-[#136B75] font-bold mb-1">Phone</p>
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-sm">
-                    <a
-                      href="tel:+919910393383"
-                      className="text-[#16393C] font-bold hover:text-[#2CB6C4] transition-colors min-h-[36px] inline-flex items-center gap-1.5"
-                    >
-                      <span>+91 99103 93383</span>
-                    </a>
-                    <span className="hidden sm:inline text-[#AEE6EA]">|</span>
+                <div className="space-y-3">
+                  <p className="text-xs uppercase tracking-wider text-[#136B75] font-bold">Phone &amp; WhatsApp</p>
+                  
+                  {/* Number 1: 93114 22855 */}
+                  <div className="flex flex-wrap items-center gap-2.5 text-sm">
+                    <span className="text-[#16393C] font-bold">+91 93114 22855</span>
                     <a
                       href="tel:+919311422855"
-                      className="text-[#16393C] font-bold hover:text-[#2CB6C4] transition-colors min-h-[36px] inline-flex items-center gap-1.5"
+                      className="px-2.5 py-0.5 rounded-full bg-white/80 hover:bg-[#2CB6C4] hover:text-white text-[#144246] border border-[#B2E8EB] text-xs font-semibold transition shadow-2xs"
+                      aria-label="Call +91 93114 22855"
                     >
-                      <span>+91 93114 22855</span>
+                      Call
+                    </a>
+                    <a
+                      href="https://wa.me/919311422855"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-0.5 rounded-full bg-[#25D366]/15 hover:bg-[#25D366] hover:text-white text-[#1E7E34] border border-[#25D366]/40 text-xs font-semibold transition shadow-2xs"
+                      aria-label="WhatsApp +91 93114 22855"
+                    >
+                      WhatsApp
                     </a>
                   </div>
-                </div>
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-[#136B75] font-bold mb-0.5">WhatsApp</p>
-                  <a
-                    href={`https://wa.me/${SITE.whatsappNumber}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[#16393C] font-bold hover:text-[#2CB6C4] transition-colors min-h-[44px] inline-flex items-center"
-                  >
-                    {SITE.whatsapp}
-                  </a>
+
+                  {/* Number 2: 99103 93383 */}
+                  <div className="flex flex-wrap items-center gap-2.5 text-sm">
+                    <span className="text-[#16393C] font-bold">+91 99103 93383</span>
+                    <a
+                      href="tel:+919910393383"
+                      className="px-2.5 py-0.5 rounded-full bg-white/80 hover:bg-[#2CB6C4] hover:text-white text-[#144246] border border-[#B2E8EB] text-xs font-semibold transition shadow-2xs"
+                      aria-label="Call +91 99103 93383"
+                    >
+                      Call
+                    </a>
+                    <a
+                      href="https://wa.me/919910393383"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-0.5 rounded-full bg-[#25D366]/15 hover:bg-[#25D366] hover:text-white text-[#1E7E34] border border-[#25D366]/40 text-xs font-semibold transition shadow-2xs"
+                      aria-label="WhatsApp +91 99103 93383"
+                    >
+                      WhatsApp
+                    </a>
+                  </div>
                 </div>
                 <div>
                   <p className="text-xs uppercase tracking-wider text-[#136B75] font-bold mb-0.5">Location</p>

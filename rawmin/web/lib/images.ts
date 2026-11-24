@@ -192,7 +192,6 @@ export const IMAGES = {
     glam121: "/images/brands/121-glam.png",
     purearth: "/images/brands/purearth.png",
     gnvCommodities: "/images/brands/gnv-commodities.png",
-    loreal: "/images/brands/loreal.svg",
   },
 } as const;
 
