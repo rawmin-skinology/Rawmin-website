@@ -1,7 +1,21 @@
 node_modules/
 .next/
+dist/
+build/
 .env
-.env.local
-__pycache__/
-*.pyc
-.venv/
+.env.*
+!.env.example
+!.env.sample
+
+# Database and customer backups
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.jsonl
+data/*.db
+data/*.jsonl
+data/backup_*
+web/data/*.db
+web/data/*.jsonl
+web/data/backup_*

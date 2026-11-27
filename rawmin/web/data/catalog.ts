@@ -1,4 +1,4 @@
-import { IMAGES } from "@/lib/images";
+﻿import { IMAGES } from "@/lib/images";
 
 /**
  * RAWMIN Skinology: Product Catalog & Manufacturing Capabilities

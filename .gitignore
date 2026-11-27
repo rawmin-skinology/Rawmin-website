@@ -6,3 +6,26 @@ build/
 .env.*
 !.env.example
 !.env.sample
+
+# Database and customer backups
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.jsonl
+data/*.db
+data/*.jsonl
+data/backup_*
+rawmin/web/data/*.db
+rawmin/web/data/*.jsonl
+rawmin/web/data/backup_*
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*

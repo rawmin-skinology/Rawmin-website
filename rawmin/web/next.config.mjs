@@ -1,12 +1,28 @@
-const API = process.env.API_URL || "http://localhost:8000";
-export default {
-  poweredByHeader: false,
-  async rewrites() { return [{ source: "/api/:path*", destination: `${API}/api/:path*` }]; },
-  async headers() {
-    return [{ source: "/:path*", headers: [
-      { key: "X-Content-Type-Options", value: "nosniff" },
-      { key: "X-Frame-Options", value: "SAMEORIGIN" },
-      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-    ] }];
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+    ],
+  },
+  async redirects() {
+    return [
+      {
+        source: '/custom-formulation',
+        destination: '/custom-cosmetics',
+        permanent: true,
+      },
+      {
+        source: '/private-label-manufacturing',
+        destination: '/private-label',
+        permanent: true,
+      },
+    ];
   },
 };
+
+export default nextConfig;
