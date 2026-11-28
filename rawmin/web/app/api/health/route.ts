@@ -4,11 +4,12 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const uptime = typeof process?.uptime === "function" ? Math.floor(process.uptime()) : 0;
   return NextResponse.json(
     {
       status: "healthy",
       service: "rawmin-web",
-      uptime: Math.floor(process.uptime()),
+      uptime,
       timestamp: new Date().toISOString(),
     },
     {

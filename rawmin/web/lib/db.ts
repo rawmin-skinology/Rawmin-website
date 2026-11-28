@@ -1,57 +1,105 @@
-import { Pool, PoolConfig } from "pg";
+import { Client, Pool, PoolConfig, QueryResult, QueryResultRow } from "pg";
 
-let pool: Pool | null = null;
 let schemaInitialized = false;
 
+export function getDatabaseUrl(): string | undefined {
+  return process.env.HYPERDRIVE_URL || process.env.DATABASE_URL;
+}
+
 export function isPostgresConfigured(): boolean {
-  const url = process.env.DATABASE_URL;
+  const url = getDatabaseUrl();
   return Boolean(url && (url.startsWith("postgres://") || url.startsWith("postgresql://")));
 }
 
-export function getPostgresPool(): Pool {
-  if (pool) return pool;
+function getSslConfig(url: string) {
+  const isLocalhost = url.includes("localhost") || url.includes("127.0.0.1");
+  return isLocalhost ? undefined : { rejectUnauthorized: false };
+}
 
-  const connectionString = process.env.DATABASE_URL;
+/**
+ * Executes a callback with a dedicated PostgreSQL client that is guaranteed
+ * to connect and terminate cleanly per request.
+ * 
+ * In Cloudflare Workers isolates, persistent idle pool sockets freeze when the isolate
+ * pauses, causing dead connections, timeouts, or TCP socket leaks.
+ * A per-request lifecycle ensures zero hanging sockets.
+ */
+export async function withPostgresClient<T>(
+  fn: (client: Client) => Promise<T>
+): Promise<T> {
+  const connectionString = getDatabaseUrl();
   if (!connectionString || !isPostgresConfigured()) {
-    if (process.env.NODE_ENV === "production") {
-      throw new Error(
-        "[DATABASE CONFIG ERROR] DATABASE_URL is strictly required in production/staging environments. Ephemeral SQLite/JSON fallback is forbidden in production."
-      );
+    throw new Error(
+      "[DATABASE CONFIG ERROR] DATABASE_URL (or Hyperdrive binding) is required for PostgreSQL access."
+    );
+  }
+
+  const client = new Client({
+    connectionString,
+    ssl: getSslConfig(connectionString),
+    connectionTimeoutMillis: 5000,
+  });
+
+  await client.connect();
+  try {
+    return await fn(client);
+  } finally {
+    try {
+      await client.end();
+    } catch {
+      // Ignore socket close errors during teardown
     }
+  }
+}
+
+/**
+ * Convenience helper to run a single parameterized query with clean connection lifecycle.
+ */
+export async function queryPostgres<R extends QueryResultRow = QueryResultRow>(
+  text: string,
+  params?: unknown[]
+): Promise<QueryResult<R>> {
+  return withPostgresClient((client) => client.query<R>(text, params));
+}
+
+// Backward-compatible pool instance with low connection count and aggressive idle timeout
+let sharedPool: Pool | null = null;
+
+export function getPostgresPool(): Pool {
+  if (sharedPool) return sharedPool;
+
+  const connectionString = getDatabaseUrl();
+  if (!connectionString || !isPostgresConfigured()) {
     throw new Error("[DATABASE CONFIG ERROR] DATABASE_URL is not configured.");
   }
 
-  const isLocalhost = connectionString.includes("localhost") || connectionString.includes("127.0.0.1");
   const poolConfig: PoolConfig = {
     connectionString,
-    max: 10,
-    idleTimeoutMillis: 30000,
+    max: 2, // Keep connection count minimal for serverless / isolates
+    idleTimeoutMillis: 1000, // Reclaim sockets quickly
     connectionTimeoutMillis: 5000,
-    ssl: !isLocalhost ? { rejectUnauthorized: false } : undefined,
+    ssl: getSslConfig(connectionString),
   };
 
-  pool = new Pool(poolConfig);
-
-  pool.on("error", (err) => {
+  sharedPool = new Pool(poolConfig);
+  sharedPool.on("error", (err) => {
     console.error("[POSTGRESQL POOL UNEXPECTED ERROR]", err);
   });
 
-  return pool;
+  return sharedPool;
 }
 
 export async function closePostgresPool(): Promise<void> {
-  if (pool) {
-    await pool.end();
-    pool = null;
+  if (sharedPool) {
+    await sharedPool.end();
+    sharedPool = null;
     schemaInitialized = false;
   }
 }
 
 export async function initPostgresSchema(): Promise<void> {
   if (schemaInitialized) return;
-  const pgPool = getPostgresPool();
-  const client = await pgPool.connect();
-  try {
+  await withPostgresClient(async (client) => {
     await client.query(`
       CREATE TABLE IF NOT EXISTS enquiries (
         id SERIAL PRIMARY KEY,
@@ -79,7 +127,5 @@ export async function initPostgresSchema(): Promise<void> {
       CREATE INDEX IF NOT EXISTS ix_enquiries_status_created ON enquiries (status, created_at DESC);
     `);
     schemaInitialized = true;
-  } finally {
-    client.release();
-  }
+  });
 }

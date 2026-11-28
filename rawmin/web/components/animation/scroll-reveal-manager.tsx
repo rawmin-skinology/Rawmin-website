@@ -34,11 +34,6 @@ export default function ScrollRevealManager() {
       st.kill(false);
     });
 
-    // Safely disable any lingering ScrollTrigger listeners from previous route without mutating DOM during React reconcilation
-    ScrollTrigger.getAll().forEach((st) => {
-      st.kill(false);
-    });
-
     // Check prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"

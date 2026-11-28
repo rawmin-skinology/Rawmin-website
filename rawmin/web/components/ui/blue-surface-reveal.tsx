@@ -100,3 +100,4 @@ export function BlueRevealText({ children, delay = 0.2, className }: BlueRevealT
     </motion.div>
   );
 }
+

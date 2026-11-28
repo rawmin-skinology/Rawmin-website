@@ -13,7 +13,7 @@ import { isAuthorizedAdmin } from "@/lib/auth";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const hits = new Map<string, number[]>(); // Simple per-IP rate limit: 8 submissions / 10 min
+const hits = new Map<string, number[]>(); // Simple per-IP rate limit: 10 submissions / 10 min
 
 export async function GET(req: Request) {
   // Enforce server-side authentication for customer inquiry data
@@ -47,7 +47,12 @@ export async function POST(req: Request) {
 
   let body: unknown;
   try {
-    body = await req.json();
+    const rawText = await req.text();
+    const cleanText = rawText.replace(/^\uFEFF/, "").trim();
+    if (!cleanText) {
+      return NextResponse.json({ error: "Empty request payload." }, { status: 400 });
+    }
+    body = JSON.parse(cleanText);
   } catch {
     return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
   }
@@ -90,10 +95,10 @@ export async function POST(req: Request) {
   hits.set(ip, recent);
 
   try {
-    // 1. Permanently save lead into SQLite Database
+    // 1. Permanently save lead into PostgreSQL Database (or local dev memory)
     const rec = await saveInquiry(v.data);
 
-    // 2. Dispatch email notification to info@rawminskinology.com
+    // 2. Dispatch email notification via Resend HTTP API (or SMTP fallback)
     try {
       const emailRes = await sendInquiryNotification(rec);
       await updateInquiryEmailStatus(rec.id, emailRes.success ? "sent" : "failed");

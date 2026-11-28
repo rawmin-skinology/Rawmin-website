@@ -1,33 +1,12 @@
-import nodemailer from "nodemailer";
 import type { Inquiry } from "./inquiries";
 
 export async function sendInquiryNotification(inquiry: Inquiry): Promise<{ success: boolean; error?: string }> {
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-  const port = parseInt(process.env.SMTP_PORT || "587", 10);
-  const secure = process.env.SMTP_SECURE === "true" || port === 465;
-
   const toEmail = process.env.NOTIFICATION_EMAIL || "info@rawminskinology.com";
-  const fromEmail = process.env.FROM_EMAIL || `"RAWMIN Skinology Leads" <no-reply@rawminskinology.com>`;
+  const fromEmail = process.env.EMAIL_FROM || process.env.FROM_EMAIL || `"RAWMIN Skinology Leads" <leads@rawminskinology.com>`;
 
-  if (!host || !user || !pass) {
-    const msg = `[EMAIL SERVICE] SMTP not configured. Notification not sent via email. (Inquiry #${inquiry.id} safely saved in database). To enable emails, set SMTP_HOST, SMTP_USER, SMTP_PASS, NOTIFICATION_EMAIL in environment.`;
-    console.log(msg);
-    return { success: false, error: "SMTP credentials not configured" };
-  }
+  const subject = `[New Website Lead] ${inquiry.company || inquiry.name}: ${inquiry.category || "Cosmetics Inquiry"}`;
 
-  try {
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure,
-      auth: { user, pass },
-    });
-
-    const subject = `[New Website Lead] ${inquiry.company || inquiry.name}: ${inquiry.category || "Cosmetics Inquiry"}`;
-
-    const textContent = `
+  const textContent = `
 New B2B Formulation / Manufacturing Inquiry Received
 
 Reference ID: #${inquiry.id}
@@ -51,9 +30,9 @@ ${inquiry.message}
 ---
 Manage and export this lead in the Admin Console:
 https://rawminskinology.com/admin
-    `.trim();
+  `.trim();
 
-    const htmlContent = `
+  const htmlContent = `
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 1px solid #e7e5e4; border-radius: 16px; overflow: hidden;">
   <div style="background-color: #121614; padding: 28px 24px; text-align: center;">
     <h1 style="color: #FBF9F5; margin: 0; font-size: 20px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">
@@ -126,22 +105,82 @@ ${inquiry.message}
     RAWMIN SKINOLOGY PRIVATE LIMITED • Plot No. 2, Site No. 2, 14/3, Sector-31, Mathura Road, Faridabad, Haryana, India – 121003
   </div>
 </div>
-    `.trim();
+  `.trim();
 
-    await transporter.sendMail({
-      from: fromEmail,
-      to: toEmail,
-      subject,
-      text: textContent,
-      html: htmlContent,
-      replyTo: inquiry.email,
-    });
+  // 1. Primary: Resend HTTP REST API (Cloudflare Workers & Serverless Native)
+  const resendApiKey = process.env.RESEND_API_KEY;
+  if (resendApiKey) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: inquiry.email,
+          subject,
+          text: textContent,
+          html: htmlContent,
+        }),
+      });
 
-    console.log(`[EMAIL SERVICE] Notification successfully sent to ${toEmail} for lead #${inquiry.id}`);
-    return { success: true };
-  } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : String(err);
-    console.error(`[EMAIL SERVICE ERROR] Failed to send notification email:`, errorMsg);
-    return { success: false, error: errorMsg };
+      if (res.ok) {
+        console.log(`[EMAIL SERVICE - RESEND] Notification successfully sent to ${toEmail} for lead #${inquiry.id}`);
+        return { success: true };
+      } else {
+        const errData = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+        const errMsg = String(errData.message || `Resend HTTP error ${res.status}`);
+        console.error(`[EMAIL SERVICE - RESEND ERROR]`, errMsg);
+        return { success: false, error: errMsg };
+      }
+    } catch (fetchErr: unknown) {
+      const errorMsg = fetchErr instanceof Error ? fetchErr.message : String(fetchErr);
+      console.error(`[EMAIL SERVICE - RESEND FETCH ERROR]`, errorMsg);
+      return { success: false, error: errorMsg };
+    }
   }
+
+  // 2. Fallback: Nodemailer SMTP Transport (Supported in Node.js runtime if credentials provided)
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  const port = parseInt(process.env.SMTP_PORT || "587", 10);
+  const secure = process.env.SMTP_SECURE === "true" || port === 465;
+
+  if (host && user && pass) {
+    try {
+      // Dynamic import to prevent bundling nodemailer in pure edge environments
+      const nodemailer = await import("nodemailer");
+      const transporter = nodemailer.createTransport({
+        host,
+        port,
+        secure,
+        auth: { user, pass },
+      });
+
+      await transporter.sendMail({
+        from: fromEmail,
+        to: toEmail,
+        subject,
+        text: textContent,
+        html: htmlContent,
+        replyTo: inquiry.email,
+      });
+
+      console.log(`[EMAIL SERVICE - SMTP] Notification successfully sent to ${toEmail} for lead #${inquiry.id}`);
+      return { success: true };
+    } catch (smtpErr: unknown) {
+      const errorMsg = smtpErr instanceof Error ? smtpErr.message : String(smtpErr);
+      console.error(`[EMAIL SERVICE - SMTP ERROR] Failed to send via SMTP:`, errorMsg);
+      return { success: false, error: errorMsg };
+    }
+  }
+
+  // 3. Informational Diagnostic: No email credentials configured
+  const msg = `[EMAIL SERVICE] Neither RESEND_API_KEY nor SMTP credentials configured. Lead #${inquiry.id} safely preserved in database. Configure RESEND_API_KEY and EMAIL_FROM in Cloudflare dashboard / environment.`;
+  console.log(msg);
+  return { success: false, error: "Email credentials not configured" };
 }
