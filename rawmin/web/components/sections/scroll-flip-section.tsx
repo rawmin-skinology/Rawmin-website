@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import StatCounter from "@/components/ui/stat-counter";
 import { IMAGES } from "@/lib/images";
-import { ArrowRight, Microscope, Factory, ShieldCheck, Sparkles } from "lucide-react";
+import { PRODUCT_CATEGORY_COUNT } from "@/lib/constants";
+import { Microscope, Factory } from "lucide-react";
 import { useInquiryModal } from "@/components/ui/inquiry-modal-context";
 
 export default function ScrollFlipSection() {
@@ -20,15 +21,12 @@ export default function ScrollFlipSection() {
       <div className="absolute bottom-10 left-10 w-[360px] h-[360px] bg-[#8DE3E8]/25 rounded-full blur-2xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        
-        {/* TOP: Centered Prominent Headline, Supporting Copy & Actions */}
+        {/* TOP: Centered Prominent Sub-Headline, Supporting Copy & Actions */}
         <div className="max-w-4xl mx-auto text-center space-y-5">
-          {/* Prominent Approved Headline */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold font-heading text-[#144246] leading-[1.12] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-bold font-heading text-[#144246] leading-[1.12] tracking-tight">
             Turning Your Beauty Brand Vision Into Market-Ready Products.
-          </h1>
+          </h2>
 
-          {/* Supporting Subhead & Copy */}
           <p className="text-lg sm:text-xl font-medium text-[#136B75]">
             Custom Cosmetic &amp; Private Label Manufacturing, Built Around Your Brand.
           </p>
@@ -37,7 +35,6 @@ export default function ScrollFlipSection() {
             From first brief and formulation to packaging, production and dispatch, Rawmin Skinology helps brands of every size launch quality beauty and personal-care products.
           </p>
 
-          {/* Pillars Tagline */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs font-mono font-semibold tracking-wider text-[#136B75] uppercase pt-1">
             <span>Private Label</span>
             <span>•</span>
@@ -46,12 +43,11 @@ export default function ScrollFlipSection() {
             <span>Contract Manufacturing</span>
           </div>
 
-          {/* Action Buttons */}
           <div className="pt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() => openInquiryModal()}
-              className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-[#2CB6C4] hover:bg-[#239DAA] text-white font-bold px-8 py-3.5 text-xs uppercase tracking-widest transition-all shadow-lg shadow-[#2CB6C4]/25 active:scale-[0.98] apple-press cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-[#136B75] hover:bg-[#0F555D] text-white font-bold px-8 py-3.5 text-xs uppercase tracking-widest transition-all shadow-lg shadow-[#136B75]/25 active:scale-[0.98] apple-press cursor-pointer"
             >
               Discuss Your Project
             </button>
@@ -62,10 +58,10 @@ export default function ScrollFlipSection() {
               Our Services
             </Link>
             <Link
-              href="/quality#certificates"
+              href="/quality"
               className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-transparent hover:bg-[#2CB6C4]/10 text-[#187580] hover:text-[#135A62] px-4 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all"
             >
-              Certifications ↗
+              Quality &amp; Standards ↗
             </Link>
           </div>
         </div>
@@ -75,9 +71,8 @@ export default function ScrollFlipSection() {
           <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden bg-white border border-[#AEE6EA] shadow-2xl group">
             <Image
               src={IMAGES.home.rawminFacility || "/images/home/rawmin-manufacturing-facility.png"}
-              alt="RAWMIN Skinology modern cosmetic manufacturing facility in Faridabad, India"
+              alt="RAWMIN Skinology private label cosmetic manufacturing facility in Faridabad, India"
               fill
-              priority
               sizes="(max-width: 1280px) 100vw, 1024px"
               className="object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
             />
@@ -86,8 +81,6 @@ export default function ScrollFlipSection() {
 
         {/* BOTTOM: Two Core Highlights & Fast Trust Metrics */}
         <div className="mt-10 sm:mt-12 max-w-5xl mx-auto space-y-8">
-          
-          {/* Two Core Formulation Highlights */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-white/80 backdrop-blur-md border border-[#B2E8EB] shadow-2xs">
               <div className="w-10 h-10 rounded-xl bg-[#2CB6C4]/15 flex items-center justify-center shrink-0 mt-0.5">
@@ -108,36 +101,33 @@ export default function ScrollFlipSection() {
               <div>
                 <p className="text-sm font-bold font-heading text-[#144246]">Compliant Indian Manufacturing</p>
                 <p className="text-xs text-[#3F6569] mt-1 leading-relaxed">
-                  State-of-the-art facility in Faridabad backed by GMP, ISO, and FDA standards with controlled processes and quality checkpoints keeping every batch consistent.
+                  Faridabad facility manufactured under GMP-aligned quality systems and quality systems aligned to ISO 22716 with regulatory documentation support.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Fast Trust Metrics Bar */}
           <div className="pt-6 grid grid-cols-3 gap-4 border-t border-[#B2E8EB]/70 text-center">
             <div>
               <p className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-[#144246]">
                 <StatCounter end={15} suffix="+ Yrs" />
               </p>
-              <p className="text-xs sm:text-sm text-[#3F6569] font-medium mt-1">Industry Experience</p>
+              <p className="text-xs sm:text-sm text-[#3F6569] font-medium mt-1">Team Industry Experience</p>
             </div>
             <div>
               <p className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-[#2CB6C4]">
-                <span>GMP • ISO • FDA</span>
+                <span>ISO 22716</span>
               </p>
-              <p className="text-xs sm:text-sm text-[#3F6569] font-medium mt-1">Verified Certifications</p>
+              <p className="text-xs sm:text-sm text-[#3F6569] font-medium mt-1">Aligned Quality Systems</p>
             </div>
             <div>
               <p className="text-2xl sm:text-3xl lg:text-4xl font-bold font-heading text-[#B89A60]">
-                <StatCounter end={10} suffix=" Categories" />
+                <StatCounter end={PRODUCT_CATEGORY_COUNT} suffix=" Categories" />
               </p>
-              <p className="text-xs sm:text-sm text-[#3F6569] font-medium mt-1">Full Portfolio Scope</p>
+              <p className="text-xs sm:text-sm text-[#3F6569] font-medium mt-1">Product Catalog Scope</p>
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

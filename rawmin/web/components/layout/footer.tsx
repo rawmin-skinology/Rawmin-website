@@ -1,4 +1,4 @@
-﻿import React from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { SITE } from "@/lib/constants";
@@ -49,12 +49,21 @@ export default function Footer() {
                     {/* Number 1: 93114 22855 */}
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-semibold text-[#144246]">+91 93114 22855</span>
-                      <span className="text-[10px] text-[#187580]/50">•</span>
-                      <a href="tel:+919311422855" className="text-[#136B75] hover:text-[#2CB6C4] underline font-medium">
+                      <a
+                        href="tel:+919311422855"
+                        aria-label="Call +91 93114 22855"
+                        className="inline-flex items-center justify-center min-h-[24px] min-w-[24px] px-1 text-[#136B75] hover:text-[#2CB6C4] underline underline-offset-2 font-medium transition-colors"
+                      >
                         Call
                       </a>
-                      <span className="text-[10px] text-[#187580]/50">|</span>
-                      <a href="https://wa.me/919311422855" target="_blank" rel="noopener noreferrer" className="text-[#1E7E34] hover:text-[#25D366] underline font-medium">
+                      <span className="text-[#486E73]">•</span>
+                      <a
+                        href="https://wa.me/919311422855"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp +91 93114 22855"
+                        className="inline-flex items-center justify-center min-h-[24px] min-w-[24px] px-1 text-[#1E7E34] hover:underline font-medium transition-colors"
+                      >
                         WhatsApp
                       </a>
                     </div>
@@ -62,12 +71,21 @@ export default function Footer() {
                     {/* Number 2: 99103 93383 */}
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-semibold text-[#144246]">+91 99103 93383</span>
-                      <span className="text-[10px] text-[#187580]/50">•</span>
-                      <a href="tel:+919910393383" className="text-[#136B75] hover:text-[#2CB6C4] underline font-medium">
+                      <a
+                        href="tel:+919910393383"
+                        aria-label="Call +91 99103 93383"
+                        className="inline-flex items-center justify-center min-h-[24px] min-w-[24px] px-1 text-[#136B75] hover:text-[#2CB6C4] underline underline-offset-2 font-medium transition-colors"
+                      >
                         Call
                       </a>
-                      <span className="text-[10px] text-[#187580]/50">|</span>
-                      <a href="https://wa.me/919910393383" target="_blank" rel="noopener noreferrer" className="text-[#1E7E34] hover:text-[#25D366] underline font-medium">
+                      <span className="text-[#486E73]">•</span>
+                      <a
+                        href="https://wa.me/919910393383"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp +91 99103 93383"
+                        className="inline-flex items-center justify-center min-h-[24px] min-w-[24px] px-1 text-[#1E7E34] hover:underline font-medium transition-colors"
+                      >
                         WhatsApp
                       </a>
                     </div>
@@ -99,8 +117,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/quality#certificates" className="hover:text-[#2CB6C4] transition-colors">
-                  Certifications
+                <Link href="/quality" className="hover:text-[#2CB6C4] transition-colors">
+                  Quality &amp; Compliance
+                </Link>
+              </li>
+              <li>
+                <Link href="/cosmetic-manufacturer-faridabad" className="hover:text-[#2CB6C4] transition-colors">
+                  Faridabad Facility
+                </Link>
+              </li>
+              <li>
+                <Link href="/process" className="hover:text-[#2CB6C4] transition-colors">
+                  Manufacturing Process
                 </Link>
               </li>
             </ul>
@@ -123,7 +151,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services#packaging" className="hover:text-[#2CB6C4] transition-colors">
+                <Link href="/services/contract-cosmetic-manufacturing" className="hover:text-[#2CB6C4] transition-colors">
+                  Contract Manufacturing
+                </Link>
+              </li>
+              <li>
+                <Link href="/services/packaging" className="hover:text-[#2CB6C4] transition-colors">
                   Packaging
                 </Link>
               </li>
@@ -133,7 +166,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services#export" className="hover:text-[#2CB6C4] transition-colors">
+                <Link href="/services/export-support" className="hover:text-[#2CB6C4] transition-colors">
                   Export Support
                 </Link>
               </li>
@@ -147,38 +180,43 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm text-[#274F54]">
               <li>
-                <Link href="/products#skin-care" className="hover:text-[#2CB6C4] transition-colors">
+                <Link href="/products/skin-care" className="hover:text-[#2CB6C4] transition-colors">
                   Skin Care
                 </Link>
               </li>
               <li>
-                <Link href="/products#hair-care" className="hover:text-[#2CB6C4] transition-colors">
+                <Link href="/products/hair-care" className="hover:text-[#2CB6C4] transition-colors">
                   Hair Care
                 </Link>
               </li>
               <li>
-                <Link href="/products#body-care" className="hover:text-[#2CB6C4] transition-colors">
+                <Link href="/products/body-care" className="hover:text-[#2CB6C4] transition-colors">
                   Body Care
                 </Link>
               </li>
               <li>
-                <Link href="/products#lip-care" className="hover:text-[#2CB6C4] transition-colors">
+                <Link href="/products/lip-care" className="hover:text-[#2CB6C4] transition-colors">
                   Lip Care
                 </Link>
               </li>
               <li>
-                <Link href="/products#bath-shower" className="hover:text-[#2CB6C4] transition-colors">
+                <Link href="/products/bath-shower" className="hover:text-[#2CB6C4] transition-colors">
                   Bath &amp; Shower
                 </Link>
               </li>
               <li>
-                <Link href="/products#mens-grooming" className="hover:text-[#2CB6C4] transition-colors">
+                <Link href="/products/mens-grooming" className="hover:text-[#2CB6C4] transition-colors">
                   Men’s Grooming
                 </Link>
               </li>
               <li>
-                <Link href="/products#baby-care" className="hover:text-[#2CB6C4] transition-colors">
+                <Link href="/products/baby-care" className="hover:text-[#2CB6C4] transition-colors">
                   Baby Care
+                </Link>
+              </li>
+              <li>
+                <Link href="/products/pet-care" className="hover:text-[#2CB6C4] transition-colors">
+                  Pet Care
                 </Link>
               </li>
             </ul>
@@ -219,7 +257,7 @@ export default function Footer() {
           <div className="flex items-center gap-3 flex-wrap">
             <span className="inline-flex items-center gap-1 text-[#136B75] font-semibold">
               <ShieldCheck className="w-4 h-4" />
-              <span>Certified Standards: GMP | ISO | FDA</span>
+              <span>Quality Systems: GMP-Aligned • ISO 22716 Aligned</span>
             </span>
           </div>
 

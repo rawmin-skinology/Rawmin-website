@@ -178,7 +178,6 @@ export default function HorizontalManufacturingJourney() {
                       fill
                       className="object-cover"
                       sizes="(max-width: 640px) 280px, (max-width: 1024px) 440px, 480px"
-                      priority={idx <= 1}
                     />
                   </div>
 

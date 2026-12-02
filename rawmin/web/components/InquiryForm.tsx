@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2, AlertCircle, UploadCloud, Loader2, ArrowRight } from "lucide-react";
+import { CheckCircle2, AlertCircle, Loader2, ArrowRight } from "lucide-react";
 
 export default function InquiryForm() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [fileName, setFileName] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -32,7 +31,6 @@ export default function InquiryForm() {
 
       setStatus("success");
       form.reset();
-      setFileName("");
     } catch (err: unknown) {
       setStatus("error");
       setErrorMessage(
@@ -159,10 +157,20 @@ export default function InquiryForm() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
+            <label
+              htmlFor="inquiry-category"
+              className="block text-[11px] font-semibold text-stone-700 uppercase tracking-wider mb-1.5"
+            >
               Product Category *
             </label>
-            <select name="category" required defaultValue="Skin Care" className={selectClass}>
+            <select
+              id="inquiry-category"
+              name="category"
+              aria-label="Product Category"
+              required
+              defaultValue="Skin Care"
+              className={selectClass}
+            >
               <option value="Skin Care">Skin Care</option>
               <option value="Hair Care">Hair Care</option>
               <option value="Body Care">Body Care</option>
@@ -177,10 +185,20 @@ export default function InquiryForm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
+            <label
+              htmlFor="inquiry-looking-for"
+              className="block text-[11px] font-semibold text-stone-700 uppercase tracking-wider mb-1.5"
+            >
               What are you looking for? *
             </label>
-            <select name="lookingFor" required defaultValue="Custom Formulation" className={selectClass}>
+            <select
+              id="inquiry-looking-for"
+              name="lookingFor"
+              aria-label="What are you looking for"
+              required
+              defaultValue="Custom Formulation"
+              className={selectClass}
+            >
               <option value="Custom Formulation">Custom Formulation</option>
               <option value="Private Label">Private Label</option>
               <option value="Product Manufacturing">Product Manufacturing</option>
@@ -215,37 +233,6 @@ export default function InquiryForm() {
             placeholder="Tell us about your product idea, category, positioning, ingredients, packaging preferences, or target launch deadline..."
             className={`${inputClass} resize-y min-h-[110px]`}
           />
-        </div>
-
-        <div>
-          <label className="block text-[11px] font-semibold text-stone-700 uppercase tracking-wider mb-1.5">
-            Upload Reference <span className="text-stone-400 font-normal lowercase">(optional .pdf, .doc, image)</span>
-          </label>
-          <div className="flex items-center gap-3">
-            <label className="apple-press cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-stone-300 hover:border-[#2CB6C4] bg-stone-50/70 hover:bg-stone-50 text-xs text-stone-700 transition-colors">
-              <UploadCloud className="w-4 h-4 text-[#2CB6C4]" />
-              <span className="font-medium">{fileName || "Attach reference brief or artwork"}</span>
-              <input
-                type="file"
-                name="reference"
-                className="hidden"
-                onChange={(e) => {
-                  if (e.target.files?.[0]) {
-                    setFileName(e.target.files[0].name);
-                  }
-                }}
-              />
-            </label>
-            {fileName && (
-              <button
-                type="button"
-                onClick={() => setFileName("")}
-                className="text-xs text-red-600 hover:text-red-700 font-medium underline"
-              >
-                Remove
-              </button>
-            )}
-          </div>
         </div>
 
         <AnimatePresence>

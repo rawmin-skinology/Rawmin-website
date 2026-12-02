@@ -1,25 +1,33 @@
-"use client";
-
-import { useState, useEffect } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import InquiryForm from "@/components/InquiryForm";
 import ScrollFlipSection from "@/components/sections/scroll-flip-section";
 import BrandPartnersSlider from "@/components/sections/brand-partners-slider";
 import ExploreOurJourney from "@/components/sections/explore-our-journey";
 import HorizontalManufacturingJourney from "@/components/sections/horizontal-manufacturing-journey";
+import HomeFaqAccordion from "@/components/home/home-faq-accordion";
 import { IMAGES } from "@/lib/images";
-import { SITE } from "@/lib/constants";
-import { cn } from "@/lib/utils";
-import { ArrowRight, ChevronDown, Check, ShieldCheck, Microscope, Factory, Sparkles } from "lucide-react";
-import { ourStoryTimeline, companyFaqs } from "@/data/company-content";
+import { POSITIONING_SENTENCE, PRODUCT_CATEGORY_COUNT, SITE } from "@/lib/constants";
+import { buildMetadata, faqJsonLd, localBusinessJsonLd } from "@/lib/seo";
+import { ArrowRight } from "lucide-react";
+import { companyFaqs } from "@/data/company-content";
 import { PRODUCT_CATEGORIES } from "@/data/product-catalog";
 
-const faqs = companyFaqs.map((f) => ({
-  q: f.question,
-  a: f.answer,
-}));
+export const metadata: Metadata = buildMetadata({
+  title: "Private Label Cosmetic Manufacturer in India | RAWMIN",
+  description:
+    "RAWMIN Skinology is a private label and custom cosmetic manufacturer in Faridabad, India, offering R&D, manufacturing, packaging and export support.",
+  path: "/",
+  keywords: [
+    "private label cosmetic manufacturer in India",
+    "custom cosmetic manufacturer India",
+    "third party cosmetic manufacturer India",
+    "cosmetic manufacturer in Faridabad",
+    "skincare manufacturer Delhi NCR",
+    "RAWMIN Skinology",
+  ],
+});
 
 const capabilities = [
   {
@@ -27,14 +35,6 @@ const capabilities = [
     title: "Custom Cosmetics",
     href: "/custom-cosmetics",
     desc: "Create products developed specifically for your brand. From formulation development and feasibility to packaging selection and production.",
-    highlights: [
-      "Custom formulation",
-      "Product development",
-      "Ingredient selection",
-      "Packaging selection",
-      "Feasibility studies",
-      "Scale-up & production",
-    ],
     image: IMAGES.home.capabilities.customFormulation,
   },
   {
@@ -42,27 +42,13 @@ const capabilities = [
     title: "Private Label",
     href: "/private-label",
     desc: "Launch faster with proven formulations from our portfolio. Select a formulation, evaluate samples, make suitable customisations and launch under your own brand.",
-    highlights: [
-      "Ready formulations",
-      "Sample evaluation",
-      "Minor customisation",
-      "Packaging options",
-      "Label & artwork support",
-      "Production & dispatch",
-    ],
     image: IMAGES.home.capabilities.privateLabel,
   },
   {
     num: "03",
     title: "Packaging Solutions",
-    href: "/services#packaging",
+    href: "/services/packaging",
     desc: "Packaging is a key part of how customers experience your brand. We help with packaging selection, consultation, materials, labelling and coordination of packaging requirements.",
-    highlights: [
-      "Bottles, Jars & Tubes",
-      "Airless Pumps & Droppers",
-      "Sachets, Cartons & Boxes",
-      "Labels & Printing Support",
-    ],
     image: IMAGES.home.capabilities.packaging,
   },
   {
@@ -70,26 +56,21 @@ const capabilities = [
     title: "Quality",
     href: "/quality",
     desc: "From quality assurance and product feasibility to documentation and regulatory guidance, we help brands meet the requirements of developing and manufacturing cosmetic products.",
-    highlights: [
-      "GMP-aligned manufacturing standards",
-      "ISO-certified quality management",
-      "FDA compliance guidance",
-      "Documented batch release records",
-    ],
     image: IMAGES.home.capabilities.manufacturing,
   },
   {
     num: "05",
     title: "Export Support",
-    href: "/services#export",
+    href: "/services/export-support",
     desc: "For brands selling in international markets, we support documentation, specifications, COA, MSDS and export coordination.",
-    highlights: [
-      "Batch Certificate of Analysis (COA)",
-      "Safety data sheets (MSDS)",
-      "Product technical specifications",
-      "Export documentation & coordination",
-    ],
     image: IMAGES.home.capabilities.exportSupport,
+  },
+  {
+    num: "06",
+    title: "Contract Manufacturing",
+    href: "/services/contract-cosmetic-manufacturing",
+    desc: "Scalable compounding, cleanroom filling, batch quality checkpoints, and finished product dispatch from our Faridabad plant.",
+    image: IMAGES.home.capabilities.manufacturing,
   },
 ];
 
@@ -106,18 +87,18 @@ const whyPoints = [
   },
   {
     step: "03",
-    title: "15+ Years of Industry Experience",
-    desc: "Our team brings over 15 years of experience in formulation, filling, packaging and cosmetic manufacturing, so we understand the real challenges of taking a product to market.",
+    title: "Experienced Cosmetic Team",
+    desc: "Established in 2023, backed by a team with 15+ years of cosmetic industry experience in formulation, filling, packaging and manufacturing.",
   },
   {
     step: "04",
     title: "Wide Product Portfolio",
-    desc: "Ready formulations across skin care, hair care, body care, men’s grooming, baby care and more.",
+    desc: `Ready formulations across ${PRODUCT_CATEGORY_COUNT} dedicated beauty and personal-care categories including skin care, hair care, body care, men’s grooming, baby care and pet care.`,
   },
   {
     step: "05",
     title: "Export-Ready Support",
-    desc: "Documentation, samples, compliance guidance and logistics support for domestic and international markets.",
+    desc: "Documentation, samples, regulatory documentation support and logistics guidance for domestic and international markets.",
   },
   {
     step: "06",
@@ -127,42 +108,26 @@ const whyPoints = [
 ];
 
 export default function HomePage() {
-  const [activeFaq, setActiveFaq] = useState<number | null>(0);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const faqStructuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: f.a,
-      },
-    })),
-  };
-
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd("/")) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(companyFaqs)) }}
       />
 
-      {/* SECTION 1: HERO INTRO - Logo & Badge */}
-      <section className="relative min-h-[100vh] min-h-[100dvh] flex items-center justify-center px-4 sm:px-6 lg:px-8 overflow-hidden turquoise-hero-mesh">
+      {/* SECTION 1: HERO INTRO - Logo, Entity H1, Definition & Above-the-Fold CTAs */}
+      <section className="relative min-h-[100vh] min-h-[100dvh] flex items-center justify-center px-4 sm:px-6 lg:px-8 py-24 overflow-hidden turquoise-hero-mesh">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[440px] bg-[#2CB6C4]/22 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-1/3 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[320px] bg-[#8DE3E8]/40 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-center justify-center text-center">
+        <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center space-y-5">
           <div
             id="hero-logo-anchor"
-            className="relative w-[340px] sm:w-[460px] md:w-[540px] lg:w-[620px] xl:w-[660px] max-w-[90vw] aspect-[755/320] select-none mx-auto"
+            className="relative w-[300px] sm:w-[400px] md:w-[460px] lg:w-[520px] max-w-[88vw] aspect-[755/320] select-none mx-auto"
           >
             <Image
               src={SITE.logoSrc}
@@ -174,11 +139,41 @@ export default function HomePage() {
             />
           </div>
 
-          <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-widest font-semibold text-[#136B75]">
-            <span className="px-4 py-2 bg-[#2CB6C4]/15 rounded-full border border-[#2CB6C4]/35 flex items-center gap-2 shadow-xs">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-widest font-semibold text-[#136B75]">
+            <span className="px-4 py-1.5 bg-[#2CB6C4]/15 rounded-full border border-[#2CB6C4]/35 flex items-center gap-2 shadow-xs">
               <span className="w-2 h-2 rounded-full bg-[#2CB6C4] animate-pulse" />
               SKINCARE &amp; PERSONAL CARE MANUFACTURING | MADE IN INDIA
             </span>
+          </div>
+
+          <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-bold font-heading text-[#144246] leading-[1.15] tracking-tight max-w-4xl">
+            Private Label &amp; Custom Cosmetic Manufacturer in India
+          </h1>
+
+          <p className="text-sm sm:text-base text-[#2C5256] leading-relaxed max-w-2xl mx-auto font-normal">
+            {POSITIONING_SENTENCE}
+          </p>
+
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <a
+              href="#inquiry"
+              className="inline-flex items-center justify-center min-h-[46px] rounded-full bg-[#136B75] hover:bg-[#0F555D] text-white font-bold px-7 py-3 text-xs uppercase tracking-widest transition-all shadow-md shadow-[#136B75]/25 active:scale-[0.98] apple-press"
+            >
+              Get a Quote
+            </a>
+            <Link
+              href="/contact?intent=samples"
+              className="inline-flex items-center justify-center min-h-[46px] rounded-full bg-white hover:bg-[#DEF2F4] text-[#16393C] border border-[#2CB6C4]/40 px-7 py-3 text-xs font-semibold uppercase tracking-widest transition-all shadow-2xs active:scale-[0.98] apple-press"
+            >
+              Request Samples
+            </Link>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-1.5 min-h-[46px] rounded-full bg-transparent hover:bg-[#2CB6C4]/10 text-[#136B75] px-4 py-3 text-xs font-semibold uppercase tracking-widest transition-all"
+            >
+              <span>Browse {PRODUCT_CATEGORY_COUNT} Categories</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </section>
@@ -189,7 +184,7 @@ export default function HomePage() {
       {/* MARQUEE ACTION STRIP */}
       <a
         href="#inquiry"
-        className="group block bg-[#2CB6C4] hover:bg-[#26A6B4] text-white py-3.5 sm:py-4 overflow-hidden border-y border-[#209DA9] select-none transition-colors duration-200 cursor-pointer apple-press shadow-xs"
+        className="group block bg-[#136B75] hover:bg-[#0F555D] text-white py-3.5 sm:py-4 overflow-hidden border-y border-[#0E545C] select-none transition-colors duration-200 cursor-pointer apple-press shadow-xs"
         aria-label="Start your cosmetic manufacturing enquiry with Rawmin Skinology"
       >
         <div className="animate-marquee flex items-center gap-8 sm:gap-12 whitespace-nowrap text-xs uppercase tracking-widest font-medium">
@@ -211,7 +206,7 @@ export default function HomePage() {
                 <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1 text-[#FFE89E]" />
               </span>
               <span className="text-[#FFE89E]">★</span>
-              <span className="text-white/95">GMP | ISO | FDA</span>
+              <span className="text-white/95">ISO 22716 ALIGNED • GMP QUALITY SYSTEMS</span>
             </div>
           ))}
         </div>
@@ -227,21 +222,28 @@ export default function HomePage() {
               </h2>
               <div className="space-y-4 text-[#2C5256] text-base leading-relaxed font-normal">
                 <p>
-                  Since 2023, Rawmin Skinology has worked toward one goal: to make cosmetic manufacturing simpler, more reliable and more transparent for brands.
+                  Established in 2023 and backed by a team with 15+ years of cosmetic industry experience, Rawmin Skinology works toward one goal: to make cosmetic manufacturing simpler, more reliable and more transparent for brands.
                 </p>
                 <p>
-                  What began as a vision now covers formulation, R&amp;D, manufacturing, quality control and product development, supporting brands across beauty and personal care.
+                  What began as a vision now covers formulation, R&amp;D, manufacturing, quality control and product development, supporting brands across beauty and personal care from Faridabad in Delhi NCR.
                 </p>
                 <p>
                   As our capabilities and portfolio have grown, so has our understanding of what brands need from a manufacturing partner. Today, we continue to build on the same principles: consistent products, clear communication and dependable delivery.
                 </p>
               </div>
-              <div className="pt-2 flex items-center gap-6 text-sm">
+              <div className="pt-2 flex flex-wrap items-center gap-6 text-sm">
                 <Link
                   href="/about"
                   className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-[#187580] hover:text-[#2CB6C4] hover:underline"
                 >
                   <span>Explore Our Journey (2023–2026)</span>
+                  <ArrowRight className="w-4 h-4 text-[#B89A60]" />
+                </Link>
+                <Link
+                  href="/cosmetic-manufacturer-faridabad"
+                  className="inline-flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-[#187580] hover:text-[#2CB6C4] hover:underline"
+                >
+                  <span>Faridabad Manufacturing Facility</span>
                   <ArrowRight className="w-4 h-4 text-[#B89A60]" />
                 </Link>
               </div>
@@ -250,7 +252,7 @@ export default function HomePage() {
             <div className="lg:col-span-6 relative aspect-[4/3] rounded-3xl overflow-hidden shadow-lg border border-[#B2E8EB] bg-stone-100">
               <Image
                 src={IMAGES.home.companyIntroFilling}
-                alt="Rawmin Skinology cleanroom cosmetic manufacturing"
+                alt="Rawmin Skinology cleanroom cosmetic manufacturing line in Faridabad"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -339,20 +341,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 09: OUR PRODUCTS (7 Core Categories) */}
+      {/* SECTION 09: OUR PRODUCTS (8 Core Categories) */}
       <section id="products" className="relative py-20 sm:py-24 bg-gradient-to-b from-[#DEF2F4] via-[#EBF7F8] to-[#D6EFF2] border-b border-[#B2E8EB] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl mb-14">
             <h2 className="text-3xl sm:text-5xl text-[#144246] leading-tight tracking-[-0.03em] font-bold">
-              Our Beauty &amp; Personal-Care Product Range
+              Our Beauty &amp; Personal-Care Product Range ({PRODUCT_CATEGORY_COUNT} Categories)
             </h2>
             <p className="mt-4 text-[#2C5256] text-base sm:text-lg leading-relaxed font-normal">
-              Choose from a wide range of formulations across categories, or work with our team to develop something completely new.
+              Choose from ready formulations across {PRODUCT_CATEGORY_COUNT} catalog categories, or collaborate with our R&amp;D team to build bespoke products.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {PRODUCT_CATEGORIES.map((cat, idx) => (
+            {PRODUCT_CATEGORIES.map((cat) => (
               <Link
                 key={cat.id}
                 href={`/products/${cat.slug}`}
@@ -362,7 +364,7 @@ export default function HomePage() {
                   <div className="relative aspect-[4/3] bg-stone-100 overflow-hidden">
                     <Image
                       src={cat.image}
-                      alt={cat.name}
+                      alt={`${cat.name} private label cosmetic formulations by RAWMIN Skinology`}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                       sizes="(max-width: 768px) 100vw, 25vw"
@@ -391,7 +393,7 @@ export default function HomePage() {
           <div className="mt-12 text-center">
             <Link
               href="/products"
-              className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-[#2CB6C4] hover:bg-[#239DAA] text-white px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all shadow-md active:scale-[0.98] apple-press"
+              className="inline-flex items-center justify-center min-h-[48px] rounded-full bg-[#136B75] hover:bg-[#0F555D] text-white px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all shadow-md active:scale-[0.98] apple-press"
             >
               View Full Product Catalog →
             </Link>
@@ -399,10 +401,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 10: FROM FORMULA TO FINISHED GOODS (SCROLL-CONTROLLED HORIZONTAL JOURNEY) */}
+      {/* SECTION 10: FROM FORMULA TO FINISHED GOODS */}
       <HorizontalManufacturingJourney />
 
-      {/* SECTION 11: CERTIFICATIONS & QUALITY */}
+      {/* SECTION 11: QUALITY & COMPLIANCE */}
       <section className="relative py-20 sm:py-24 bg-gradient-to-br from-[#0D292D] via-[#144246] to-[#0A2023] text-white border-y border-[#2CB6C4]/30 overflow-hidden select-none">
         <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-[540px] h-[540px] bg-[#2CB6C4]/15 rounded-full blur-3xl pointer-events-none" />
 
@@ -413,30 +415,30 @@ export default function HomePage() {
                 Built for Responsive Manufacturing.
               </h2>
               <p className="text-white/80 text-base sm:text-lg leading-relaxed font-normal">
-                Our manufacturing and quality systems are backed by applicable certifications, regulatory requirements and documented processes.
+                Our manufacturing operations follow GMP-aligned quality systems, quality systems aligned to ISO 22716, documented batch checkpoints, and regulatory documentation support for domestic and export markets.
               </p>
-              
+
               <div className="flex flex-wrap gap-4 pt-2">
                 <div className="px-5 py-3 rounded-2xl bg-white/10 border border-[#2CB6C4]/40 text-center">
-                  <p className="text-xl font-bold text-[#8DE3E8]">GMP</p>
-                  <p className="text-xs text-white/70">Good Manufacturing Practices</p>
+                  <p className="text-xl font-bold text-[#8DE3E8]">GMP-Aligned</p>
+                  <p className="text-xs text-white/70">Controlled quality systems</p>
                 </div>
                 <div className="px-5 py-3 rounded-2xl bg-white/10 border border-[#2CB6C4]/40 text-center">
-                  <p className="text-xl font-bold text-[#8DE3E8]">ISO</p>
-                  <p className="text-xs text-white/70">ISO-certified quality standards</p>
+                  <p className="text-xl font-bold text-[#8DE3E8]">ISO 22716</p>
+                  <p className="text-xs text-white/70">Aligned cosmetic GMP systems</p>
                 </div>
                 <div className="px-5 py-3 rounded-2xl bg-white/10 border border-[#2CB6C4]/40 text-center">
-                  <p className="text-xl font-bold text-[#8DE3E8]">FDA</p>
-                  <p className="text-xs text-white/70">FDA registration / compliance</p>
+                  <p className="text-xl font-bold text-[#8DE3E8]">Documentation</p>
+                  <p className="text-xs text-white/70">Regulatory documentation support</p>
                 </div>
               </div>
 
               <div className="pt-2">
                 <Link
                   href="/quality"
-                  className="inline-flex items-center gap-2 bg-[#2CB6C4] hover:bg-[#239DAA] text-white px-7 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all shadow-md active:scale-[0.98] apple-press"
+                  className="inline-flex items-center gap-2 bg-[#136B75] hover:bg-[#0F555D] border border-[#2CB6C4]/40 text-white px-7 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all shadow-md active:scale-[0.98] apple-press"
                 >
-                  <span>Explore Quality &amp; Certificates</span>
+                  <span>Explore Quality &amp; Documentation</span>
                   <ArrowRight className="w-4 h-4 text-white" />
                 </Link>
               </div>
@@ -488,7 +490,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* OUR TRUSTED BRANDS / OUR TRUSTED PARTNERS - Immediately Above FAQ */}
+      {/* OUR TRUSTED BRANDS / PARTNERS */}
       <BrandPartnersSlider />
 
       {/* SECTION 14: FAQ */}
@@ -503,56 +505,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="space-y-3.5">
-            {faqs.map((faq, idx) => {
-              const isOpen = activeFaq === idx;
-              return (
-                <div
-                  key={faq.q}
-                  className="bg-white rounded-2xl overflow-hidden border border-[#B2E8EB] transition-all shadow-2xs hover:border-[#2CB6C4]"
-                >
-                  <button
-                    onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2CB6C4] min-h-[56px] apple-press"
-                    aria-expanded={isOpen}
-                  >
-                    <span className={cn(
-                      "text-base sm:text-lg transition-colors",
-                      isOpen ? "text-[#187580] font-bold" : "text-[#16393C] font-semibold"
-                    )}>
-                      {faq.q}
-                    </span>
-                    <motion.span
-                      animate={{ rotate: isOpen ? 180 : 0 }}
-                      transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-                      className={cn(
-                        "w-8 h-8 rounded-full flex items-center justify-center text-sm flex-shrink-0 transition-colors",
-                        isOpen ? "bg-[#2CB6C4] text-white" : "bg-[#DEF2F4] text-[#187580]"
-                      )}
-                    >
-                      <ChevronDown className="w-4 h-4" />
-                    </motion.span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-6 pt-1 text-sm text-[#2C5256] leading-relaxed border-t border-[#B2E8EB]/40 font-normal">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              );
-            })}
-          </div>
+          <HomeFaqAccordion faqs={companyFaqs} />
         </div>
       </section>
 
@@ -580,8 +533,7 @@ export default function HomePage() {
                 </div>
                 <div className="space-y-3">
                   <p className="text-xs uppercase tracking-wider text-[#136B75] font-bold">Phone &amp; WhatsApp</p>
-                  
-                  {/* Number 1: 93114 22855 */}
+
                   <div className="flex flex-wrap items-center gap-2.5 text-sm">
                     <span className="text-[#16393C] font-bold">+91 93114 22855</span>
                     <a
@@ -602,7 +554,6 @@ export default function HomePage() {
                     </a>
                   </div>
 
-                  {/* Number 2: 99103 93383 */}
                   <div className="flex flex-wrap items-center gap-2.5 text-sm">
                     <span className="text-[#16393C] font-bold">+91 99103 93383</span>
                     <a

@@ -341,10 +341,15 @@ function InquiryFormContent() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-[#144246] font-semibold mb-1">
+                      <label
+                        htmlFor="section-inquiry-category"
+                        className="block text-xs font-mono uppercase tracking-wider text-[#144246] font-semibold mb-1"
+                      >
                         Product Category *
                       </label>
                       <select
+                        id="section-inquiry-category"
+                        aria-label="Product Category"
                         value={formData.category}
                         onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-[#B2E8EB] bg-[#FBF9F5] text-sm text-[#144246] focus:outline-none focus:ring-2 focus:ring-[#2CB6C4]"
@@ -363,10 +368,15 @@ function InquiryFormContent() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-[#144246] font-semibold mb-1">
+                      <label
+                        htmlFor="section-inquiry-looking-for"
+                        className="block text-xs font-mono uppercase tracking-wider text-[#144246] font-semibold mb-1"
+                      >
                         What are you looking for? *
                       </label>
                       <select
+                        id="section-inquiry-looking-for"
+                        aria-label="What are you looking for"
                         value={formData.lookingFor}
                         onChange={(e) => setFormData({ ...formData, lookingFor: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-[#B2E8EB] bg-[#FBF9F5] text-sm text-[#144246] focus:outline-none focus:ring-2 focus:ring-[#2CB6C4]"

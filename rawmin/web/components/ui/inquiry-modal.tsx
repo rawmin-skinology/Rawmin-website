@@ -333,10 +333,15 @@ export default function InquiryModal() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-[#16393C]/80 mb-1.5 font-semibold">
+                      <label
+                        htmlFor="modal-inquiry-category"
+                        className="block text-xs font-mono uppercase tracking-wider text-[#16393C]/80 mb-1.5 font-semibold"
+                      >
                         Product Category *
                       </label>
                       <select
+                        id="modal-inquiry-category"
+                        aria-label="Product Category"
                         value={formData.category}
                         onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-[#B2E8EB] bg-[#FBF9F5] text-sm text-[#16393C] focus:outline-none focus:ring-2 focus:ring-[#2CB6C4] transition"
@@ -356,10 +361,15 @@ export default function InquiryModal() {
                   {/* Row 4: What are you looking for & MOQ */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono uppercase tracking-wider text-[#16393C]/80 mb-1.5 font-semibold">
+                      <label
+                        htmlFor="modal-inquiry-looking-for"
+                        className="block text-xs font-mono uppercase tracking-wider text-[#16393C]/80 mb-1.5 font-semibold"
+                      >
                         What are you looking for? *
                       </label>
                       <select
+                        id="modal-inquiry-looking-for"
+                        aria-label="What are you looking for"
                         value={formData.lookingFor}
                         onChange={(e) => setFormData({ ...formData, lookingFor: e.target.value })}
                         className="w-full px-3.5 py-2.5 rounded-xl border border-[#B2E8EB] bg-[#FBF9F5] text-sm text-[#16393C] focus:outline-none focus:ring-2 focus:ring-[#2CB6C4] transition"
@@ -426,7 +436,7 @@ export default function InquiryModal() {
                   {/* Trust indicator */}
                   <div className="flex items-center justify-between text-[11px] text-[#2C5256]/80 pt-1 border-t border-[#B2E8EB]/50">
                     <span>Direct response within 24 hours</span>
-                    <span>GMP | ISO | FDA Compliant</span>
+                    <span>GMP-Aligned | ISO 22716 Systems</span>
                   </div>
                 </form>
               )}

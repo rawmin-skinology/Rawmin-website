@@ -55,7 +55,7 @@ const MILESTONES: Milestone[] = [
     highlights: [
       "Expansion into 7 complete personal-care and cosmetic categories",
       "High-speed filling, automated induction sealing and packaging solutions",
-      "GMP and ISO-compliant documentation & regulatory guidance",
+      "GMP-aligned quality systems and regulatory documentation support",
     ],
     image: "/images/about/journey-2025.jpg",
     alt: "Rawmin Skinology formulation library and warehouse inventory in 2025",
@@ -126,9 +126,9 @@ export default function ExploreOurJourney() {
                 aria-controls={`panel-${item.year}`}
                 onClick={() => setSelectedIndex(idx)}
                 className={cn(
-                  "relative min-h-[58px] sm:min-h-[64px] rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 text-left transition-all duration-200 border cursor-pointer select-none active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2CB6C4]",
+                  "relative min-h-[58px] sm:min-h-[64px] rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 text-left transition-all duration-200 border cursor-pointer select-none active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#136B75]",
                   isSelected
-                    ? "bg-[#2CB6C4] text-white border-[#24A6B5] shadow-lg shadow-[#2CB6C4]/25 ring-2 ring-[#2CB6C4]/30"
+                    ? "bg-[#136B75] text-white border-[#0E545C] shadow-lg shadow-[#136B75]/25 ring-2 ring-[#136B75]/30"
                     : "bg-white/95 text-[#144246] border-[#B2E8EB] hover:bg-[#DEF2F4] hover:border-[#2CB6C4]/50 shadow-xs"
                 )}
               >
@@ -184,7 +184,6 @@ export default function ExploreOurJourney() {
                     src={activeMilestone.image}
                     alt={activeMilestone.alt}
                     fill
-                    priority
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
