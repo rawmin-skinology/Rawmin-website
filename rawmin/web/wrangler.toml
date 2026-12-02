@@ -1,7 +1,11 @@
 name = "rawmin-skinology"
-main = ".open-next/worker.js"
+main = "worker.mjs"
 compatibility_date = "2024-12-30"
-compatibility_flags = ["nodejs_compat"]
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public", "no_handle_cross_request_promise_resolution"]
+
+routes = [
+  { pattern = "rawminskinology.com", custom_domain = true }
+]
 
 [assets]
 directory = ".open-next/assets"
@@ -10,8 +14,38 @@ binding = "ASSETS"
 [observability]
 enabled = true
 
+[[d1_databases]]
+binding = "DB"
+database_name = "rawmin-db-production"
+database_id = "06cef6a2-f0f7-45c5-bbd6-64f975c92b76"
+migrations_dir = "migrations"
+
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://rawminskinology.com"
 NOTIFICATION_EMAIL = "info@rawminskinology.com"
 EMAIL_FROM = "RAWMIN Skinology <leads@rawminskinology.com>"
-ALLOW_DEV_FALLBACK = "true"
+ALLOW_DEV_FALLBACK = "false"
+STAGING_NOINDEX = "false"
+
+[env.staging]
+name = "rawmin-skinology-staging"
+workers_dev = true
+routes = []
+
+[env.staging.assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+run_worker_first = true
+
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "rawmin-db-staging"
+database_id = "66286da2-90fc-44e7-9c73-7444c0a55c0f"
+migrations_dir = "migrations"
+
+[env.staging.vars]
+NEXT_PUBLIC_SITE_URL = "https://rawmin-skinology-staging.rawminskinology.workers.dev"
+NOTIFICATION_EMAIL = "info@rawminskinology.com"
+EMAIL_FROM = "RAWMIN Skinology Staging <leads@rawminskinology.com>"
+ALLOW_DEV_FALLBACK = "false"
+STAGING_NOINDEX = "true"
