@@ -93,7 +93,7 @@ export default function AdminInquiriesPage() {
 
   const handleLogout = async () => {
     try {
-      await fetch("/api/admin/login", { method: "DELETE" });
+      await fetch("/api/admin/logout", { method: "POST" });
       setIsAuthenticated(false);
       setInquiries([]);
       setSelectedInquiry(null);
@@ -214,7 +214,7 @@ export default function AdminInquiriesPage() {
               </span>
               <span className="text-xs text-stone-400">•</span>
               <span className="text-xs text-stone-500 font-mono">
-                data/inquiries.jsonl
+                Cloudflare D1
               </span>
             </div>
             <h1 className="text-3xl font-serif font-medium tracking-tight text-[#121614]">

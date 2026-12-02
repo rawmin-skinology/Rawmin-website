@@ -6,6 +6,8 @@ import {
   updateInquiryEmailStatus,
   isDuplicateSubmission,
   getInquiryById,
+  deleteInquiryById,
+  checkAndRecordRateLimit,
 } from "@/lib/inquiries";
 import { sendInquiryNotification } from "@/lib/email";
 import { isAuthorizedAdmin } from "@/lib/auth";
@@ -13,10 +15,15 @@ import { isAuthorizedAdmin } from "@/lib/auth";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const hits = new Map<string, number[]>(); // Simple per-IP rate limit: 10 submissions / 10 min
+function getClientIp(req: Request): string {
+  return (
+    req.headers.get("cf-connecting-ip") ||
+    (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    "unknown"
+  );
+}
 
 export async function GET(req: Request) {
-  // Enforce server-side authentication for customer inquiry data
   if (!isAuthorizedAdmin(req)) {
     return NextResponse.json(
       { error: "Unauthorized. Please authenticate as an administrator to access inquiry data." },
@@ -33,18 +40,34 @@ export async function GET(req: Request) {
   }
 }
 
-export async function POST(req: Request) {
-  const ip = (req.headers.get("x-forwarded-for") || "local").split(",")[0].trim();
-  const now = Date.now();
-  const recent = (hits.get(ip) || []).filter((t) => now - t < 600000);
-
-  if (recent.length >= 10) {
-    return NextResponse.json(
-      { error: "Too many submissions. Please wait a few minutes before submitting another brief." },
-      { status: 429 }
-    );
+export async function DELETE(req: Request) {
+  if (!isAuthorizedAdmin(req)) {
+    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
   }
 
+  try {
+    const url = new URL(req.url);
+    let id: string | number | null = url.searchParams.get("id");
+    if (!id) {
+      const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+      if (body?.id !== undefined) id = String(body.id);
+    }
+    if (!id) {
+      return NextResponse.json({ error: "Inquiry id is required." }, { status: 400 });
+    }
+
+    const deleted = await deleteInquiryById(id);
+    if (!deleted) {
+      return NextResponse.json({ error: "Inquiry not found." }, { status: 404 });
+    }
+    return NextResponse.json({ ok: true, deletedId: id });
+  } catch (err) {
+    console.error("[INQUIRIES DELETE ERROR]", err);
+    return NextResponse.json({ error: "Failed to delete inquiry." }, { status: 500 });
+  }
+}
+
+export async function POST(req: Request) {
   let body: unknown;
   try {
     const rawText = await req.text();
@@ -57,7 +80,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
   }
 
-  // Handle retry email action from Admin
+  // Admin retry_email action (authenticated)
   const rawBody = body as Record<string, unknown>;
   if (rawBody?.action === "retry_email" && rawBody?.id) {
     if (!isAuthorizedAdmin(req)) {
@@ -72,39 +95,49 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: mailResult.success, error: mailResult.error });
   }
 
+  const ip = getClientIp(req);
+  try {
+    const allowed = await checkAndRecordRateLimit(`inquiries:${ip}`, 10, 10 * 60 * 1000);
+    if (!allowed) {
+      return NextResponse.json(
+        { error: "Too many submissions. Please wait a few minutes before submitting another brief." },
+        { status: 429 }
+      );
+    }
+  } catch (rlErr) {
+    console.error("[RATE LIMIT CHECK ERROR]", rlErr);
+  }
+
   const v = validate(body);
   if (!v.ok) {
     return NextResponse.json({ error: v.error }, { status: 400 });
   }
 
-  // Honeypot spam check - quietly acknowledge without saving
   if (v.spam) {
     return NextResponse.json({ ok: true }, { status: 201 });
   }
 
-  // Prevent accidental duplicate submissions
-  const isDuplicate = await isDuplicateSubmission(v.data.email, v.data.phone, v.data.message);
-  if (isDuplicate) {
-    return NextResponse.json(
-      { error: "We have already received your inquiry. Our technical team is reviewing it and will contact you shortly." },
-      { status: 409 }
-    );
-  }
-
-  recent.push(now);
-  hits.set(ip, recent);
-
   try {
-    // 1. Permanently save lead into PostgreSQL Database (or local dev memory)
+    const isDuplicate = await isDuplicateSubmission(v.data.email, v.data.phone, v.data.message);
+    if (isDuplicate) {
+      return NextResponse.json(
+        { error: "We have already received your inquiry. Our technical team is reviewing it and will contact you shortly." },
+        { status: 409 }
+      );
+    }
+
     const rec = await saveInquiry(v.data);
 
-    // 2. Dispatch email notification via Resend HTTP API (or SMTP fallback)
     try {
       const emailRes = await sendInquiryNotification(rec);
       await updateInquiryEmailStatus(rec.id, emailRes.success ? "sent" : "failed");
     } catch (mailErr) {
       console.error("[EMAIL NOTIFICATION FAILED]", mailErr);
-      await updateInquiryEmailStatus(rec.id, "failed");
+      try {
+        await updateInquiryEmailStatus(rec.id, "failed");
+      } catch {
+        // Keep inquiry safely persisted even if email status update fails
+      }
     }
 
     return NextResponse.json({ ok: true, id: rec.id }, { status: 201 });

@@ -1,11 +1,40 @@
 import { NextResponse } from "next/server";
-import { isValidAdminPassword, createAdminToken } from "@/lib/auth";
+import {
+  isAdminAuthConfigured,
+  isValidAdminPassword,
+  createAdminTokenFromEnv,
+} from "@/lib/auth";
+import { checkAndRecordRateLimit } from "@/lib/inquiries";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
   try {
+    if (!isAdminAuthConfigured()) {
+      return NextResponse.json(
+        { error: "Administrator authentication is not configured in production." },
+        { status: 503 }
+      );
+    }
+
+    const ip =
+      req.headers.get("cf-connecting-ip") ||
+      (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+      "unknown";
+
+    try {
+      const allowed = await checkAndRecordRateLimit(`admin-login:${ip}`, 10, 15 * 60 * 1000);
+      if (!allowed) {
+        return NextResponse.json(
+          { error: "Too many login attempts. Please wait 15 minutes before trying again." },
+          { status: 429 }
+        );
+      }
+    } catch (rlErr) {
+      console.error("[ADMIN LOGIN RATE LIMIT ERROR]", rlErr);
+    }
+
     const rawText = await req.text();
     const cleanText = rawText.replace(/^\uFEFF/, "").trim();
     if (!cleanText) {
@@ -14,19 +43,21 @@ export async function POST(req: Request) {
     const body = JSON.parse(cleanText);
 
     const { password } = body || {};
-    if (!password || !isValidAdminPassword(password)) {
+    if (!password || typeof password !== "string" || !isValidAdminPassword(password)) {
       return NextResponse.json({ error: "Invalid admin password." }, { status: 401 });
     }
 
-    const secret = process.env.ADMIN_PASSWORD || process.env.ADMIN_SECRET_KEY || "rawmin2026";
-    const token = createAdminToken(secret);
+    const token = createAdminTokenFromEnv();
+    if (!token) {
+      return NextResponse.json({ error: "Authentication configuration error." }, { status: 503 });
+    }
+
     const response = NextResponse.json({ ok: true, message: "Authenticated successfully." });
-    
     response.cookies.set("admin_session", token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+      maxAge: 60 * 60 * 24 * 7,
       path: "/",
     });
 

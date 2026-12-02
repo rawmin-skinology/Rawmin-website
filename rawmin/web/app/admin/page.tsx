@@ -117,7 +117,7 @@ export default function AdminPage() {
         setAuthenticated(true);
         setPassword("");
       } else {
-        setLoginError(data.error || "Incorrect password. Default dev password is rawmin2026.");
+        setLoginError(data.error || "Incorrect administrator password.");
       }
     } catch {
       setLoginError("Failed to sign in. Please verify your connection.");
@@ -426,7 +426,7 @@ export default function AdminPage() {
               <CheckCircle className="w-4 h-4 text-[#2CB6C4]" />
             </div>
             <p className="text-sm font-semibold text-[#16393C] mt-2">
-              SQLite (rawmin.db)
+              Cloudflare D1
             </p>
           </div>
         </div>

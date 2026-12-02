@@ -1,4 +1,4 @@
-import { isPostgresConfigured, queryPostgres, initPostgresSchema } from "./db";
+import { ensureD1Schema, getD1Database } from "./db";
 
 export type InquiryInput = {
   name: string;
@@ -22,10 +22,29 @@ export type Inquiry = InquiryInput & {
 
 type Result = { ok: true; spam: boolean; data: InquiryInput } | { ok: false; error: string };
 
-// In-memory development store used ONLY when DATABASE_URL is not configured during offline local testing
+// In-memory store strictly restricted to non-production local development when D1 is unavailable
 const devInquiries = new Map<string | number, Inquiry>();
+const devRateLimits = new Map<string, number[]>();
 
 const s = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+function mapDbRow(r: Record<string, unknown>): Inquiry {
+  return {
+    id: r.id as string | number,
+    name: String(r.full_name || ""),
+    company: String(r.company || ""),
+    email: String(r.email || ""),
+    phone: String(r.phone || ""),
+    country: String(r.country || "India"),
+    category: String(r.product_category || "General"),
+    lookingFor: String(r.service_type || "Custom Formulation"),
+    quantity: String(r.quantity || ""),
+    message: String(r.message || ""),
+    status: String(r.status || "new"),
+    emailStatus: (r.email_status as Inquiry["emailStatus"]) || "pending",
+    createdAt: r.created_at ? new Date(String(r.created_at)).toISOString() : new Date().toISOString(),
+  };
+}
 
 export function validate(body: unknown): Result {
   const b = (body ?? {}) as Record<string, unknown>;
@@ -60,28 +79,66 @@ export function validate(body: unknown): Result {
   return { ok: true, spam: false, data };
 }
 
-export async function isDuplicateSubmission(email: string, phone: string, message: string): Promise<boolean> {
-  // 1. PostgreSQL check (Workers / Production / Staging)
-  if (isPostgresConfigured()) {
-    try {
-      await initPostgresSchema();
-      const result = await queryPostgres(
-        `SELECT id FROM enquiries
-         WHERE email = $1 AND phone = $2 AND message = $3
-         AND created_at >= NOW() - INTERVAL '5 minutes'
-         LIMIT 1`,
-        [email, phone, message]
-      );
-      return (result.rowCount ?? 0) > 0;
-    } catch (pgErr) {
-      console.error("[PG DEDUP CHECK ERROR]", pgErr);
-      if (process.env.NODE_ENV === "production") {
-        throw pgErr;
-      }
+function assertDevFallbackAllowed(): void {
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "[DATABASE CONFIG ERROR] Cloudflare D1 binding DB is strictly required in production."
+    );
+  }
+}
+
+export async function checkAndRecordRateLimit(
+  key: string,
+  maxHits: number,
+  windowMs: number
+): Promise<boolean> {
+  const now = Date.now();
+  const cutoff = now - windowMs;
+
+  const d1 = await getD1Database();
+  if (d1) {
+    await ensureD1Schema(d1);
+    await d1.prepare(`DELETE FROM rate_limits WHERE ts < ?`).bind(cutoff).run();
+    const countRow = await d1
+      .prepare(`SELECT COUNT(*) AS cnt FROM rate_limits WHERE key = ? AND ts >= ?`)
+      .bind(key, cutoff)
+      .first<{ cnt: number }>();
+    const count = Number(countRow?.cnt ?? 0);
+    if (count >= maxHits) {
+      return false;
     }
+    await d1.prepare(`INSERT INTO rate_limits (key, ts) VALUES (?, ?)`).bind(key, now).run();
+    return true;
   }
 
-  // 2. Development In-Memory Deduplication
+  const recent = (devRateLimits.get(key) || []).filter((t) => t >= cutoff);
+  if (recent.length >= maxHits) {
+    return false;
+  }
+  recent.push(now);
+  devRateLimits.set(key, recent);
+  return true;
+}
+
+export async function isDuplicateSubmission(email: string, phone: string, message: string): Promise<boolean> {
+  const fiveMinAgoIso = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+
+  const d1 = await getD1Database();
+  if (d1) {
+    await ensureD1Schema(d1);
+    const existing = await d1
+      .prepare(
+        `SELECT id FROM enquiries
+         WHERE email = ? AND phone = ? AND message = ?
+         AND created_at >= ?
+         LIMIT 1`
+      )
+      .bind(email, phone, message, fiveMinAgoIso)
+      .first<{ id: number }>();
+    return Boolean(existing?.id);
+  }
+
+  assertDevFallbackAllowed();
   const fiveMinAgo = Date.now() - 5 * 60 * 1000;
   for (const item of devInquiries.values()) {
     if (
@@ -93,25 +150,26 @@ export async function isDuplicateSubmission(email: string, phone: string, messag
       return true;
     }
   }
-
   return false;
 }
 
 export async function saveInquiry(d: InquiryInput): Promise<Inquiry> {
   const now = new Date().toISOString();
 
-  // 1. PostgreSQL Persistence Layer (Cloudflare Workers, Staging & Production)
-  if (isPostgresConfigured()) {
-    await initPostgresSchema();
-    const result = await queryPostgres(
-      `INSERT INTO enquiries (
-        full_name, company, email, phone, country,
-        product_category, service_type, quantity, message,
-        status, quotation_sent, consent, email_status,
-        created_at, updated_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'new', false, false, 'pending', NOW(), NOW())
-      RETURNING id, created_at`,
-      [
+  const d1 = await getD1Database();
+  if (d1) {
+    await ensureD1Schema(d1);
+    const row = await d1
+      .prepare(
+        `INSERT INTO enquiries (
+          full_name, company, email, phone, country,
+          product_category, service_type, quantity, message,
+          status, quotation_sent, consent, email_status,
+          created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', 0, 0, 'pending', ?, ?)
+        RETURNING id, created_at`
+      )
+      .bind(
         d.name,
         d.company,
         d.email,
@@ -121,28 +179,24 @@ export async function saveInquiry(d: InquiryInput): Promise<Inquiry> {
         d.lookingFor || "Custom Formulation",
         d.quantity || "",
         d.message,
-      ]
-    );
+        now,
+        now
+      )
+      .first<{ id: number; created_at: string }>();
 
-    const row = result.rows[0];
-    const rec: Inquiry = {
+    if (!row?.id) {
+      throw new Error("[D1 INSERT ERROR] Failed to persist inquiry row.");
+    }
+    return {
       id: row.id,
-      createdAt: row.created_at ? new Date(row.created_at).toISOString() : now,
+      createdAt: row.created_at || now,
       emailStatus: "pending",
       status: "new",
       ...d,
     };
-    return rec;
   }
 
-  // 2. Production Environment Guard
-  if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEV_FALLBACK !== "true") {
-    throw new Error(
-      "[DATABASE CONFIG ERROR] DATABASE_URL (or Hyperdrive binding) is strictly required in production/staging environments."
-    );
-  }
-
-  // 3. Local Development in-memory fallback
+  assertDevFallbackAllowed();
   const id = Date.now();
   const rec: Inquiry = {
     id,
@@ -159,22 +213,19 @@ export async function updateInquiryEmailStatus(
   id: string | number,
   emailStatus: "sent" | "failed" | "pending"
 ): Promise<void> {
-  // 1. PostgreSQL Update
-  if (isPostgresConfigured()) {
-    try {
-      await initPostgresSchema();
-      await queryPostgres(
-        `UPDATE enquiries SET email_status = $1, updated_at = NOW() WHERE id = $2`,
-        [emailStatus, id]
-      );
-      return;
-    } catch (pgErr) {
-      console.error("[PG EMAIL STATUS UPDATE ERROR]", pgErr);
-      if (process.env.NODE_ENV === "production") throw pgErr;
-    }
+  const now = new Date().toISOString();
+
+  const d1 = await getD1Database();
+  if (d1) {
+    await ensureD1Schema(d1);
+    await d1
+      .prepare(`UPDATE enquiries SET email_status = ?, updated_at = ? WHERE id = ?`)
+      .bind(emailStatus, now, Number(id))
+      .run();
+    return;
   }
 
-  // 2. Development in-memory update
+  assertDevFallbackAllowed();
   const item = devInquiries.get(id);
   if (item) {
     item.emailStatus = emailStatus;
@@ -183,62 +234,42 @@ export async function updateInquiryEmailStatus(
 }
 
 export async function listInquiries(): Promise<Inquiry[]> {
-  // 1. PostgreSQL Listing
-  if (isPostgresConfigured()) {
-    await initPostgresSchema();
-    const result = await queryPostgres(`SELECT * FROM enquiries ORDER BY id DESC`);
-    return result.rows.map((r) => ({
-      id: r.id,
-      name: r.full_name,
-      company: r.company,
-      email: r.email,
-      phone: r.phone,
-      country: r.country || "India",
-      category: r.product_category,
-      lookingFor: r.service_type,
-      quantity: r.quantity || "",
-      message: r.message,
-      status: r.status,
-      emailStatus: r.email_status || "pending",
-      createdAt: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
-    }));
+  const d1 = await getD1Database();
+  if (d1) {
+    await ensureD1Schema(d1);
+    const res = await d1.prepare(`SELECT * FROM enquiries ORDER BY id DESC`).all();
+    return (res.results || []).map(mapDbRow);
   }
 
-  // 2. Production Guard
-  if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEV_FALLBACK !== "true") {
-    throw new Error(
-      "[DATABASE CONFIG ERROR] DATABASE_URL (or Hyperdrive binding) is strictly required in production/staging environments."
-    );
-  }
-
-  // 3. Development in-memory listing
+  assertDevFallbackAllowed();
   return Array.from(devInquiries.values()).reverse();
 }
 
 export async function getInquiryById(id: string | number): Promise<Inquiry | null> {
-  // 1. PostgreSQL Retrieval
-  if (isPostgresConfigured()) {
-    await initPostgresSchema();
-    const result = await queryPostgres(`SELECT * FROM enquiries WHERE id = $1`, [id]);
-    if (result.rows.length === 0) return null;
-    const r = result.rows[0];
-    return {
-      id: r.id,
-      name: r.full_name,
-      company: r.company,
-      email: r.email,
-      phone: r.phone,
-      country: r.country || "India",
-      category: r.product_category,
-      lookingFor: r.service_type,
-      quantity: r.quantity || "",
-      message: r.message,
-      status: r.status,
-      emailStatus: r.email_status || "pending",
-      createdAt: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
-    };
+  const d1 = await getD1Database();
+  if (d1) {
+    await ensureD1Schema(d1);
+    const row = await d1
+      .prepare(`SELECT * FROM enquiries WHERE id = ? LIMIT 1`)
+      .bind(Number(id))
+      .first();
+    return row ? mapDbRow(row) : null;
   }
 
-  // 2. Development in-memory lookup
+  assertDevFallbackAllowed();
   return devInquiries.get(id) || null;
+}
+
+export async function deleteInquiryById(id: string | number): Promise<boolean> {
+  const d1 = await getD1Database();
+  if (d1) {
+    await ensureD1Schema(d1);
+    const existing = await getInquiryById(id);
+    if (!existing) return false;
+    await d1.prepare(`DELETE FROM enquiries WHERE id = ?`).bind(Number(id)).run();
+    return true;
+  }
+
+  assertDevFallbackAllowed();
+  return devInquiries.delete(id);
 }
