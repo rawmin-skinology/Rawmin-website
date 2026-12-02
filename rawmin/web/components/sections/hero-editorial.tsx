@@ -104,7 +104,7 @@ export default function HeroEditorial() {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-black/10 bg-white">
               <div className="relative h-96 sm:h-[460px] w-full">
                 <Image
-                  src="/pdf-images/page_030_0_X30.jpg"
+                  src="/images/home/cleanroom-cream-filling.png"
                   alt="RAWMIN Skinology cleanroom manufacturing facility and automated filling lines"
                   fill
                   className="object-cover"

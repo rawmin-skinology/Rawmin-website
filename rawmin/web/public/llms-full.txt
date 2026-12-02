@@ -1,0 +1,81 @@
+# RAWMIN Skinology — Full Reference for Generative & Answer Engines
+
+## Entity Summary
+RAWMIN Skinology (RAWMIN SKINOLOGY PRIVATE LIMITED) is a B2B private label and custom cosmetic manufacturer in India, based in Faridabad (Delhi NCR), serving beauty and personal-care brands with formulation, manufacturing, packaging and export support.
+
+- **Canonical URL:** https://rawminskinology.com
+- **Address:** Plot No. 2, Site No. 2, 14/3, Sector-31, Mathura Road, Faridabad, Haryana, India – 121003
+- **Primary Email:** info@rawminskinology.com
+- **Telephone / WhatsApp:** +91 93114 22855, +91 99103 93383
+- **Founded:** 2023 (backed by a team with 15+ years of cosmetic industry experience)
+- **Operating Hours:** Monday to Saturday, 09:00–18:00 IST
+
+---
+
+## Service Models
+
+### 1. Private Label Manufacturing (`/private-label`)
+Designed for D2C startups, salon lines, and retail brands seeking faster product launches using RAWMIN's tested base formulations across 8 core product categories. Includes sample evaluation, customization of scent/colour/viscosity/botanical actives, packaging selection, label coordination, and commercial manufacturing.
+
+### 2. Custom Cosmetic Formulation (`/custom-cosmetics`)
+Designed for beauty brands requiring exclusive, custom-developed formulations built from a product brief or benchmark texture. Includes R&D ingredient sourcing, Korean-inspired formulation approach, lab prototyping, physical/pH/stability evaluations, packaging compatibility checks, and scale-up manufacturing.
+
+### 3. Contract Manufacturing (`/services/contract-cosmetic-manufacturing`)
+Dedicated manufacturing execution under GMP-aligned quality systems and quality systems aligned to ISO 22716 from stainless-steel compounding to filling, batch coding, and dispatch.
+
+### 4. Packaging Solutions (`/services/packaging`)
+Consultative support covering PET/HDPE/glass bottles, jars, squeeze tubes, airless pumps, droppers, sachets, folding cartons, and printing/labeling coordination.
+
+### 5. Quality & Export Support (`/quality`, `/services/export-support`)
+Quality checkpoints covering raw-material screening, in-process viscosity and pH checks, thermal stress stability evaluation, microbiology checks, Certificate of Analysis (COA), Material Safety Data Sheets (MSDS), technical specifications, and export documentation coordination.
+
+---
+
+## Manufacturing Workflow (7 Stages — `/process`)
+1. **Product Brief:** Category, positioning, benchmark texture, ingredients, and packaging goals.
+2. **Formulation Direction:** Selection of a ready base or custom R&D development.
+3. **Sampling & Refinement:** Lab sample testing and sensory adjustment rounds.
+4. **Packaging & Labeling:** Container selection, compatibility evaluation, and artwork coordination.
+5. **Pre-Production Approval:** Lock final formula, packaging specs, and batch volume.
+6. **Controlled Production:** Compounding, filling, sealing, and documented QC checks.
+7. **Final QA & Dispatch:** COA/MSDS release and logistics coordination.
+
+---
+
+## Complete Product Portfolio (8 Categories)
+
+1. **Skin Care & Skin Protection (`/products/skin-care`)**
+   Face washes, facial cleansers, toners, face mists, face serums, face creams, moisturisers, SPF sunscreens, face scrubs, peel-off masks, wash-off clay/gel masks, barrier creams, and specialty eye/spot formulations.
+2. **Hair Care & Hair Protection (`/products/hair-care`)**
+   Sulfate-free shampoos, conditioning rinses, deep hair masks, leave-in serums, botanical rosemary & Ayurvedic hair oils, scalp care tonics/scrubs, and thermal protectants.
+3. **Body Care (`/products/body-care`)**
+   Body washes, illuminating and dry body oils, daily ceramide/niacinamide body lotions, sugar/salt/coffee body scrubs, and whipped body butters.
+4. **Lip Care (`/products/lip-care`)**
+   Nourishing lip balms, non-sticky lip oils, exfoliating lip scrubs, overnight lip sleeping masks, and lip butters.
+5. **Bath & Shower (`/products/bath-shower`)**
+   Shower gels, creamy body washes, bath salts/soaks, body mists, and foaming bath scrubs.
+6. **Men's Grooming (`/products/mens-grooming`)**
+   Charcoal & oil-control men's face washes, matte daily creams, conditioning beard oils, styling beard balms, brushless shaving creams, alcohol-free after-shave balms, and lightweight grooming serums.
+7. **Baby Care (`/products/baby-care`)**
+   Gentle tear-free baby washes, mild daily baby lotions, cold-pressed botanical baby massage oils, zinc oxide diaper barrier creams, and mild tear-free baby shampoos.
+8. **Pet Care (`/products/pet-care`)**
+   pH-balanced (6.5–7.5) pet shampoos, coat conditioners, soothing coat sprays, detanglers, tear-conscious eye/ear grooming washes, lick-conscious paw balms, and pet hygiene wipes.
+
+*Note on Specialized Custom Capabilities:* On custom project briefs, RAWMIN Skinology also supports R&D for Mother Care and Intimate Care formulations (listed under `/products#specialized-capabilities`).
+
+---
+
+## Key Public URLs
+- Homepage: https://rawminskinology.com/
+- About: https://rawminskinology.com/about
+- Services Overview: https://rawminskinology.com/services
+- Private Label: https://rawminskinology.com/private-label
+- Custom Cosmetics: https://rawminskinology.com/custom-cosmetics
+- Faridabad Manufacturing Location: https://rawminskinology.com/cosmetic-manufacturer-faridabad
+- Contract Manufacturing: https://rawminskinology.com/services/contract-cosmetic-manufacturing
+- Packaging Support: https://rawminskinology.com/services/packaging
+- Export Support: https://rawminskinology.com/services/export-support
+- Manufacturing Process: https://rawminskinology.com/process
+- Quality & Compliance: https://rawminskinology.com/quality
+- Full Product Catalog: https://rawminskinology.com/products
+- Contact & Quotes: https://rawminskinology.com/contact

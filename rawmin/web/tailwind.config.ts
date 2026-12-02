@@ -54,6 +54,7 @@ export default {
         serif: ["var(--font-aeonik)", "Aeonik", "Aeonik Light", "sans-serif"],
         display: ["var(--font-aeonik)", "Aeonik", "Aeonik Light", "sans-serif"],
         mono: ["var(--font-manrope)", "Manrope", "monospace"],
+        helvetica: ["'Helvetica Neue'", "Helvetica", "Arial", "sans-serif"],
       },
     },
   },

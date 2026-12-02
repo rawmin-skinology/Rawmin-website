@@ -59,7 +59,7 @@ export default function CertificationsSection({
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2CB6C4]/10 border border-[#2CB6C4]/20 mb-4">
             <ShieldCheck className="w-3.5 h-3.5 text-[#2CB6C4]" />
             <span className="text-[11px] uppercase tracking-[0.12em] font-semibold text-[#2CB6C4]">
-              Verified Compliance &amp; Accreditations
+              Compliance Documentation
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif text-[#16393C] tracking-tight">

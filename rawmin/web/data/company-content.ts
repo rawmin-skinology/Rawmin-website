@@ -103,9 +103,9 @@ export const ourServices = [
     subtitle: "From feasibility to documentation and compliance.",
     description: "From quality assurance and product feasibility to documentation and regulatory guidance, we help brands meet the requirements of developing and manufacturing cosmetic products.",
     capabilities: [
-      "GMP-aligned manufacturing standards",
-      "ISO-certified quality management",
-      "FDA registration & compliance guidance",
+      "Manufactured under GMP-aligned quality systems",
+      "Quality systems aligned to ISO 22716",
+      "Regulatory documentation support",
       "Documented batch records & release testing",
       "COA, specifications and MSDS support",
     ],
@@ -260,23 +260,23 @@ export const conceptToFinishSteps = [
 
 export const certifications = [
   {
-    title: "GMP Certified",
+    title: "GMP-Aligned Quality Systems",
     subtitle: "Good Manufacturing Practices",
     description: "Strict hygiene controls, environmental monitoring, and controlled manufacturing environments.",
     logo: IMAGES.quality.certGmp,
     link: "/certificates/gmp.pdf",
   },
   {
-    title: "ISO-Certified Standards",
-    subtitle: "ISO 9001 & ISO 22716",
-    description: "Internationally recognized standard for cosmetic production, storage, quality control, and transport.",
+    title: "ISO 22716 Quality Systems",
+    subtitle: "Aligned to ISO 9001 & ISO 22716",
+    description: "Quality systems aligned to internationally recognized standards for cosmetic production, storage, and quality control.",
     logo: IMAGES.quality.certIso,
     link: "/certificates/iso-9001-2015.pdf",
   },
   {
-    title: "FDA Registration",
-    subtitle: "FDA Compliance",
-    description: "Manufacturing standards aligned with regulatory requirements for Indian and international beauty markets.",
+    title: "Regulatory Documentation Support",
+    subtitle: "Compliance Documentation",
+    description: "Manufacturing documentation and COA/MSDS support aligned with domestic and export regulatory requirements.",
     logo: IMAGES.quality.certFda,
     link: "/certificates/fda-compliance.pdf",
   },

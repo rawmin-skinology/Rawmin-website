@@ -6,12 +6,13 @@ import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, Package, ShieldCheck, Layers, FlaskConical, FileText, Check, Zap, Sparkles } from "lucide-react";
 import InquiryForm from "@/components/InquiryForm";
 import { SITE } from "@/lib/constants";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, serviceJsonLd } from "@/lib/seo";
+import { AeoBreadcrumbs, AeoComparisonTable, AeoFaqSection } from "@/components/seo/aeo-sections";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Private Label Cosmetic Manufacturing | RAWMIN SKINOLOGY",
+  title: "Private Label Skincare Manufacturing India | RAWMIN",
   description:
-    "Bring your beauty brand to market with established formulations adapted to your requirements. Explore RAWMIN Skinology's private label skincare, haircare, and personal-care manufacturing in India.",
+    "Launch beauty and personal-care lines faster with RAWMIN Skinology ready formulations, sampling, packaging support and manufacturing in India.",
   path: "/private-label",
   keywords: [
     "Private label cosmetic manufacturer India",
@@ -23,15 +24,37 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const plCategories = [
-  { num: "01", name: "Skin Care & Skin Protection", desc: "Products for everyday skin care and skin protection." },
-  { num: "02", name: "Skin Cleansers", desc: "Cleansing formats for different skin-care routines." },
-  { num: "03", name: "Hair Care & Hair Protection", desc: "Products for everyday hair care and hair protection." },
-  { num: "04", name: "Hair Cleansers", desc: "Shampoo and cleansing formats for hair-care ranges." },
-  { num: "05", name: "Body Care", desc: "Body cleansers, oils, lotions, scrubs and body butters." },
-  { num: "06", name: "Lip Care", desc: "Lip balms, oils, scrubs, masks and butters." },
-  { num: "07", name: "Bath & Shower", desc: "Bath and shower cleansing and personal-care formats." },
-  { num: "09", name: "Men’s Grooming", desc: "Grooming formats for men’s skin and hair care." },
-  { num: "10", name: "Baby Care", desc: "Gentle baby-care formats for everyday use." },
+  { num: "01", name: "Skin Care & Skin Protection", desc: "Products for everyday skin care, cleansers, serums, creams and sun protection." },
+  { num: "02", name: "Hair Care & Hair Protection", desc: "Shampoos, conditioners, scalp care, hair oils, serums and hair masks." },
+  { num: "03", name: "Body Care", desc: "Body cleansers, oils, lotions, scrubs and whipped body butters." },
+  { num: "04", name: "Lip Care", desc: "Lip balms, tinted lip oils, scrubs, masks and butter treatments." },
+  { num: "05", name: "Bath & Shower", desc: "Bath gels, shower washes, body mists and exfoliating bath scrubs." },
+  { num: "06", name: "Men’s Grooming", desc: "Grooming formats for men’s skin care, beard care and shaving routines." },
+  { num: "07", name: "Baby Care", desc: "Gentle daily baby-care formats for washes, lotions, oils and creams." },
+  { num: "08", name: "Pet Care", desc: "Mild pH-balanced pet shampoos, conditioners, balms and hygiene products." },
+];
+
+const plFaqs = [
+  {
+    question: "How does private label cosmetic manufacturing work at RAWMIN Skinology?",
+    answer:
+      "You choose from ready formulations across our 8 product categories, evaluate samples, request suitable fragrance, colour or texture adjustments, finalise packaging, and move into production.",
+  },
+  {
+    question: "Can I customize ready private label formulas?",
+    answer:
+      "Yes. While starting from tested base formulas saves development time, we support adjustments to fragrance, colour, texture, or select botanical and active ingredients.",
+  },
+  {
+    question: "Do you supply samples before bulk production?",
+    answer:
+      "Yes. Sample preparation and evaluation are built into our onboarding process before production specifications and packaging are locked.",
+  },
+  {
+    question: "Does RAWMIN Skinology support packaging and label artwork?",
+    answer:
+      "Yes. Our team assists with packaging format selection (bottles, jars, tubes, pumps, droppers) and label/artwork coordination.",
+  },
 ];
 
 const plSteps = [
@@ -45,8 +68,21 @@ const plSteps = [
 ];
 
 export default function PrivateLabelPage() {
+  const plSchema = serviceJsonLd({
+    name: "Private Label Cosmetic Manufacturing",
+    description:
+      "Ready cosmetic and personal-care formulations with sample evaluation, packaging selection, and contract manufacturing under your brand in India.",
+    url: "/private-label",
+    serviceType: "Private Label Cosmetic Manufacturing",
+  });
+
   return (
     <div className="w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(plSchema) }}
+      />
+      <AeoBreadcrumbs items={[{ name: "Private Label", path: "/private-label" }]} />
       {/* 01. Opening Section */}
       <section className="py-20 sm:py-24 bg-[#FBF9F5] text-[#121614] border-b border-[#121614]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -316,18 +352,24 @@ export default function PrivateLabelPage() {
 
             <div className="flex flex-wrap gap-4 pt-2">
               <span className="px-5 py-2.5 rounded-xl bg-white border border-[#B2E8EB] font-bold text-[#136B75] shadow-2xs">
-                GMP
+                GMP-Aligned Systems
               </span>
               <span className="px-5 py-2.5 rounded-xl bg-white border border-[#B2E8EB] font-bold text-[#136B75] shadow-2xs">
-                ISO
+                ISO 22716 Aligned
               </span>
               <span className="px-5 py-2.5 rounded-xl bg-white border border-[#B2E8EB] font-bold text-[#136B75] shadow-2xs">
-                FDA
+                Regulatory Documentation Support
               </span>
             </div>
           </div>
         </div>
       </section>
+
+      <AeoComparisonTable />
+      <AeoFaqSection
+        heading="Private Label Manufacturing: FAQs"
+        faqs={plFaqs}
+      />
 
       {/* Inquiry Form Section */}
       <section id="inquiry" className="py-20 sm:py-24 bg-[#EDF8F9]">

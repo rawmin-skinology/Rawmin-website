@@ -20,7 +20,7 @@ import BreadcrumbNav from "@/components/products/breadcrumb-nav";
 import ProductEnquiryCta from "@/components/products/product-enquiry-cta";
 import RelatedProducts from "@/components/products/related-products";
 import ProductGallery from "@/components/products/product-gallery";
-import { buildMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 interface ProductPageProps {
   params: Promise<{
@@ -47,9 +47,20 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
+  const candidateTitle =
+    product.seoTitle.length <= 60
+      ? product.seoTitle
+      : `${product.name} Manufacturer India | RAWMIN`;
+  const finalTitle =
+    candidateTitle.length <= 60 ? candidateTitle : `${product.name} | RAWMIN`;
+  const finalDescription =
+    product.seoDescription.length <= 155
+      ? product.seoDescription
+      : `${product.seoDescription.slice(0, 152).trimEnd()}...`;
+
   return buildMetadata({
-    title: product.seoTitle,
-    description: product.seoDescription,
+    title: finalTitle,
+    description: finalDescription,
     path: `/products/${product.categorySlug}/${product.slug}`,
     keywords: [
       product.name,
@@ -73,7 +84,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   const relatedProducts = getRelatedProducts(product, 3);
 
-  // Schema.org Product structured data
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -84,29 +94,33 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       "@type": "Brand",
       name: "RAWMIN Skinology",
     },
-    category: product.categoryName,
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "USD",
-      lowPrice: "1.00",
-      offerCount: "1",
-      availability: "https://schema.org/InStock",
-      seller: {
-        "@type": "Organization",
-        name: "RAWMIN Skinology Private Limited",
-      },
+    manufacturer: {
+      "@type": "Organization",
+      name: "RAWMIN SKINOLOGY PRIVATE LIMITED",
+      url: "https://rawminskinology.com",
     },
+    category: product.categoryName,
   };
+
+  const productBreadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: category.name, path: `/products/${category.slug}` },
+    { name: product.name, path: `/products/${category.slug}/${product.slug}` },
+  ]);
 
   // Use single high-resolution product showcase image
   const galleryImages = [product.image];
 
   return (
     <div className="w-full bg-[#FBF9F5] min-h-screen text-[#121614]">
-      {/* Product JSON-LD Structured Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productBreadcrumb) }}
       />
 
       {/* 01. Breadcrumb Navigation */}
@@ -237,13 +251,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <div className="p-4 bg-[#EDF8F9] rounded-2xl border border-[#B2E8EB] flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-2 text-xs text-[#144246] font-semibold">
                   <ShieldCheck className="w-4 h-4 text-[#2CB6C4]" />
-                  <span>Clean Beauty • Cruelty-Free • Paraben-Free • Dermatologist-Tested</span>
+                  <span>Clean Formulation Options • Cruelty-Free • Paraben-Free • Quality-Checked</span>
                 </div>
                 <Link
                   href="/quality"
                   className="text-[11px] font-mono text-[#136B75] hover:text-[#144246] underline uppercase tracking-wider"
                 >
-                  View Quality Certifications →
+                  View Quality Systems →
                 </Link>
               </div>
 

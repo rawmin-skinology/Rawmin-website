@@ -72,7 +72,7 @@ export default function WhyChooseUsSection() {
 
           <div className="relative w-full aspect-[975/544] rounded-2xl overflow-hidden bg-[#FAF9F6]">
             <Image
-              src="/pdf-images/page_007_0_X5.jpg"
+              src="/images/home/rawmin-manufacturing-facility.png"
               alt="RAWMIN Skinology Six-Step R&D Formulation Process: 01. Product Brief & Concept, 02. Formulation & R&D, 03. Active & Ingredient Selection, 04. Sampling & Testing, 05. Manufacturing / Production / Scale-Up, 06. Packaging & Finished Product"
               fill
               className="object-contain"

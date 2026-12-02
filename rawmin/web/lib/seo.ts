@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE } from "./constants";
+import { POSITIONING_SENTENCE, SITE } from "./constants";
 
 type PageSeo = {
   title: string;
@@ -10,6 +10,24 @@ type PageSeo = {
   noIndex?: boolean;
 };
 
+function normalizePath(path: string): string {
+  if (!path || path === "/") return "/";
+  const withLeading = path.startsWith("/") ? path : `/${path}`;
+  return withLeading.replace(/\/+$/, "");
+}
+
+function resolveBrandTitle(rawTitle: string, path: string): string {
+  const trimmed = rawTitle.trim();
+  if (path === "/" || /rawmin/i.test(trimmed)) {
+    return trimmed;
+  }
+  const withFull = `${trimmed} | RAWMIN Skinology`;
+  if (withFull.length <= 60) {
+    return withFull;
+  }
+  return `${trimmed} | RAWMIN`;
+}
+
 export function buildMetadata({
   title,
   description,
@@ -18,36 +36,49 @@ export function buildMetadata({
   ogImage = "/images/home-01-hero.jpg",
   noIndex = false,
 }: PageSeo): Metadata {
-  const url = `${SITE.url}${path}`;
-  const fullTitle = path === "/" ? title : `${title} | ${SITE.name}`;
+  const normalizedPath = normalizePath(path);
+  const baseUrl = SITE.url.replace(/\/+$/, "");
+  const url = `${baseUrl}${normalizedPath === "/" ? "/" : normalizedPath}`;
+  const fullTitle = resolveBrandTitle(title, normalizedPath);
+  const fullOgImage = ogImage.startsWith("http") ? ogImage : `${baseUrl}${ogImage}`;
 
   const metadata: Metadata = {
-    title: fullTitle,
+    title: {
+      absolute: fullTitle,
+    },
     description,
-    keywords: keywords.length ? keywords.join(", ") : undefined,
-    alternates: { canonical: url },
-    robots: noIndex ? { index: false, follow: false } : { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    keywords,
+    alternates: {
+      canonical: url,
+    },
     openGraph: {
-      type: "website",
-      locale: "en_IN",
-      url,
-      siteName: SITE.name,
       title: fullTitle,
       description,
-      images: [{ url: `${SITE.url}${ogImage}`, width: 1200, height: 630, alt: title }],
+      url,
+      siteName: SITE.name,
+      locale: "en_IN",
+      type: "website",
+      images: [
+        {
+          url: fullOgImage,
+          width: 1200,
+          height: 630,
+          alt: fullTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [`${SITE.url}${ogImage}`],
+      images: [fullOgImage],
     },
   };
 
-  const gsc = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
-  if (gsc) {
-    metadata.verification = {
-      google: gsc,
+  if (noIndex) {
+    metadata.robots = {
+      index: false,
+      follow: true,
     };
   }
 
@@ -55,55 +86,38 @@ export function buildMetadata({
 }
 
 export function organizationJsonLd() {
+  const baseUrl = SITE.url.replace(/\/+$/, "");
   return {
     "@context": "https://schema.org",
-    "@type": ["Organization", "LocalBusiness"],
+    "@type": "Organization",
     name: SITE.legalName,
     alternateName: [...SITE.brandAliases],
-    url: SITE.url,
-    logo: `${SITE.url}${SITE.logoSrc}`,
-    image: `${SITE.url}/images/home-01-hero.jpg`,
-    description: "Premier B2B cosmetic, private label, and custom product development manufacturer in India with Korean formulation R&D. ISO 22716 & GMP accredited plant.",
-    telephone: SITE.phone,
+    url: baseUrl,
+    logo: `${baseUrl}${SITE.logoSrc}`,
+    image: `${baseUrl}/images/home-01-hero.jpg`,
+    description: POSITIONING_SENTENCE,
     email: SITE.email,
-    priceRange: "$$$$",
+    telephone: SITE.phone,
+    foundingDate: "2023",
     address: {
       "@type": "PostalAddress",
-      streetAddress: SITE.address,
+      streetAddress: "Plot No. 2, Site No. 2, 14/3, Sector-31, Mathura Road",
       addressLocality: "Faridabad",
       addressRegion: "Haryana",
       postalCode: "121003",
       addressCountry: "IN",
     },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "28.4089",
-      longitude: "77.3178",
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-    ],
-    hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "GMP (Good Manufacturing Practices) Certification",
-        url: SITE.driveLinks.gmpCert,
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "ISO 9001:2015 Quality Management System",
-        url: SITE.driveLinks.isoCert,
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        name: "ISO 22716:2007 Cosmetics Good Manufacturing Practices",
-        url: SITE.driveLinks.iso22716Cert,
-      },
+    knowsAbout: [
+      "Private Label Cosmetic Manufacturing",
+      "Custom Cosmetic Formulation",
+      "Contract Cosmetic Manufacturing",
+      "Skincare Manufacturing",
+      "Hair Care Manufacturing",
+      "Bath and Body Care Manufacturing",
+      "Men's Grooming Manufacturing",
+      "Baby Care Formulation",
+      "Pet Care Grooming Manufacturing",
+      "Cosmetic Packaging and Export Support",
     ],
     contactPoint: [
       {
@@ -124,13 +138,52 @@ export function organizationJsonLd() {
   };
 }
 
+export function localBusinessJsonLd(path = "/") {
+  const baseUrl = SITE.url.replace(/\/+$/, "");
+  const normalizedPath = normalizePath(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: SITE.name,
+    legalName: SITE.legalName,
+    url: `${baseUrl}${normalizedPath === "/" ? "/" : normalizedPath}`,
+    image: `${baseUrl}/images/home-01-hero.jpg`,
+    logo: `${baseUrl}${SITE.logoSrc}`,
+    description: POSITIONING_SENTENCE,
+    telephone: SITE.phone,
+    email: SITE.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Plot No. 2, Site No. 2, 14/3, Sector-31, Mathura Road",
+      addressLocality: "Faridabad",
+      addressRegion: "Haryana",
+      postalCode: "121003",
+      addressCountry: "IN",
+    },
+    areaServed: [
+      { "@type": "City", name: "Faridabad" },
+      { "@type": "AdministrativeArea", name: "Delhi NCR" },
+      { "@type": "State", name: "Haryana" },
+      { "@type": "Country", name: "India" },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "09:00",
+        closes: "18:00",
+      },
+    ],
+  };
+}
+
 export function webSiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE.name,
     alternateName: [...SITE.brandAliases],
-    url: SITE.url,
+    url: SITE.url.replace(/\/+$/, ""),
   };
 }
 
@@ -139,27 +192,93 @@ export function serviceJsonLd(service: {
   description: string;
   url: string;
   serviceType: string;
+  areaServed?: string[];
 }) {
+  const baseUrl = SITE.url.replace(/\/+$/, "");
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: service.name,
     description: service.description,
-    url: `${SITE.url}${service.url}`,
+    url: `${baseUrl}${normalizePath(service.url)}`,
     serviceType: service.serviceType,
     provider: {
       "@type": "Organization",
       name: SITE.legalName,
-      url: SITE.url,
+      url: baseUrl,
     },
-    areaServed: {
-      "@type": "Country",
-      name: "India",
+    areaServed: (service.areaServed ?? ["India"]).map((area) => ({
+      "@type": area === "India" ? "Country" : "Place",
+      name: area,
+    })),
+  };
+}
+
+export function itemListJsonLd(list: {
+  name: string;
+  url: string;
+  items: { name: string; url: string; description?: string }[];
+}) {
+  const baseUrl = SITE.url.replace(/\/+$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: list.name,
+    url: `${baseUrl}${normalizePath(list.url)}`,
+    numberOfItems: list.items.length,
+    itemListElement: list.items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: item.url.startsWith("http") ? item.url : `${baseUrl}${normalizePath(item.url)}`,
+      ...(item.description ? { description: item.description } : {}),
+    })),
+  };
+}
+
+export function articleJsonLd(article: {
+  title: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified?: string;
+  image?: string;
+}) {
+  const baseUrl = SITE.url.replace(/\/+$/, "");
+  const fullUrl = `${baseUrl}${normalizePath(article.url)}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    mainEntityOfPage: fullUrl,
+    url: fullUrl,
+    datePublished: article.datePublished,
+    dateModified: article.dateModified ?? article.datePublished,
+    image: article.image
+      ? article.image.startsWith("http")
+        ? article.image
+        : `${baseUrl}${article.image}`
+      : `${baseUrl}/images/home-01-hero.jpg`,
+    author: {
+      "@type": "Organization",
+      name: SITE.name,
+      url: baseUrl,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE.legalName,
+      url: baseUrl,
+      logo: {
+        "@type": "ImageObject",
+        url: `${baseUrl}${SITE.logoSrc}`,
+      },
     },
   };
 }
 
 export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  const baseUrl = SITE.url.replace(/\/+$/, "");
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -167,7 +286,7 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: `${SITE.url}${item.path}`,
+      item: `${baseUrl}${normalizePath(item.path)}`,
     })),
   };
 }

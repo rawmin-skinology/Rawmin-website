@@ -4,15 +4,39 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, FlaskConical, Package, ShieldCheck, Globe, Sparkles, Check, Layers, Factory } from "lucide-react";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, serviceJsonLd } from "@/lib/seo";
+import { AeoBreadcrumbs, AeoComparisonTable, AeoFaqSection } from "@/components/seo/aeo-sections";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Services | RAWMIN SKINOLOGY - Formulation, Packaging & Manufacturing",
+  title: "Cosmetic Manufacturing Services in India | RAWMIN",
   description:
-    "From ready formulations to fully custom products, explore RAWMIN Skinology's services: Custom Cosmetics, Private Label, Product Development, Packaging Support, Quality & Regulatory, and Export Support.",
+    "Private label, custom cosmetic formulation, contract manufacturing, packaging and export documentation services by RAWMIN Skinology in Faridabad, India.",
   path: "/services",
   keywords: ["Custom cosmetic formulation", "Private label skincare manufacturing", "Cosmetic packaging India", "Export cosmetic manufacturing"],
 });
+
+const servicesFaqs = [
+  {
+    question: "What cosmetic manufacturing services does RAWMIN Skinology offer?",
+    answer:
+      "RAWMIN Skinology offers private label manufacturing, custom cosmetic formulation, contract manufacturing, packaging support, quality documentation, and export support.",
+  },
+  {
+    question: "Can RAWMIN Skinology handle both small pilot runs and commercial scale-up?",
+    answer:
+      "Yes. Brands can evaluate lab samples and move from initial market launches into repeatable commercial production from our Faridabad facility.",
+  },
+  {
+    question: "Do you provide packaging and label coordination?",
+    answer:
+      "Yes. We assist with selecting bottles, jars, tubes, pumps, droppers, and outer cartons along with artwork and labeling coordination.",
+  },
+  {
+    question: "What documentation is available for export buyers?",
+    answer:
+      "For brands shipping outside India, we support product specifications, Certificate of Analysis (COA), MSDS, and export coordination.",
+  },
+];
 
 const steps = [
   { num: "01", title: "Brief", desc: "Understand your product, brand and requirements." },
@@ -25,8 +49,22 @@ const steps = [
 ];
 
 export default function ServicesPage() {
+  const servicesSchema = serviceJsonLd({
+    name: "Cosmetic & Personal-Care Manufacturing Services",
+    description:
+      "Private label manufacturing, custom cosmetic formulation, contract manufacturing, packaging solutions, and export documentation support in Faridabad, India.",
+    url: "/services",
+    serviceType: "Cosmetic Contract Manufacturing",
+    areaServed: ["India", "Faridabad", "Delhi NCR", "Export Markets"],
+  });
+
   return (
     <div className="w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesSchema) }}
+      />
+      <AeoBreadcrumbs items={[{ name: "Services", path: "/services" }]} />
       {/* 01. Opening Section */}
       <section className="py-16 sm:py-20 lg:py-24 bg-[#FBF9F5] text-[#121614] border-b border-[#121614]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -214,6 +252,14 @@ export default function ServicesPage() {
                     </span>
                   ))}
                 </div>
+                <div className="pt-4">
+                  <Link
+                    href="/services/packaging"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#136B75] hover:text-[#2CB6C4] underline"
+                  >
+                    <span>Explore Packaging Solutions →</span>
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -275,13 +321,13 @@ export default function ServicesPage() {
 
             <div className="flex flex-wrap gap-4 pt-2">
               <span className="px-4 py-2 rounded-xl bg-white border border-[#B2E8EB] font-bold text-[#136B75]">
-                GMP
+                GMP-Aligned Systems
               </span>
               <span className="px-4 py-2 rounded-xl bg-white border border-[#B2E8EB] font-bold text-[#136B75]">
-                ISO
+                ISO 22716 Aligned
               </span>
               <span className="px-4 py-2 rounded-xl bg-white border border-[#B2E8EB] font-bold text-[#136B75]">
-                FDA
+                Regulatory Documentation Support
               </span>
             </div>
           </div>
@@ -298,6 +344,26 @@ export default function ServicesPage() {
             <p className="text-base sm:text-lg text-[#2C5256] leading-relaxed font-normal">
               For brands preparing for markets beyond India, Rawmin supports the manufacturing and documentation requirements linked to production and export, including COA, specifications and MSDS.
             </p>
+            <div className="flex flex-wrap gap-5 pt-2">
+              <Link
+                href="/services/export-support"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#136B75] hover:text-[#2CB6C4] underline"
+              >
+                <span>Explore Export Support →</span>
+              </Link>
+              <Link
+                href="/services/contract-cosmetic-manufacturing"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#136B75] hover:text-[#2CB6C4] underline"
+              >
+                <span>Contract Cosmetic Manufacturing →</span>
+              </Link>
+              <Link
+                href="/cosmetic-manufacturer-faridabad"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#136B75] hover:text-[#2CB6C4] underline"
+              >
+                <span>Faridabad Manufacturing Facility →</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -355,6 +421,13 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      {/* Comparison & FAQs */}
+      <AeoComparisonTable />
+      <AeoFaqSection
+        heading="Cosmetic Manufacturing Services: FAQs"
+        faqs={servicesFaqs}
+      />
 
       {/* 11. Final CTA */}
       <section className="py-20 sm:py-24 bg-[#2CB6C4] text-white text-center">

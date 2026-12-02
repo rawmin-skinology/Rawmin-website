@@ -11,7 +11,8 @@ import {
 } from "@/data/product-catalog";
 import ProductCard from "@/components/products/product-card";
 import BreadcrumbNav from "@/components/products/breadcrumb-nav";
-import { buildMetadata } from "@/lib/seo";
+import { AeoFaqSection } from "@/components/seo/aeo-sections";
+import { breadcrumbJsonLd, buildMetadata, itemListJsonLd } from "@/lib/seo";
 
 interface CategoryPageProps {
   params: Promise<{
@@ -20,7 +21,7 @@ interface CategoryPageProps {
 }
 
 export async function generateStaticParams() {
-  return PRODUCT_CATEGORIES.map((cat) => ({
+  return PRODUCT_CATEGORIES.filter((cat) => cat.slug !== "pet-care").map((cat) => ({
     category: cat.slug,
   }));
 }
@@ -35,9 +36,17 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     };
   }
 
+  const candidateTitle = `${category.name} Manufacturer India | RAWMIN`;
+  const finalTitle =
+    candidateTitle.length <= 60 ? candidateTitle : `${category.name} Formulations | RAWMIN`;
+  const finalDescription =
+    category.shortDescription.length <= 155
+      ? category.shortDescription
+      : `${category.shortDescription.slice(0, 152).trimEnd()}...`;
+
   return buildMetadata({
-    title: `${category.name} Formulations & Contract Manufacturing | RAWMIN`,
-    description: category.shortDescription,
+    title: finalTitle,
+    description: finalDescription,
     path: `/products/${category.slug}`,
     keywords: [
       category.name,
@@ -58,9 +67,56 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   }
 
   const products = getProductsByCategory(category.slug);
+  const categoryFaqs = [
+    {
+      question: `Can RAWMIN Skinology customize ${category.name.toLowerCase()} formulations?`,
+      answer: `Yes. You can adapt our ready ${category.name.toLowerCase()} formulations for private label launch or brief our R&D lab to develop an exclusive custom formula.`,
+    },
+    {
+      question: `What formats are available in the ${category.name} line?`,
+      answer: `Our ${category.name.toLowerCase()} portfolio spans ${products.length} product types including ${products
+        .slice(0, 4)
+        .map((p) => p.name)
+        .join(", ")}.`,
+    },
+    {
+      question: `What is the typical pilot batch MOQ for ${category.name}?`,
+      answer:
+        "Pilot manufacturing generally begins at 1,000 units per SKU depending on packaging format, scaling to commercial production runs.",
+    },
+    {
+      question: "Do finished batches come with COA and stability documentation?",
+      answer:
+        "Yes. Every production batch includes Certificate of Analysis (COA), in-process checks, and MSDS documentation support.",
+    },
+  ];
+
+  const categoryBreadcrumb = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: category.name, path: `/products/${category.slug}` },
+  ]);
+
+  const categoryListSchema = itemListJsonLd({
+    name: `${category.name} Product Lineup`,
+    url: `/products/${category.slug}`,
+    items: products.map((p) => ({
+      name: p.name,
+      url: `/products/${category.slug}/${p.slug}`,
+      description: p.shortDescription,
+    })),
+  });
 
   return (
     <div className="w-full bg-[#FBF9F5] min-h-screen text-[#121614]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryBreadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryListSchema) }}
+      />
       {/* 01. Breadcrumb Navigation */}
       <div className="border-b border-[#B2E8EB]/40 bg-white/60 backdrop-blur-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -172,6 +228,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           </div>
         </div>
       </section>
+
+      <AeoFaqSection
+        heading={`${category.name} Manufacturing: FAQs`}
+        faqs={categoryFaqs}
+      />
     </div>
   );
 }

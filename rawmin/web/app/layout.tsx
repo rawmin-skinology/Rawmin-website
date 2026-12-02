@@ -35,16 +35,13 @@ const manrope = localFont({
   display: "swap",
 });
 
-const defaultTitle = "RAWMIN SKINOLOGY | Cosmetic Manufacturer in India";
+const defaultTitle = "Private Label Cosmetic Manufacturer in India | RAWMIN";
 const defaultDescription =
-  "Explore RAWMIN SKINOLOGY's cosmetic manufacturing, private-label, and custom product development capabilities in Faridabad, India.";
+  "RAWMIN Skinology is a private label and custom cosmetic manufacturer in Faridabad, India, offering R&D, manufacturing, packaging and export support.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || SITE.url),
-  title: {
-    default: defaultTitle,
-    template: "%s | RAWMIN Skinology",
-  },
+  title: defaultTitle,
   description: defaultDescription,
   applicationName: "RAWMIN Skinology",
   authors: [{ name: "RAWMIN SKINOLOGY PRIVATE LIMITED" }],
@@ -53,22 +50,28 @@ export const metadata: Metadata = {
     "Cosmetic manufacturer India",
     "Private label skincare manufacturer",
     "Custom cosmetic formulation",
-    "Korean cosmetics R&D India",
+    "Korean-inspired skincare formulation India",
     "Contract cosmetics manufacturing",
-    "GMP certified cosmetic plant",
-    "ISO 22716 cosmetics",
+    "GMP-aligned cosmetic manufacturing",
+    "ISO 22716 quality systems",
     "B2B skincare manufacturing",
   ],
   alternates: {
     canonical: "./",
   },
-  robots: {
-    index: true,
-    follow: true,
-    "max-image-preview": "large",
-    "max-snippet": -1,
-    "max-video-preview": -1,
-  },
+  robots:
+    process.env.STAGING_NOINDEX === "true"
+      ? {
+          index: false,
+          follow: false,
+        }
+      : {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
   openGraph: {
     title: defaultTitle,
     description: defaultDescription,
@@ -115,7 +118,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${aeonik.variable} ${manrope.variable} notranslate`}
       translate="no"
       suppressHydrationWarning

@@ -15,7 +15,7 @@ export default function CertificationsSection() {
             Quality You Can Verify.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#121614]/75 leading-relaxed">
-            Our manufacturing and quality systems are supported by applicable certifications, regulatory licenses, and documented inspection processes. Click on any certificate to view the verified credential.
+            Our manufacturing and quality systems follow GMP-aligned processes and regulatory documentation standards. Click any document below to view compliance documentation.
           </p>
         </div>
 
@@ -42,7 +42,7 @@ export default function CertificationsSection() {
                 <div className="text-center">
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2CB6C4]/10 text-[#2CB6C4] text-xs font-mono font-medium mb-3">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Verified Audit</span>
+                    <span>Compliance Documentation</span>
                   </div>
                   <h3 className="text-2xl font-bold text-[#121614] tracking-tight">
                     {cert.title}

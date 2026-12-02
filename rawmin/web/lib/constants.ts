@@ -10,13 +10,19 @@ export const CERTIFICATE_LINKS = {
   brochure: "/certificates/rawmin-skinology-brochure.pdf",
 } as const;
 
+export const POSITIONING_SENTENCE =
+  "RAWMIN Skinology is a private label and custom cosmetic manufacturer in India, based in Faridabad (Delhi NCR), serving beauty and personal-care brands with formulation, manufacturing, packaging and export support.";
+
+export const PRODUCT_CATEGORY_COUNT = 8;
+
 export const SITE = {
   name: "RAWMIN SKINOLOGY",
+  shortName: "RAWMIN",
   legalName: "RAWMIN SKINOLOGY PRIVATE LIMITED",
   brandAliases: ["Rawmin Skinology", "Rawmin", "Roman Technology", "Romans Technology"],
   tagline: "SKINCARE & PERSONAL CARE MANUFACTURING | MADE IN INDIA",
   eyebrow: "SKINCARE & PERSONAL CARE MANUFACTURING | MADE IN INDIA",
-  headline: "Turning Your Beauty Brand Vision Into Market-Ready Products.",
+  headline: "Private Label & Custom Cosmetic Manufacturer in India",
   subheadline: "Custom Cosmetic & Private Label Manufacturing, Built Around Your Brand.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rawminskinology.com",
   email: "info@rawminskinology.com",
@@ -69,8 +75,9 @@ export const BRAND_PILLARS = [
   },
   {
     number: "03",
-    title: "15+ Years of Industry Experience",
-    description: "Our team brings over 15 years of experience in formulation, filling, packaging and cosmetic manufacturing, so we understand the real challenges of taking a product to market.",
+    title: "Experienced Cosmetic Team",
+    description:
+      "Established in 2023, backed by a team with 15+ years of cosmetic industry experience across formulation, filling, packaging and manufacturing.",
   },
   {
     number: "04",

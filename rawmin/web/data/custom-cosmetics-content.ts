@@ -9,7 +9,7 @@ export const customCosmeticsHero = {
 export const customPageStats = [
   { value: 500, suffix: "+", label: "Tested Formulations", note: "Ready to launch or customize." },
   { value: 4000, suffix: "kg", label: "Daily Compounding Capacity", note: "Consistent batch quality." },
-  { value: 55, suffix: "K sq.ft", label: "Cleanroom Facility", note: "Certified GMP plant in Faridabad." },
+  { value: 55, suffix: "K sq.ft", label: "Cleanroom Facility", note: "Faridabad facility with GMP-aligned quality systems." },
   { value: 15, suffix: "+ yrs", label: "Technical Experience", note: "Senior formulation chemists." },
 ] as const;
 

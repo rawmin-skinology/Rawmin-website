@@ -7,14 +7,37 @@ import { ArrowRight, CheckCircle2, Compass, Target, ShieldCheck, Microscope, Fac
 import { ourStoryTimeline } from "@/data/company-content";
 import { SITE } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
+import { AeoBreadcrumbs, AeoFaqSection } from "@/components/seo/aeo-sections";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us | RAWMIN SKINOLOGY - Cosmetic Manufacturing Partner",
+  title: "About RAWMIN Skinology | Cosmetic Manufacturer India",
   description:
-    "Helping brands develop and manufacture their beauty and personal-care products. Learn about RAWMIN Skinology's vision, mission, capabilities, quality certifications, and journey from 2023 to today.",
+    "Established in 2023, RAWMIN Skinology is a Faridabad cosmetic manufacturer backed by a team with 15+ years of formulation & manufacturing experience.",
   path: "/about",
   keywords: ["About RAWMIN Skinology", "Cosmetic manufacturer Faridabad", "Private label journey", "Cosmetic formulation partner India"],
 });
+
+const aboutFaqs = [
+  {
+    question: "When was RAWMIN Skinology established?",
+    answer:
+      "RAWMIN Skinology was established in 2023 and is backed by a leadership and technical team with 15+ years of cosmetic industry experience.",
+  },
+  {
+    question: "Where is RAWMIN Skinology's manufacturing unit located?",
+    answer: `Our facility is located at ${SITE.address}, serving beauty and personal-care brands across Delhi NCR, India, and international export markets.`,
+  },
+  {
+    question: "What services does RAWMIN Skinology provide under one roof?",
+    answer:
+      "We handle custom formulation R&D, private label manufacturing, sample development, packaging selection support, quality checks, and export documentation.",
+  },
+  {
+    question: "Who does RAWMIN Skinology work with?",
+    answer:
+      "We partner with emerging D2C beauty startups, established skincare and grooming brands, clinics, and international personal-care buyers.",
+  },
+];
 
 const whatWeDoSteps = [
   {
@@ -85,6 +108,7 @@ const capabilitiesList = [
 export default function AboutPage() {
   return (
     <div className="w-full">
+      <AeoBreadcrumbs items={[{ name: "About Us", path: "/about" }]} />
       {/* 01. Opening / Hero Section */}
       <section className="py-20 sm:py-24 bg-[#FBF9F5] text-[#121614] border-b border-[#121614]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -377,19 +401,19 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-8 rounded-3xl bg-[#F8FAF9] border border-[#B2E8EB] text-center space-y-2 shadow-xs">
-              <span className="text-2xl font-bold font-mono text-[#2CB6C4]">GMP</span>
+              <span className="text-2xl font-bold font-mono text-[#2CB6C4]">GMP-Aligned</span>
               <p className="text-sm font-semibold text-[#144246]">Good Manufacturing Practices</p>
-              <p className="text-xs text-[#2C5256]">Controlled production environments and strict sanitary protocols.</p>
+              <p className="text-xs text-[#2C5256]">Controlled production environments and documented hygiene protocols.</p>
             </div>
             <div className="p-8 rounded-3xl bg-[#F8FAF9] border border-[#B2E8EB] text-center space-y-2 shadow-xs">
-              <span className="text-2xl font-bold font-mono text-[#2CB6C4]">ISO</span>
-              <p className="text-sm font-semibold text-[#144246]">ISO-Certified Quality Standards</p>
-              <p className="text-xs text-[#2C5256]">Certified quality management systems ensuring consistent repeatability.</p>
+              <span className="text-2xl font-bold font-mono text-[#2CB6C4]">ISO 22716</span>
+              <p className="text-sm font-semibold text-[#144246]">Aligned Quality Systems</p>
+              <p className="text-xs text-[#2C5256]">Quality management processes aligned to ISO 22716 for consistent repeatability.</p>
             </div>
             <div className="p-8 rounded-3xl bg-[#F8FAF9] border border-[#B2E8EB] text-center space-y-2 shadow-xs">
-              <span className="text-2xl font-bold font-mono text-[#2CB6C4]">FDA</span>
-              <p className="text-sm font-semibold text-[#144246]">FDA Registration / Compliance</p>
-              <p className="text-xs text-[#2C5256]">Regulatory compliance and safety standards for domestic and export goods.</p>
+              <span className="text-2xl font-bold font-mono text-[#2CB6C4]">Compliance</span>
+              <p className="text-sm font-semibold text-[#144246]">Regulatory Documentation Support</p>
+              <p className="text-xs text-[#2C5256]">COA, MSDS, technical specifications, and documentation for domestic and export markets.</p>
             </div>
           </div>
         </div>
@@ -447,6 +471,12 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* AEO FAQ Section */}
+      <AeoFaqSection
+        heading="About RAWMIN Skinology: Key Questions"
+        faqs={aboutFaqs}
+      />
 
       {/* 10. Closing Statement */}
       <section className="py-20 sm:py-24 bg-[#2CB6C4] text-white text-center">

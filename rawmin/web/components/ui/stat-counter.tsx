@@ -13,22 +13,25 @@ export default function StatCounter({
   end,
   prefix = "",
   suffix = "",
-  duration = 1800,
+  duration = 1200,
 }: StatCounterProps) {
-  const [count, setCount] = useState<number>(0);
+  // Render the real end value during SSR and initial hydration so HTML never displays "0".
+  const [count, setCount] = useState<number>(end);
   const elementRef = useRef<HTMLSpanElement>(null);
   const hasAnimatedRef = useRef<boolean>(false);
 
   useEffect(() => {
-    // If reduced motion is requested, immediately jump to final value
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       setCount(end);
       hasAnimatedRef.current = true;
       return;
     }
 
     const node = elementRef.current;
-    if (!node) return;
+    if (!node || end <= 1) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -37,27 +40,25 @@ export default function StatCounter({
           hasAnimatedRef.current = true;
           observer.disconnect();
 
+          const startValue = Math.max(1, Math.floor(end * 0.5));
           let startTime: number | null = null;
-          let animationFrameId: number;
 
           const step = (now: number) => {
             if (startTime === null) startTime = now;
             const elapsed = now - startTime;
             const progress = Math.min(elapsed / duration, 1);
-
-            // Apple-standard cubic ease-out for natural, smooth deceleration
             const easeOut = 1 - Math.pow(1 - progress, 3);
-            const current = Math.round(easeOut * end);
+            const current = Math.round(startValue + easeOut * (end - startValue));
             setCount(current);
 
             if (progress < 1) {
-              animationFrameId = requestAnimationFrame(step);
+              requestAnimationFrame(step);
             } else {
               setCount(end);
             }
           };
 
-          animationFrameId = requestAnimationFrame(step);
+          requestAnimationFrame(step);
         }
       },
       { threshold: 0.25 }
@@ -80,4 +81,3 @@ export default function StatCounter({
     </span>
   );
 }
-

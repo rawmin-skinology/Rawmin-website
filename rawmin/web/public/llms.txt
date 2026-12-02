@@ -1,0 +1,36 @@
+# RAWMIN Skinology
+
+> RAWMIN Skinology is a private label and custom cosmetic manufacturer in India, based in Faridabad (Delhi NCR), serving beauty and personal-care brands with formulation, manufacturing, packaging and export support.
+
+## Core Identity & Location
+- **Legal Entity:** RAWMIN SKINOLOGY PRIVATE LIMITED
+- **Established:** 2023 (backed by a leadership and technical team with 15+ years of cosmetic industry experience)
+- **Address:** Plot No. 2, Site No. 2, 14/3, Sector-31, Mathura Road, Faridabad, Haryana, India – 121003
+- **Website:** https://rawminskinology.com
+- **Email:** info@rawminskinology.com
+- **Phone / WhatsApp:** +91 93114 22855 | +91 99103 93383
+
+## Core Capabilities
+- [Private Label Manufacturing](https://rawminskinology.com/private-label): Launch beauty and personal-care products with tested portfolio formulations, sample evaluation, fragrance/texture customization, packaging support, and scalable manufacturing.
+- [Custom Cosmetic Formulation](https://rawminskinology.com/custom-cosmetics): Develop bespoke formulations from product brief, ingredient selection, bench chemistry, and Korean-inspired formulation approach through stability checks and bulk production.
+- [Contract Cosmetic Manufacturing](https://rawminskinology.com/services/contract-cosmetic-manufacturing): End-to-end compounding, filling, quality checkpoints, and dispatch for D2C and international personal-care brands.
+- [Cosmetic Packaging Support](https://rawminskinology.com/services/packaging): Guidance and coordination for bottles, jars, tubes, airless pumps, droppers, labels, and outer cartons.
+- [Export Documentation Support](https://rawminskinology.com/services/export-support): Batch Certificate of Analysis (COA), technical specifications, MSDS, and export coordination.
+- [Faridabad Manufacturing Facility](https://rawminskinology.com/cosmetic-manufacturer-faridabad): Location overview serving Delhi NCR, Haryana, pan-India, and global buyers.
+
+## Product Catalog (8 Categories)
+- [Full Catalog Overview](https://rawminskinology.com/products): Browse all 8 core categories plus specialized custom R&D support for Mother Care and Intimate Care project briefs.
+- [Skin Care & Skin Protection](https://rawminskinology.com/products/skin-care)
+- [Hair Care & Hair Protection](https://rawminskinology.com/products/hair-care)
+- [Body Care](https://rawminskinology.com/products/body-care)
+- [Lip Care](https://rawminskinology.com/products/lip-care)
+- [Bath & Shower](https://rawminskinology.com/products/bath-shower)
+- [Men's Grooming](https://rawminskinology.com/products/mens-grooming)
+- [Baby Care](https://rawminskinology.com/products/baby-care)
+- [Pet Care](https://rawminskinology.com/products/pet-care)
+
+## Quality & Process
+- [Quality Systems & Documentation](https://rawminskinology.com/quality): GMP-aligned quality systems, quality systems aligned to ISO 22716, raw-material checks, stability evaluation, COA, and MSDS support.
+- [7-Stage Manufacturing Process](https://rawminskinology.com/process): Step-by-step workflow from brief and formulation to sampling, packaging, approval, production, and dispatch.
+- [Extended Reference](https://rawminskinology.com/llms-full.txt): Detailed overview for answer engines and technical buyers.
+- [Contact & Sample Enquiries](https://rawminskinology.com/contact)

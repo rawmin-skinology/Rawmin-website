@@ -1,4 +1,4 @@
-﻿import { IMAGES } from "@/lib/images";
+import { IMAGES } from "@/lib/images";
 
 /**
  * RAWMIN Skinology: Product Catalog & Manufacturing Capabilities
@@ -72,11 +72,11 @@ export const productCategories: ProductCategory[] = [
       "Hair Protection Products",
     ],
     featuredItem: {
-      name: "Anaquil Hair Growth Serum",
+      name: "Anaquil Scalp Care Serum",
       brand: "Amedria Labs",
       volume: "60 ml / 2.02 fl oz",
       highlights: ["Redensyl", "Capixyl", "Procapil", "Enriched with Sanguisorba"],
-      description: "Advanced hair growth serum formulated with Redensyl, Capixyl, and Procapil, enriched with botanical Sanguisorba.",
+      description: "Advanced scalp care serum formulated with Redensyl, Capixyl, and Procapil, enriched with botanical Sanguisorba.",
     },
   },
   {

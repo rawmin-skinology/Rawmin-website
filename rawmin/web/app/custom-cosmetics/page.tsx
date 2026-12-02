@@ -6,12 +6,13 @@ import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, FlaskConical, Microscope, ShieldCheck, Sparkles, Layers, Check } from "lucide-react";
 import InquiryForm from "@/components/InquiryForm";
 import { SITE } from "@/lib/constants";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, serviceJsonLd } from "@/lib/seo";
+import { AeoBreadcrumbs, AeoComparisonTable, AeoFaqSection } from "@/components/seo/aeo-sections";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Custom Cosmetic Formulation & Development | RAWMIN SKINOLOGY",
+  title: "Custom Cosmetic Formulation Services India | RAWMIN",
   description:
-    "Custom cosmetic formulation built around your product idea. Rawmin Skinology helps brands develop bespoke formulations from brief and ingredient selection to testing, sampling, and manufacturing.",
+    "Develop bespoke cosmetic formulations from brief to stability testing, packaging compatibility and bulk manufacturing with RAWMIN Skinology.",
   path: "/custom-cosmetics",
   keywords: [
     "Custom cosmetic formulation India",
@@ -21,9 +22,44 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
+const customFaqs = [
+  {
+    question: "How is custom cosmetic formulation different from private label?",
+    answer:
+      "Custom formulation builds a unique product around your brief, ingredient targets, and texture preferences, whereas private label adapts an existing tested formulation.",
+  },
+  {
+    question: "What does RAWMIN Skinology need to start custom formulation R&D?",
+    answer:
+      "Share your product category, target skin or hair concerns, hero active ingredients, benchmark texture or product reference, and packaging preferences.",
+  },
+  {
+    question: "Do custom formulations undergo stability and quality checks?",
+    answer:
+      "Yes. Formulations undergo physical, pH, viscosity, thermal stress, and microbiological checks along with container compatibility evaluation before bulk production.",
+  },
+  {
+    question: "Where is RAWMIN Skinology's formulation R&D lab located?",
+    answer: `Our formulation and manufacturing facility operates from ${SITE.address}.`,
+  },
+];
+
 export default function CustomCosmeticsPage() {
+  const customSchema = serviceJsonLd({
+    name: "Custom Cosmetic Formulation & Product Development",
+    description:
+      "Bespoke skincare, haircare, and personal-care formulation development from lab bench chemistry and sampling to stability testing and manufacturing.",
+    url: "/custom-cosmetics",
+    serviceType: "Custom Cosmetic Formulation",
+  });
+
   return (
     <div className="w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(customSchema) }}
+      />
+      <AeoBreadcrumbs items={[{ name: "Custom Formulation", path: "/custom-cosmetics" }]} />
       {/* 01. Opening Section */}
       <section className="py-20 sm:py-24 bg-[#FBF9F5] text-[#121614] border-b border-[#121614]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -176,6 +212,12 @@ export default function CustomCosmeticsPage() {
           </div>
         </div>
       </section>
+
+      <AeoComparisonTable />
+      <AeoFaqSection
+        heading="Custom Cosmetic Formulation: FAQs"
+        faqs={customFaqs}
+      />
 
       {/* Final Inquiry Section */}
       <section id="inquiry" className="py-20 sm:py-24 bg-[#F8FAF9]">

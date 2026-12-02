@@ -2,13 +2,14 @@ import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import InquiryForm from "@/components/sections/inquiry-form";
-import { buildMetadata } from "@/lib/seo";
-import { ArrowRight, Check, MapPin, Mail, Phone, MessageSquare, Navigation } from "lucide-react";
+import { buildMetadata, faqJsonLd } from "@/lib/seo";
+import { AeoBreadcrumbs } from "@/components/seo/aeo-sections";
+import { MapPin, Mail, Navigation } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Us | RAWMIN SKINOLOGY - Cosmetic Manufacturing Partner",
+  title: "Contact RAWMIN Skinology | Faridabad, India",
   description:
-    "Have a product idea, formulation requirement or manufacturing project in mind? Connect with Rawmin Skinology in Faridabad, Haryana, India. Start an enquiry today.",
+    "Contact RAWMIN Skinology in Sector 31, Faridabad (Delhi NCR) for private label cosmetics, custom formulation quotes and samples.",
   path: "/contact",
   keywords: ["Contact RAWMIN Skinology", "Cosmetic manufacturer Faridabad", "Private label skincare quote", "Cosmetic development contact"],
 });
@@ -16,7 +17,7 @@ export const metadata: Metadata = buildMetadata({
 const contactFaqs = [
   {
     q: "What products does Rawmin Skinology manufacture?",
-    a: "We develop and manufacture skin care, hair care, body care, lip care, bath & shower, men’s grooming and baby care products.",
+    a: "We develop and manufacture skin care, hair care, body care, lip care, bath & shower, men’s grooming, baby care, and pet care products.",
   },
   {
     q: "Do you offer private label manufacturing?",
@@ -37,8 +38,17 @@ const contactFaqs = [
 ];
 
 export default function ContactPage() {
+  const faqSchema = faqJsonLd(
+    contactFaqs.map((f) => ({ question: f.q, answer: f.a }))
+  );
+
   return (
     <div className="w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <AeoBreadcrumbs items={[{ name: "Contact Us", path: "/contact" }]} />
       {/* Hero Section */}
       <section className="py-20 sm:py-24 bg-[#FBF9F5] text-[#121614] border-b border-[#121614]/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl space-y-4">
@@ -190,7 +200,7 @@ export default function ContactPage() {
                     Facility Visits &amp; Audits
                   </p>
                   <p className="text-xs text-[#2C5256] leading-relaxed">
-                    Facility tours, formulation review sessions and quality audits are welcome by prior appointment to maintain GMP cleanroom standards.
+                    Facility tours, formulation review sessions and quality audits are welcome by prior appointment to maintain GMP-aligned cleanroom standards.
                   </p>
                 </div>
 
@@ -220,7 +230,7 @@ export default function ContactPage() {
 
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <a
-                    href="https://maps.google.com/?q=DLF+Industrial+Area,+Sector+32,+Faridabad,+Haryana+121003"
+                    href="https://maps.google.com/?q=Plot+No.+2,+Site+No.+2,+14/3,+Sector-31,+Mathura+Road,+Faridabad,+Haryana+121003"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 bg-[#144246] hover:bg-[#1C585D] text-white px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition-all shadow-sm active:scale-95"
@@ -242,8 +252,8 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <div className="w-full h-[400px] sm:h-[480px] lg:h-full min-h-[400px] rounded-3xl border border-[#B2E8EB] overflow-hidden shadow-sm bg-[#F8FAF9] relative">
                 <iframe
-                  title="Rawmin Skinology Location Map"
-                  src="https://maps.google.com/maps?q=DLF+Industrial+Area,+Sector+32,+Faridabad,+Haryana+121003&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                  title="Rawmin Skinology Sector-31 Faridabad Location Map"
+                  src="https://maps.google.com/maps?q=Plot+No.+2,+Site+No.+2,+14/3,+Sector-31,+Mathura+Road,+Faridabad,+Haryana+121003&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
                   width="100%"
                   height="100%"
                   className="w-full h-full min-h-[400px] border-0"

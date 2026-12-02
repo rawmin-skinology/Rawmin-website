@@ -11,15 +11,15 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 const IMAGES = [
-    { src: "/pdf-images/page_069_0_X61.jpg", title: "Skin Care & Protection" },
-    { src: "/pdf-images/page_070_0_X62.jpg", title: "Purifying Cleansers" },
-    { src: "/pdf-images/page_071_0_X63.jpg", title: "Anaquil Growth Serum" },
-    { src: "/pdf-images/page_072_0_X64.jpg", title: "Hair Cleansers & Care" },
-    { src: "/pdf-images/page_073_0_X65.jpg", title: "Botanical Body Care" },
-    { src: "/pdf-images/page_074_0_X66.jpg", title: "Nutritive Lip Care" },
-    { src: "/pdf-images/page_075_0_X67.jpg", title: "Bath & Shower Elixirs" },
-    { src: "/pdf-images/page_083_0_X74.jpg", title: "Precision Formulation" },
-    { src: "/pdf-images/page_084_0_X75.jpg", title: "Custom Packaging" },
+    { src: "/images/products/categories/skin-care.jpg", title: "Skin Care & Protection" },
+    { src: "/images/products/skin-cleansers.png", title: "Purifying Cleansers" },
+    { src: "/images/products/categories/category-hair-care.jpg", title: "Hair Care Formulations" },
+    { src: "/images/products/hair-cleansers.png", title: "Hair Cleansers & Care" },
+    { src: "/images/products/categories/body-care.png", title: "Botanical Body Care" },
+    { src: "/images/products/categories/lip-care.jpg", title: "Nutritive Lip Care" },
+    { src: "/images/products/categories/bath-shower.jpg", title: "Bath & Shower Elixirs" },
+    { src: "/images/home/capability-custom-formulation.png", title: "Precision Formulation" },
+    { src: "/images/home/capability-packaging.png", title: "Custom Packaging" },
 ];
 
 interface TunnelCardData {

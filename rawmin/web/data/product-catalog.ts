@@ -1,3 +1,5 @@
+import { PET_CARE_SUBCATEGORIES, PET_CARE_CATEGORY_META } from "./pet-care-data";
+
 export interface ProductItem {
   id: string;
   slug: string;
@@ -38,7 +40,7 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     name: "Skin Care & Skin Protection",
     tagline: "High-performance dermaceutical, barrier-repair & everyday skincare formulations",
     shortDescription: "From gentle cleansers and restorative serums to broad-spectrum sunscreens and peptide barrier creams, formulated with clinical efficacy and clean standards.",
-    detailedDescription: "Rawmin Skinology specializes in contract manufacturing and bespoke private label formulation for the complete skincare spectrum. Our cleanroom facilities and Korean R&D formulation benchmarks deliver clinically validated actives, stability-tested emulsions, and high-compatibility skincare products tailored for modern beauty brands.",
+    detailedDescription: "Rawmin Skinology specializes in contract manufacturing and bespoke private label formulation for the complete skincare spectrum. Our cleanroom facilities and Korean-inspired formulation approach deliver tested actives, stability-checked emulsions, and high-compatibility skincare products tailored for modern beauty brands.",
     image: "/images/products/categories/skin-care.jpg",
     highlights: [
       "Microbiome-friendly & barrier-strengthening ingredients",
@@ -180,15 +182,15 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
     id: "baby-care",
     slug: "baby-care",
     name: "Baby Care",
-    tagline: "Ultra-mild, hypoallergenic, tear-free & dermatologically tested infant care",
+    tagline: "Ultra-mild, tear-free & gentle daily infant care",
     shortDescription: "Gentle head-to-toe baby washes, soothing colloidal oatmeal lotions, pure botanical massage oils, calming diaper barrier creams, and tear-free shampoos.",
-    detailedDescription: "Infant and newborn skin is fragile, delicate, and prone to moisture loss. Rawmin Skinology adheres to the highest global pediatric safety benchmarks, formulating ultra-mild baby care products free from sulfates, parabens, phthalates, synthetic dyes, and harsh allergens to protect delicate developing skin.",
+    detailedDescription: "Delicate baby skin needs mild, balanced formulations. Rawmin Skinology formulates ultra-mild baby care products free from sulfates, parabens, phthalates, synthetic dyes, and harsh irritants for gentle daily care.",
     image: "/images/products/categories/Soft Baby Care Still Life.png",
     highlights: [
-      "Pediatrician-aligned, certified hypoallergenic & tear-free chemistry",
+      "Formulated for gentle daily use with tear-free chemistry",
       "Zinc oxide & calendula soothing diaper barrier protection",
       "Natural colloidal oat, sweet almond & cold-pressed chamomile oils",
-      "Certified cleanroom production complying with ISO 22716 & Good Manufacturing Practices"
+      "Cleanroom production under GMP-aligned and ISO 22716-aligned quality systems"
     ],
     productSlugs: [
       "baby-washes",
@@ -197,8 +199,35 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
       "baby-creams",
       "baby-shampoos",
     ]
+  },
+  {
+    ...PET_CARE_CATEGORY_META,
+    productSlugs: PET_CARE_SUBCATEGORIES.flatMap((sub) => sub.products.map((p) => p.slug)),
   }
 ];
+
+const petCareProductsList: ProductItem[] = PET_CARE_SUBCATEGORIES.flatMap((sub) =>
+  sub.products.map((p) => ({
+    id: p.id,
+    slug: p.slug,
+    categorySlug: "pet-care",
+    categoryName: "Pet Care",
+    name: p.name,
+    shortDescription: p.shortDescription,
+    detailedDescription: p.detailedDescription,
+    formulationPossibilities: p.formulationPossibilities,
+    texturesAndFormats: p.texturesAndFormats,
+    keyActives: p.keyActives,
+    packagingOptions: p.packagingOptions,
+    moq: p.moq,
+    leadTime: p.leadTime,
+    image: p.image,
+    gallery: p.gallery,
+    seoTitle: p.seoTitle,
+    seoDescription: p.seoDescription,
+    relatedProductIds: sub.products.filter((other) => other.slug !== p.slug).map((other) => other.slug),
+  }))
+);
 
 export const PRODUCTS_LIST: ProductItem[] = [
 {
@@ -221,7 +250,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/face-wash.jpg",
-    gallery: ["/images/products/skin-care/face-wash.jpg", "/images/products/textures/foam-cleanser-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/face-wash.jpg", "/images/products/textures/gel-emulsion-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Private Label Face Wash Manufacturer | Custom Formulation | RAWMIN Skinology",
     seoDescription: "Contract manufacturing of private label face wash formulations. Custom gel, foaming, and cream cleansers with active ingredients in Faridabad, India.",
     relatedProductIds: ["facial-cleansers", "toners", "face-mists", "face-serums"]
@@ -246,7 +275,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/facial-cleansers.jpg",
-    gallery: ["/images/products/skin-care/facial-cleansers.jpg", "/images/products/textures/foam-cleanser-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/facial-cleansers.jpg", "/images/products/textures/gel-emulsion-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Contract Facial Cleanser Manufacturer | Cleansing Balms & Oils | RAWMIN",
     seoDescription: "Bespoke facial cleansers, cleansing balms, and cleansing oils contract manufacturing. High-efficiency makeup-melting formulas for private labels.",
     relatedProductIds: ["face-wash", "toners", "face-creams", "moisturisers"]
@@ -258,9 +287,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categoryName: "Skin Care & Skin Protection",
     name: "Toners",
     shortDescription: "Clarifying, exfoliating, and deep-hydration toners engineered to balance skin pH and prep for serum absorption.",
-    detailedDescription: "Our toners utilize advanced solvent systems and active hydrosols that deliver instant hydration while refining skin texture. Available in gentle exfoliating AHA/BHA acid toners, Korean milk toners, and soothing botanical infusions.",
+    detailedDescription: "Our toners utilize balanced solvent systems and active hydrosols that deliver instant hydration while refining skin texture. Available in gentle exfoliating AHA/BHA acid toners, Korean-inspired milk toners, and soothing botanical infusions.",
     formulationPossibilities: [
-      "Korean-style milky toner with Rice Ferment filtrate and Ceramides",
+      "Korean-inspired milky toner with Rice Ferment filtrate and Ceramides",
       "Exfoliating glow toner with 7% Glycolic Acid and Witch Hazel",
       "Calming barrier toner with Heartleaf and Centella Asiatica",
       "Hydrating multi-molecular Hyaluronic Acid moisture toner"
@@ -271,8 +300,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/toners.jpg",
-    gallery: ["/images/products/skin-care/toners.jpg", "/images/products/textures/gel-emulsion-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Private Label Face Toner Manufacturer | OEM Cosmetic Toners | RAWMIN",
+    gallery: ["/images/products/skin-care/toners.jpg", "/images/products/textures/gel-emulsion-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Private Label Face Toner Manufacturer | Cosmetic Toners | RAWMIN",
     seoDescription: "Custom formulation and contract manufacturing of face toners. Milky essence toners, exfoliating acid toners, and soothing barrier toners.",
     relatedProductIds: ["face-mists", "face-serums", "face-wash", "moisturisers"]
   },
@@ -296,7 +325,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/face-mists.jpg",
-    gallery: ["/images/products/skin-care/face-mists.jpg", "/images/products/textures/gel-emulsion-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/face-mists.jpg", "/images/products/textures/gel-emulsion-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Face Mist Manufacturer | Custom Formulated Facial Sprays | RAWMIN",
     seoDescription: "Private label face mist manufacturing. Hydrating, setting, and anti-pollution facial mists with ultra-fine mist atomizers.",
     relatedProductIds: ["toners", "face-serums", "moisturisers", "sunscreens"]
@@ -322,7 +351,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/face serum (1).png",
-    gallery: ["/images/products/skin-care/face serum (1).png", "/images/products/textures/dropper-pipette-macro.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/face serum (1).png", "/images/home/korean-science-scientist-pipette.png", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Private Label Face Serum Manufacturer | Vitamin C & Retinol | RAWMIN",
     seoDescription: "Custom face serum manufacturing in India. High potency Vitamin C, Niacinamide, Retinol, and Hyaluronic Acid serums for beauty brands.",
     relatedProductIds: ["face-creams", "moisturisers", "sunscreens", "specialty-skin-care"]
@@ -347,7 +376,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/face cream.png",
-    gallery: ["/images/products/skin-care/face cream.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/face cream.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Contract Face Cream Manufacturer | Anti-Aging & Barrier Creams | RAWMIN",
     seoDescription: "Private label face cream manufacturing. Formulate anti-aging night creams, peptide creams, and ceramide barrier creams with RAWMIN Skinology.",
     relatedProductIds: ["moisturisers", "face-serums", "sunscreens", "skin-protection-formulations"]
@@ -372,7 +401,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/moisturiser.png",
-    gallery: ["/images/products/skin-care/moisturiser.png", "/images/products/textures/gel-emulsion-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/moisturiser.png", "/images/products/textures/gel-emulsion-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Moisturiser Manufacturer | Private Label Daily Hydration | RAWMIN",
     seoDescription: "Contract manufacturing of daily face moisturisers, gel creams, and oil-free lotions. Tailored formulations for brands across global markets.",
     relatedProductIds: ["face-creams", "face-serums", "sunscreens", "face-wash"]
@@ -384,10 +413,10 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categoryName: "Skin Care & Skin Protection",
     name: "Sunscreens",
     shortDescription: "Broad-spectrum SPF 30 & SPF 50+ PA++++ mineral, chemical, and hybrid sunscreens with zero white cast.",
-    detailedDescription: "Photostable sun protection tested according to ISO 24444 and ISO 24443 standards. Formulated with lightweight sensory textures that spread smoothly, leaving no sticky residue or white cast on any skin tone.",
+    detailedDescription: "Photostable sun protection formulated for broad-spectrum UV testing benchmarks. Formulated with lightweight sensory textures that spread smoothly, leaving no sticky residue or white cast on any skin tone.",
     formulationPossibilities: [
-      "Invisible chemical sunscreen SPF 50+ PA++++ with modern EU/Korean UV filters",
-      "100% Mineral non-nano Zinc Oxide SPF 50 PA++++ for sensitive and baby skin",
+      "Invisible chemical sunscreen SPF 50+ PA++++ with modern photostable UV filters",
+      "100% Mineral non-nano Zinc Oxide SPF 50 PA++++ for sensitive skin",
       "Tinted mineral sunscreen fluid with universal adapting sheer tint",
       "Sunstick SPF 50 with matte non-greasy glide for touch-ups",
       "Hydrating sunscreen serum with Hyaluronic Acid and Niacinamide"
@@ -398,9 +427,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/sunscreen.png",
-    gallery: ["/images/products/skin-care/sunscreen.png", "/images/products/textures/sunscreen-lotion-swatch.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Private Label Sunscreen Manufacturer | SPF 50+ PA++++ OEM | RAWMIN",
-    seoDescription: "Custom SPF 50+ sunscreen manufacturing in India. Broad spectrum mineral and invisible chemical UV formulations with ISO testing compliance.",
+    gallery: ["/images/products/skin-care/sunscreen.png", "/images/products/textures/sunscreen-lotion-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Private Label Sunscreen Manufacturer | SPF 50+ PA++++ | RAWMIN",
+    seoDescription: "Custom SPF 50+ sunscreen manufacturing in India. Broad spectrum mineral and invisible chemical UV formulations with testing documentation support.",
     relatedProductIds: ["moisturisers", "face-creams", "face-serums", "skin-protection-formulations"]
   },
 {
@@ -423,7 +452,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/face scrub.png",
-    gallery: ["/images/products/skin-care/face scrub.png", "/images/products/textures/botanical-scrub-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/face scrub.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Face Scrub Manufacturer | Private Label Physical Exfoliants | RAWMIN",
     seoDescription: "Contract manufacturing of gentle face scrubs and physical exfoliants. Formulated with biodegradable beads and nourishing plant oils.",
     relatedProductIds: [ "face-masks", "face-wash", "facial-cleansers"]
@@ -448,8 +477,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/Peel-Off Mask.png",
-    gallery: ["/images/products/skin-care/Peel-Off Mask.png", "/images/products/textures/clay-mask-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Peel-Off Mask Manufacturer | Charcoal & Gold Masks OEM | RAWMIN",
+    gallery: ["/images/products/skin-care/Peel-Off Mask.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Peel-Off Mask Manufacturer | Charcoal & Gold Masks | RAWMIN",
     seoDescription: "Private label peel-off face mask contract manufacturing. Formulate blackhead clearing, charcoal, and firming peel-off masks.",
     relatedProductIds: ["face-masks", "face-scrubs", "facial-cleansers"]
   },
@@ -473,7 +502,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/face mask.png",
-    gallery: ["/images/products/skin-care/face mask.png", "/images/products/textures/clay-mask-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/face mask.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Face Mask Manufacturer | Clay Masks & Sleeping Packs | RAWMIN",
     seoDescription: "Contract manufacturing of cosmetic face masks. French clay masks, brightening masks, and overnight sleeping packs for beauty brands.",
     relatedProductIds: ["peel-off-masks", "face-scrubs", "face-creams", "moisturisers"]
@@ -485,12 +514,12 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categoryName: "Skin Care & Skin Protection",
     name: "Skin Protection Formulations",
     shortDescription: "Targeted barrier defense creams, cica balms, and post-procedure recovery formulations for damaged skin.",
-    detailedDescription: "Formulated specifically for compromised, sensitive, eczema-prone, or post-laser skin. These therapeutic creams accelerate epidermal recovery through lamellar lipid bilayers and anti-inflammatory extracts.",
+    detailedDescription: "Formulated specifically for dry, sensitive, and barrier-compromised skin. These rich creams support moisture barrier comfort through lamellar lipid bilayers and soothing botanical extracts.",
     formulationPossibilities: [
       "Cica intensive barrier repair balm with 5% Madecassoside and Panthenol",
-      "Lipid-replenishing cream for eczema-prone skin with Colloidal Oatmeal",
-      "Post-procedure recovery ointment with Allantoin and Zinc",
-      "Environmental defense barrier shield against blue light and pollutants"
+      "Lipid-replenishing cream formulated for gentle daily care with Colloidal Oatmeal",
+      "Gentle skin recovery ointment with Allantoin and Zinc",
+      "Environmental defense barrier shield against pollution stress"
     ],
     texturesAndFormats: ["Dense protective balm", "Rich barrier repair cream", "Soothing recovery ointment"],
     keyActives: ["Madecassoside", "Panthenol (5%)", "Colloidal Oatmeal", "Ceramides NP", "Zinc Oxide", "Ectoin"],
@@ -498,9 +527,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/skin-protection-formulations.png",
-    gallery: ["/images/products/skin-care/skin-protection-formulations.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/skin-protection-formulations.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Skin Barrier Repair Formulation Manufacturer | Cica Creams | RAWMIN",
-    seoDescription: "Specialized skin protection and barrier restoration manufacturing. Cica balms, eczema creams, and post-procedure skincare OEM.",
+    seoDescription: "Specialized skin protection and barrier restoration manufacturing. Cica balms and gentle barrier-repair creams in India.",
     relatedProductIds: ["face-creams", "sunscreens", "moisturisers", "specialty-skin-care"]
   },
 {
@@ -523,7 +552,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/skin-care/speciality skincare.png",
-    gallery: ["/images/products/skin-care/speciality skincare.png", "/images/products/textures/dropper-pipette-macro.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/skin-care/speciality skincare.png", "/images/home/korean-science-scientist-pipette.png", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Specialty Skin Care Manufacturer | Eye Creams & Spot Treatments | RAWMIN",
     seoDescription: "Contract manufacturing of specialty skincare. Formulate clinical eye creams, acne spot treatments, and dark spot ampoules.",
     relatedProductIds: ["face-serums", "face-creams", "skin-protection-formulations", "sunscreens"]
@@ -548,9 +577,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/hair-care/hair Shampoo.png",
-    gallery: ["/images/products/hair-care/hair Shampoo.png", "/images/products/textures/hair-argan-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/hair-care/hair Shampoo.png", "/images/products/textures/hair-argan-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Private Label Shampoo Manufacturer | Sulfate-Free & Anti-Dandruff | RAWMIN",
-    seoDescription: "Contract manufacturing of private label shampoos. Sulfate-free, clarifying, and hair growth formulations in Faridabad, India.",
+    seoDescription: "Contract manufacturing of private label shampoos. Sulfate-free, clarifying, and scalp care formulations in Faridabad, India.",
     relatedProductIds: ["conditioners", "hair-masks", "hair-serums", "scalp-care-formulations"]
   },
 {
@@ -573,7 +602,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/hair-care/Hair Conditioner.png",
-    gallery: ["/images/products/hair-care/Hair Conditioner.png", "/images/products/textures/hair-argan-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/hair-care/Hair Conditioner.png", "/images/products/textures/hair-argan-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Hair Conditioner Manufacturer | Private Label Contract Formulation | RAWMIN",
     seoDescription: "Custom hair conditioner contract manufacturing. Silicone-free, deep moisturising, and bond-building conditioners for haircare brands.",
     relatedProductIds: ["shampoos", "hair-masks", "hair-serums", "hair-protection-products"]
@@ -598,7 +627,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/hair-care/Hair Mask Cream Cascade.png",
-    gallery: ["/images/products/hair-care/Hair Mask Cream Cascade.png", "/images/products/textures/hair-argan-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/hair-care/Hair Mask Cream Cascade.png", "/images/products/textures/hair-argan-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Hair Mask Manufacturer | Bond Building & Deep Conditioning | RAWMIN",
     seoDescription: "Private label hair mask manufacturing. Formulate professional salon bond-repair treatments, butter masks, and scalp detox masks.",
     relatedProductIds: ["conditioners", "hair-serums", "hair-oils", "shampoos"]
@@ -623,9 +652,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/hair-care/hair-serums.jpg",
-    gallery: ["/images/products/hair-care/hair-serums.jpg", "/images/products/textures/hair-argan-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/hair-care/hair-serums.jpg", "/images/products/textures/hair-argan-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Hair Serum Manufacturer | Redensyl & Capixyl Formulations | RAWMIN",
-    seoDescription: "Contract manufacturing of hair growth and shine serums. Formulate with Redensyl, Capixyl, Procapil, and botanical extracts.",
+    seoDescription: "Contract manufacturing of scalp care and shine serums. Formulate with Redensyl, Capixyl, Procapil, and botanical extracts.",
     relatedProductIds: ["scalp-care-formulations", "hair-oils", "hair-protection-products", "conditioners"]
   },
 {
@@ -635,9 +664,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categoryName: "Hair Care & Hair Protection",
     name: "Hair Oils",
     shortDescription: "Pre-wash nourishing oils, hot oil treatments, and lightweight finishing oils infused with cold-pressed botanicals.",
-    detailedDescription: "Rooted in authentic Ayurvedic and modern botanical lipid science. Formulated with cold-pressed Rosemary, Bhringraj, Amla, Golden Jojoba, and Castor oils for deep scalp stimulation and strand resilience.",
+    detailedDescription: "Rooted in authentic Ayurvedic and modern botanical lipid science. Formulated with cold-pressed Rosemary, Bhringraj, Amla, Golden Jojoba, and Castor oils for nourishing scalp care and strand resilience.",
     formulationPossibilities: [
-      "Rosemary & Bhringraj stimulating hair growth oil",
+      "Rosemary & Bhringraj nourishing scalp care oil",
       "Golden Jojoba & Sweet Almond weightless finishing oil",
       "Intensive Ayurvedic 10-herb hot oil treatment",
       "Strengthening Castor & Rosemary root application oil"
@@ -648,9 +677,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/hair-care/Hair Oil.png",
-    gallery: ["/images/products/hair-care/Hair Oil.png", "/images/products/textures/hair-argan-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/hair-care/Hair Oil.png", "/images/products/textures/hair-argan-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Hair Oil Manufacturer | Rosemary & Ayurvedic Hair Oils | RAWMIN",
-    seoDescription: "Private label hair oil contract manufacturing in India. Formulate Rosemary, Bhringraj, and botanical hair growth oils with RAWMIN.",
+    seoDescription: "Private label hair oil contract manufacturing in India. Formulate Rosemary, Bhringraj, and botanical scalp care oils with RAWMIN.",
     relatedProductIds: ["hair-serums", "scalp-care-formulations", "hair-masks", "shampoos"]
   },
 {
@@ -660,7 +689,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categoryName: "Hair Care & Hair Protection",
     name: "Scalp Care Formulations",
     shortDescription: "Scalp exfoliating scrubs, soothing tonics, microbiome balancers, and targeted clarifying treatments.",
-    detailedDescription: "Treating the scalp as an extension of facial skin. Our scalp formulations clear product buildup, calm itchiness, regulate sebum, and optimize the follicular environment for healthy hair growth.",
+    detailedDescription: "Treating the scalp as an extension of facial skin. Our scalp formulations clear product buildup, calm itchiness, regulate excess oil, and support a balanced scalp environment.",
     formulationPossibilities: [
       "Scalp detox scrub with Sea Salt, Tea Tree, and Salicylic Acid",
       "Soothing peptide scalp tonic with Centella and Niacinamide",
@@ -673,7 +702,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/hair-care/Scalp Care.png",
-    gallery: ["/images/products/hair-care/Scalp Care.png", "/images/products/textures/botanical-scrub-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/hair-care/Scalp Care.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Scalp Care Formulation Manufacturer | Scalp Scrubs & Tonics | RAWMIN",
     seoDescription: "Bespoke contract manufacturing of scalp scrubs, scalp serums, and exfoliating tonics. Cleanroom manufacturing in Faridabad, India.",
     relatedProductIds: ["hair-serums", "hair-oils", "shampoos", "hair-protection-products"]
@@ -698,7 +727,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/hair-care/Hair Protection.png",
-    gallery: ["/images/products/hair-care/Hair Protection.png", "/images/products/textures/hair-argan-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/hair-care/Hair Protection.png", "/images/products/textures/hair-argan-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Heat Protectant Hair Spray Manufacturer | Private Label | RAWMIN",
     seoDescription: "Contract manufacturing of heat protectant sprays, UV hair shields, and anti-humidity formulations for haircare brands.",
     relatedProductIds: ["hair-serums", "conditioners", "hair-oils", "hair-masks"]
@@ -723,7 +752,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/body-care/body cleansers.png",
-    gallery: ["/images/products/body-care/body cleansers.png", "/images/products/textures/foam-cleanser-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/body-care/body cleansers.png", "/images/products/textures/gel-emulsion-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Private Label Body Cleanser Manufacturer | Custom Formulation | RAWMIN",
     seoDescription: "Contract manufacturing of daily body cleansers, cream washes, and AHA body washes. Bespoke private label formulations by RAWMIN Skinology.",
     relatedProductIds: ["body-lotions", "body-scrubs", "body-oils", "body-butters"]
@@ -748,8 +777,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/body-care/Body Oil (1).png",
-    gallery: ["/images/products/body-care/Body Oil (1).png", "/images/products/textures/dropper-pipette-macro.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Body Oil Manufacturer | Shimmer Oils & Dry Body Oils OEM | RAWMIN",
+    gallery: ["/images/products/body-care/Body Oil (1).png", "/images/home/korean-science-scientist-pipette.png", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Body Oil Manufacturer | Shimmer Oils & Dry Body Oils | RAWMIN",
     seoDescription: "Custom body oil manufacturing in India. Formulate illuminating shimmer body oils, post-shower oils, and dry touch body oils.",
     relatedProductIds: ["body-lotions", "body-butters", "body-cleansers",]
   },
@@ -773,7 +802,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/body-care/Vanilla Body Lotion Still Life.png",
-    gallery: ["/images/products/body-care/Vanilla Body Lotion Still Life.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/body-care/Vanilla Body Lotion Still Life.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Body Lotion Manufacturer | Private Label Contract Formulation | RAWMIN",
     seoDescription: "Private label body lotion manufacturing. Formulate daily moisturising lotions, AHA smoothing lotions, and brightening body lotions.",
     relatedProductIds: [ "body-butters", "body-cleansers", "body-oils"]
@@ -798,8 +827,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/body-care/Body Scrub.png",
-    gallery: ["/images/products/body-care/Body Scrub.png", "/images/products/textures/botanical-scrub-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Body Scrub Manufacturer | Sugar & Coffee Body Polish OEM | RAWMIN",
+    gallery: ["/images/products/body-care/Body Scrub.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Body Scrub Manufacturer | Sugar & Coffee Body Polish | RAWMIN",
     seoDescription: "Contract manufacturing of body scrubs and polishes. Emulsified sugar scrubs, coffee scrubs, and mineral sea salt scrubs.",
     relatedProductIds: ["body-cleansers", "body-butters", "body-lotions", "body-oils"]
   },
@@ -815,7 +844,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
       "Whipped triple butter (Shea, Mango, Cocoa) cloud cream",
       "Deep moisture body butter with Murumuru and Cupuaçu",
       "Illuminating bronze body butter with gold mica and Jojoba",
-      "Calming unscented hypoallergenic body butter for eczema-prone skin"
+      "Calming fragrance-free body butter formulated for gentle daily care of sensitive skin"
     ],
     texturesAndFormats: ["Fluffy whipped butter", "Dense melting balm-butter", "Soufflé body cream"],
     keyActives: ["Raw Shea Butter", "Cocoa Butter", "Mango Seed Butter", "Murumuru Butter", "Vitamin E"],
@@ -823,7 +852,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/body-care/Body Butters.png",
-    gallery: ["/images/products/body-care/Body Butters.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/body-care/Body Butters.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Body Butter Manufacturer | Whipped Shea Butter Formulations | RAWMIN",
     seoDescription: "Private label body butter manufacturing. Formulate whipped shea butters, cocoa body creams, and luxury moisture balms.",
     relatedProductIds: [ "body-lotions", "body-oils", "body-scrubs"]
@@ -848,7 +877,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/lip-care/Lip Balm.png",
-    gallery: ["/images/products/lip-care/Lip Balm.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/lip-care/Lip Balm.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Lip Balm Manufacturer | Private Label Stick & Pot Balms | RAWMIN",
     seoDescription: "Custom formulation and contract manufacturing of lip balms. Vegan plant wax balms, SPF lip balms, and tinted lip balms in India.",
     relatedProductIds: ["lip-oils", "lip-butters", "lip-masks", "lip-care-treatments"]
@@ -873,8 +902,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/lip-care/lip oil.png",
-    gallery: ["/images/products/lip-care/lip oil.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Private Label Lip Oil Manufacturer | Glossy Non-Sticky OEM | RAWMIN",
+    gallery: ["/images/products/lip-care/lip oil.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Private Label Lip Oil Manufacturer | Glossy Non-Sticky | RAWMIN",
     seoDescription: "Contract manufacturing of luxury lip oils. Custom tinted, plumping, and pH-reacting lip gloss oils with jumbo doe-foot applicators.",
     relatedProductIds: ["lip-balms", "lip-masks", "lip-care-treatments", "lip-butters"]
   },
@@ -898,7 +927,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/lip-care/Lip Scrub.png",
-    gallery: ["/images/products/lip-care/Lip Scrub.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/lip-care/Lip Scrub.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Lip Scrub Manufacturer | Sugar Lip Polish Contract Formulation | RAWMIN",
     seoDescription: "Private label lip scrub manufacturing in India. Gentle sugar crystal lip scrubs and conditioning lip polishes for beauty brands.",
     relatedProductIds: ["lip-masks", "lip-balms", "lip-butters", "lip-oils"]
@@ -923,7 +952,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/lip-care/Lip Mask.png",
-    gallery: ["/images/products/lip-care/Lip Mask.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/lip-care/Lip Mask.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Lip Mask Manufacturer | Overnight Sleeping Mask Formulations | RAWMIN",
     seoDescription: "Contract manufacturing of overnight lip sleeping masks and hydrating lip treatments. Custom private label formulations by RAWMIN.",
     relatedProductIds: ["lip-care-treatments", "lip-oils", "lip-scrubs", "lip-balms"]
@@ -948,7 +977,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/lip-care/Lip Butter.png",
-    gallery: ["/images/products/lip-care/Lip Butter.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/lip-care/Lip Butter.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Lip Butter Manufacturer | Private Label Custom Formulation | RAWMIN",
     seoDescription: "Private label lip butter manufacturing. Formulate whipped murumuru and shea lip butters for cosmetic and personal care brands.",
     relatedProductIds: ["lip-balms", "lip-masks", "lip-oils", "lip-care-treatments"]
@@ -973,7 +1002,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/lip-care/Lip care.png",
-    gallery: ["/images/products/lip-care/Lip care.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/lip-care/Lip care.png", "/images/products/textures/gloss-lip-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Lip Treatment Manufacturer | Peptide Plumping & Barrier Repair | RAWMIN",
     seoDescription: "Contract manufacturing of peptide lip plumping treatments, contour restorers, and post-procedure lip balms in India.",
     relatedProductIds: ["lip-masks", "lip-oils", "lip-butters", "lip-balms"]
@@ -998,7 +1027,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/bath-shower/Body Wash.png",
-    gallery: ["/images/products/bath-shower/Body Wash.png", "/images/products/textures/foam-cleanser-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/bath-shower/Body Wash.png", "/images/products/textures/gel-emulsion-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Body Wash Manufacturer | Sulfate-Free Private Label Formulations | RAWMIN",
     seoDescription: "Contract manufacturing of private label body washes. Sulfate-free, clarifying, and deep moisture body wash formulations in Faridabad, India.",
     relatedProductIds: ["shower-gels", "bath-products", "bath-scrubs",]
@@ -1023,7 +1052,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/bath-shower/Aqua Shower Gel Glow.png",
-    gallery: ["/images/products/bath-shower/Aqua Shower Gel Glow.png", "/images/products/textures/foam-cleanser-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/bath-shower/Aqua Shower Gel Glow.png", "/images/products/textures/gel-emulsion-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Shower Gel Manufacturer | Private Label Contract Formulation | RAWMIN",
     seoDescription: "Private label shower gel manufacturing. Formulate crystal clear aromatic shower gels, cooling gels, and apothecary cleansers.",
     relatedProductIds: ["body-washes", "bath-scrubs", "bath-products",]
@@ -1048,7 +1077,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/bath-shower/Bath Product.png",
-    gallery: ["/images/products/bath-shower/Bath Product.png", "/images/products/textures/foam-cleanser-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/bath-shower/Bath Product.png", "/images/products/textures/gel-emulsion-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Bath Salt & Soak Manufacturer | Private Label Mineral Salts | RAWMIN",
     seoDescription: "Custom formulation and contract manufacturing of bath salts, Epsom muscle recovery soaks, and mineral bath products in India.",
     relatedProductIds: ["bath-scrubs", "body-washes", "shower-gels"]
@@ -1073,8 +1102,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/bath-shower/Bath Scrub Product.png",
-    gallery: ["/images/products/bath-shower/Bath Scrub Product.png", "/images/products/textures/botanical-scrub-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Bath Scrub Manufacturer | Foaming Shower Scrubs Contract OEM | RAWMIN",
+    gallery: ["/images/products/bath-shower/Bath Scrub Product.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Bath Scrub Manufacturer | Foaming Shower Scrubs | RAWMIN",
     seoDescription: "Private label bath scrub manufacturing. Formulate foaming bath scrubs, whipped shower polishes, and mineral exfoliants with RAWMIN.",
     relatedProductIds: ["bath-products", "body-washes", "shower-gels",]
   },
@@ -1098,7 +1127,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/mens-grooming/Men’s Face Wash.png",
-    gallery: ["/images/products/mens-grooming/Men’s Face Wash.png", "/images/products/textures/shave-lather-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/mens-grooming/Men’s Face Wash.png", "/images/products/textures/shave-lather-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Men's Face Wash Manufacturer | Private Label Charcoal & Oil-Control | RAWMIN",
     seoDescription: "Contract manufacturing of men's face washes. Charcoal detox, salicylic oil control, and energizing caffeine formulations in India.",
     relatedProductIds: ["mens-face-creams", "beard-oils", "shaving-creams", "after-shave-products"]
@@ -1123,8 +1152,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/mens-grooming/Men’s Face Cream.png",
-    gallery: ["/images/products/mens-grooming/Men’s Face Cream.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Men's Face Cream Manufacturer | Matte Moisturizer OEM | RAWMIN",
+    gallery: ["/images/products/mens-grooming/Men’s Face Cream.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Men's Face Cream Manufacturer | Matte Moisturizer | RAWMIN",
     seoDescription: "Private label men's face cream contract manufacturing. Formulate anti-fatigue creams, matte moisturizers, and SPF lotions for men.",
     relatedProductIds: ["mens-face-wash", "mens-grooming-serums", "after-shave-products", "beard-oils"]
   },
@@ -1135,11 +1164,11 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categoryName: "Men's Grooming",
     name: "Beard Oils",
     shortDescription: "Non-greasy conditioning beard oils that soften coarse facial hair and moisturize the underlying skin.",
-    detailedDescription: "Formulated with lightweight, non-comedogenic cold-pressed oils that tame unruly whiskers, eliminate beard itch (beardruff), and impart a healthy, subtle sheen with masculine cedarwood and sandalwood notes.",
+    detailedDescription: "Formulated with lightweight, non-comedogenic cold-pressed oils that tame unruly whiskers, calm skin dryness, and impart a healthy, subtle sheen with masculine cedarwood and sandalwood notes.",
     formulationPossibilities: [
       "Cedarwood & Tobacco nourishing beard oil with Argan and Jojoba",
-      "Beard growth stimulating oil with Rosemary and Castor oil",
-      "Unscented hypoallergenic sensitive-skin beard oil",
+      "Beard & skin conditioning oil with Rosemary and Castor oil",
+      "Unscented gentle daily beard oil for sensitive skin",
       "Fast-absorbing dry beard oil with Plant Squalane"
     ],
     texturesAndFormats: ["Fast-absorbing conditioning oil", "Lightweight dry beard elixir"],
@@ -1148,9 +1177,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/mens-grooming/Beard Oil.png",
-    gallery: ["/images/products/mens-grooming/Beard Oil.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Private Label Beard Oil Manufacturer | Argan & Cedarwood OEM | RAWMIN",
-    seoDescription: "Contract manufacturing of private label beard oils in India. Custom softening, growth stimulating, and conditioning formulations for men's brands.",
+    gallery: ["/images/products/mens-grooming/Beard Oil.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Private Label Beard Oil Manufacturer | Argan & Cedarwood | RAWMIN",
+    seoDescription: "Contract manufacturing of private label beard oils in India. Custom softening, scalp care, and conditioning formulations for men's brands.",
     relatedProductIds: ["beard-balms", "mens-face-wash", "shaving-creams", "mens-face-creams"]
   },
 {
@@ -1173,7 +1202,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/mens-grooming/Beard Balm.png",
-    gallery: ["/images/products/mens-grooming/Beard Balm.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/mens-grooming/Beard Balm.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Beard Balm Manufacturer | Styling & Conditioning Balms | RAWMIN",
     seoDescription: "Private label beard balm manufacturing. Formulate sculpting beard balms, conditioning butters, and vegan styling waxes for men.",
     relatedProductIds: ["beard-oils", "mens-face-wash", "mens-face-creams",]
@@ -1198,8 +1227,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/mens-grooming/Shaving Cream.png",
-    gallery: ["/images/products/mens-grooming/Shaving Cream.png", "/images/products/textures/shave-lather-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Shaving Cream Manufacturer | Brushless Shave Gels OEM | RAWMIN",
+    gallery: ["/images/products/mens-grooming/Shaving Cream.png", "/images/products/textures/shave-lather-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Shaving Cream Manufacturer | Brushless Shave Gels | RAWMIN",
     seoDescription: "Contract manufacturing of private label shaving creams and clear brushless shave gels. High-glide, razor-burn defense formulations.",
     relatedProductIds: ["after-shave-products", "mens-face-wash", "mens-face-creams", "beard-oils"]
   },
@@ -1223,7 +1252,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/mens-grooming/After-Shave Products.png",
-    gallery: ["/images/products/mens-grooming/After-Shave Products.png", "/images/products/textures/shave-lather-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/mens-grooming/After-Shave Products.png", "/images/products/textures/shave-lather-texture.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "After-Shave Manufacturer | Alcohol-Free Balms & Splashes | RAWMIN",
     seoDescription: "Private label after-shave product manufacturing. Formulate soothing alcohol-free balms, cooling splashes, and ingrown hair treatments.",
     relatedProductIds: ["shaving-creams", "mens-face-creams", "mens-face-wash", "mens-grooming-serums"]
@@ -1248,7 +1277,7 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/mens-grooming/Men’s Grooming Serum.png",
-    gallery: ["/images/products/mens-grooming/Men’s Grooming Serum.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/mens-grooming/Men’s Grooming Serum.png", "/images/products/textures/rich-cream-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Men's Skincare Serum Manufacturer | Private Label Formulations | RAWMIN",
     seoDescription: "Contract manufacturing of men's active skincare serums. Niacinamide, caffeine eye serums, and peptide formulations for men.",
     relatedProductIds: ["mens-face-creams", "mens-face-wash", "after-shave-products",]
@@ -1260,11 +1289,11 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categoryName: "Baby Care",
     name: "Baby Washes",
     shortDescription: "Ultra-gentle, tear-free head-to-toe baby washes formulated with mild oat extracts and organic chamomile.",
-    detailedDescription: "Formulated specifically for the delicate, developing skin mantle of infants. Dermatologically tested and clinically validated tear-free surfactant system that cleanses without irritation, dryness, or stinging eyes.",
+    detailedDescription: "Formulated for gentle daily use on delicate infant skin. Mild tear-free surfactant system that cleanses gently without dryness or stinging eyes.",
     formulationPossibilities: [
       "Tear-free head-to-toe baby wash with Colloidal Oat and Chamomile",
       "Bedtime calming baby wash with gentle Organic Lavender oil",
-      "Fragrance-free hypoallergenic baby wash for eczema-prone newborn skin",
+      "Fragrance-free mild baby wash formulated for gentle daily use",
       "Milky nourishing baby wash with Sweet Almond oil and Aloe"
     ],
     texturesAndFormats: ["Ultra-mild foaming liquid", "Creamy milky baby wash", "Self-foaming pump cloud wash"],
@@ -1273,9 +1302,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/baby-care/Baby Wash.png",
-    gallery: ["/images/products/baby-care/Baby Wash.png", "/images/products/textures/baby-oat-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Private Label Baby Wash Manufacturer | Tear-Free & Hypoallergenic | RAWMIN",
-    seoDescription: "Contract manufacturing of private label baby washes. Pediatrician-tested, tear-free, and hypoallergenic formulations in Faridabad, India.",
+    gallery: ["/images/products/baby-care/Baby Wash.png", "/images/products/textures/sunscreen-lotion-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Private Label Baby Wash Manufacturer | Gentle Tear-Free | RAWMIN",
+    seoDescription: "Contract manufacturing of private label baby washes. Gentle daily care and tear-free formulations in Faridabad, India.",
     relatedProductIds: ["baby-shampoos", "baby-lotions", "baby-oils"]
   },
 {
@@ -1284,12 +1313,12 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categorySlug: "baby-care",
     categoryName: "Baby Care",
     name: "Baby Lotions",
-    shortDescription: "Hypoallergenic, ultra-nourishing daily baby lotions that lock in moisture and soothe delicate infant skin.",
-    detailedDescription: "Designed to counteract transepidermal water loss in newborn skin. Features biocompatible ceramides, oat extracts, and nourishing plant lipids that absorb gently without leaving sticky residue.",
+    shortDescription: "Mild, nourishing daily baby lotions formulated for gentle daily use to moisturize delicate baby skin.",
+    detailedDescription: "Designed to help maintain skin hydration on delicate infant skin. Features biocompatible ceramides, oat extracts, and nourishing plant lipids that absorb gently without sticky residue.",
     formulationPossibilities: [
       "Daily moisture baby lotion with Colloidal Oat and Shea butter",
       "Bedtime lavender soothing baby massage lotion",
-      "Fragrance-free barrier protection lotion for sensitive newborn skin",
+      "Fragrance-free barrier protection lotion for sensitive baby skin",
       "Calming Calendula & Chamomile ultra-gentle baby fluid"
     ],
     texturesAndFormats: ["Silky gentle lotion", "Lightweight baby milk", "Calming fluid emulsion"],
@@ -1298,9 +1327,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/baby-care/Baby Lotion.png",
-    gallery: ["/images/products/baby-care/Baby Lotion.png", "/images/products/textures/baby-oat-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Baby Lotion Manufacturer | Private Label Hypoallergenic OEM | RAWMIN",
-    seoDescription: "Custom baby lotion contract manufacturing in India. Pediatric-aligned, colloidal oat, and hypoallergenic formulations for baby care brands.",
+    gallery: ["/images/products/baby-care/Baby Lotion.png", "/images/products/textures/sunscreen-lotion-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Baby Lotion Manufacturer | Private Label Gentle Daily Care | RAWMIN",
+    seoDescription: "Custom baby lotion contract manufacturing in India. Colloidal oat and botanical formulations for gentle daily baby care brands.",
     relatedProductIds: ["baby-creams", "baby-oils", "baby-washes",]
   },
 {
@@ -1309,8 +1338,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categorySlug: "baby-care",
     categoryName: "Baby Care",
     name: "Baby Oils",
-    shortDescription: "100% natural cold-pressed plant massage oils designed for newborn bonding and cradle cap softening.",
-    detailedDescription: "Formulated entirely without mineral oil, paraffin, or synthetic fragrance. Combines organic Sweet Almond, Virgin Coconut, and Chamomile oils to nourish delicate infant skin and promote peaceful sleep through massage.",
+    shortDescription: "100% natural cold-pressed plant massage oils designed for gentle daily baby massage and skin nourishment.",
+    detailedDescription: "Formulated entirely without mineral oil, paraffin, or synthetic fragrance. Combines organic Sweet Almond, Virgin Coconut, and Chamomile oils to nourish delicate infant skin.",
     formulationPossibilities: [
       "Pure Sweet Almond & Chamomile nourishing baby massage oil",
       "Virgin Coconut & Vitamin E cradle-cap softening oil",
@@ -1323,8 +1352,8 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/baby-care/Baby Oi.png",
-    gallery: ["/images/products/baby-care/Baby Oi.png", "/images/products/textures/baby-oat-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
-    seoTitle: "Baby Oil Manufacturer | Pure Natural Massage Oils OEM | RAWMIN",
+    gallery: ["/images/products/baby-care/Baby Oi.png", "/images/products/textures/sunscreen-lotion-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
+    seoTitle: "Baby Oil Manufacturer | Pure Natural Massage Oils | RAWMIN",
     seoDescription: "Private label baby oil manufacturing. Formulate 100% natural, mineral-oil-free baby massage oils with cold-pressed almond and chamomile.",
     relatedProductIds: ["baby-lotions", "baby-washes", "baby-creams",]
   },
@@ -1335,11 +1364,11 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categoryName: "Baby Care",
     name: "Baby Creams",
     shortDescription: "Protective diaper rash creams, soothing face creams, and rich moisture barrier balms for babies.",
-    detailedDescription: "Provides an impermeable protective shield against moisture and wetness that trigger diaper rash. Formulated with pharmaceutical-grade non-nano Zinc Oxide, Calendula, and soothing panthenol.",
+    detailedDescription: "Provides a gentle moisture-barrier shield against wetness that can trigger diaper discomfort. Formulated with non-nano Zinc Oxide, Calendula, and soothing panthenol.",
     formulationPossibilities: [
       "Diaper rash barrier cream with 15% / 20% Zinc Oxide and Panthenol",
-      "Soothing baby face cream for teething rash and dry cheeks with Calendula",
-      "Intensive dry patch & eczema relief balm with Colloidal Oat and Ceramides",
+      "Soothing baby face cream for dry cheeks with Calendula",
+      "Intensive dry-skin moisture barrier balm with Colloidal Oat and Ceramides",
       "Ultra-nourishing organic shea butter baby cream"
     ],
     texturesAndFormats: ["Thick protective zinc barrier paste", "Rich soothing baby face cream", "Gentle multi-purpose balm"],
@@ -1348,9 +1377,9 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/baby-care/baby face cream.png",
-    gallery: ["/images/products/baby-care/baby face cream.png", "/images/products/textures/baby-oat-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/baby-care/baby face cream.png", "/images/products/textures/sunscreen-lotion-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Baby Cream & Diaper Rash Cream Manufacturer | Private Label | RAWMIN",
-    seoDescription: "Contract manufacturing of baby diaper rash creams and barrier balms. Zinc oxide, calendula, and eczema-soothing formulations.",
+    seoDescription: "Contract manufacturing of baby diaper rash creams and barrier balms. Zinc oxide, calendula, and gentle soothing formulations.",
     relatedProductIds: ["baby-lotions", "baby-washes", "baby-oils"]
   },
 {
@@ -1359,13 +1388,13 @@ export const PRODUCTS_LIST: ProductItem[] = [
     categorySlug: "baby-care",
     categoryName: "Baby Care",
     name: "Baby Shampoos",
-    shortDescription: "Ultra-mild, tear-free baby shampoos that cleanse fine infant hair while nurturing the sensitive scalp.",
-    detailedDescription: "Specially formulated with ultra-low irritation surfactants and conditioned pH 5.5-6.0. Cleanses fine newborn hair and cradle cap gently without stinging eyes or stripping natural scalp lipids.",
+    shortDescription: "Ultra-mild, tear-free baby shampoos formulated for gentle daily use on delicate hair and scalp.",
+    detailedDescription: "Specially formulated with mild surfactants and balanced pH 5.5-6.0. Gently cleanses baby hair and scalp without stinging eyes or stripping natural scalp moisture.",
     formulationPossibilities: [
       "Tear-free gentle baby shampoo with Chamomile and Wheat protein",
-      "Cradle cap clarifying baby shampoo with Salicylic acid and Aloe",
+      "Gentle scalp clarifying baby shampoo with Aloe and mild botanicals",
       "Hydrating curly baby hair shampoo with Shea butter and Jojoba",
-      "Fragrance-free hypoallergenic baby shampoo for newborn scalp"
+      "Fragrance-free mild baby shampoo formulated for gentle daily scalp care"
     ],
     texturesAndFormats: ["Golden clear gentle shampoo", "Self-foaming cloud shampoo", "Milky baby hair wash"],
     keyActives: ["Hydrolyzed Wheat Protein", "Organic Chamomile Extract", "Aloe Vera Leaf Juice", "Glycerin", "Panthenol"],
@@ -1373,11 +1402,12 @@ export const PRODUCTS_LIST: ProductItem[] = [
     moq: "1,000 units",
     leadTime: "3-4 weeks",
     image: "/images/products/baby-care/baby shampoo.png",
-    gallery: ["/images/products/baby-care/baby shampoo.png", "/images/products/textures/baby-oat-texture.jpg", "/images/products/textures/cleanroom-lab-testing.jpg"],
+    gallery: ["/images/products/baby-care/baby shampoo.png", "/images/products/textures/sunscreen-lotion-swatch.jpg", "/images/home/cleanroom-stainless-mixing.png"],
     seoTitle: "Baby Shampoo Manufacturer | Tear-Free Private Label Formulations | RAWMIN",
     seoDescription: "Private label baby shampoo contract manufacturing in India. Gentle tear-free shampoos for infant and newborn hair.",
     relatedProductIds: ["baby-washes", "baby-lotions", "baby-oils"]
-  }
+  },
+  ...petCareProductsList
 ];
 
 export function getAllCategories(): ProductCategory[] {

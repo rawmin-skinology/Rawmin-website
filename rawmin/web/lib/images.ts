@@ -116,8 +116,8 @@ export const IMAGES = {
    * Location: public/images/products/
    */
   products: {
-    // Top Catalog Overview Banner (New Flat-lay Cosmetics Lineup)
-    catalogOverview: "/images/products/product-lineup-flatlay.jpg?v=3",
+    // Top Catalog Overview Banner (Flat-lay Cosmetics Lineup)
+    catalogOverview: "/images/products/product-lineup.png",
 
     // 7 Core Formulation Categories
     categories: {
