@@ -1,16 +1,41 @@
 import { MetadataRoute } from "next";
-import { SITE } from "@/lib/constants";
+
+export const dynamic = "force-dynamic";
+
+const PRODUCTION_URL = "https://rawminskinology.com";
+const DISALLOWED = ["/admin/", "/api/", "/demos"];
 
 export default function robots(): MetadataRoute.Robots {
+  if (process.env.STAGING_NOINDEX === "true") {
+    return {
+      rules: [
+        {
+          userAgent: "*",
+          disallow: "/",
+        },
+      ],
+    };
+  }
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/images/", "/pdf-images/", "/brand/"],
-        disallow: ["/admin/", "/api/"],
+        allow: ["/", "/images/", "/certificates/"],
+        disallow: DISALLOWED,
       },
+      { userAgent: "Googlebot", allow: "/", disallow: DISALLOWED },
+      { userAgent: "Bingbot", allow: "/", disallow: DISALLOWED },
+      { userAgent: "GPTBot", allow: "/", disallow: DISALLOWED },
+      { userAgent: "OAI-SearchBot", allow: "/", disallow: DISALLOWED },
+      { userAgent: "ChatGPT-User", allow: "/", disallow: DISALLOWED },
+      { userAgent: "ClaudeBot", allow: "/", disallow: DISALLOWED },
+      { userAgent: "Claude-SearchBot", allow: "/", disallow: DISALLOWED },
+      { userAgent: "PerplexityBot", allow: "/", disallow: DISALLOWED },
+      { userAgent: "Google-Extended", allow: "/", disallow: DISALLOWED },
+      { userAgent: "Applebot-Extended", allow: "/", disallow: DISALLOWED },
     ],
-    sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
+    sitemap: `${PRODUCTION_URL}/sitemap.xml`,
+    host: PRODUCTION_URL,
   };
 }
