@@ -1,6 +1,8 @@
 node_modules/
 .next/
 rawmin/web/.next/
+out/
+rawmin/web/out/
 dist/
 build/
 .env
@@ -15,6 +17,19 @@ rawmin/web/.open-next/
 rawmin/web/.wrangler/
 .dev.vars
 rawmin/web/.dev.vars
+
+# Local Python virtualenv
+.venv/
+
+# Secrets & key files
+*.key
+*.token
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
 
 # Database and customer backups
 *.db
