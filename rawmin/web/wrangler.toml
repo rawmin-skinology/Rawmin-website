@@ -23,7 +23,7 @@ migrations_dir = "migrations"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://rawminskinology.com"
 NOTIFICATION_EMAIL = "info@rawminskinology.com"
-EMAIL_FROM = "RAWMIN Skinology <leads@rawminskinology.com>"
+EMAIL_FROM = "RAWMIN Skinology <info@rawminskinology.com>"
 ALLOW_DEV_FALLBACK = "false"
 STAGING_NOINDEX = "false"
 
@@ -46,6 +46,6 @@ migrations_dir = "migrations"
 [env.staging.vars]
 NEXT_PUBLIC_SITE_URL = "https://rawmin-skinology-staging.rawminskinology.workers.dev"
 NOTIFICATION_EMAIL = "info@rawminskinology.com"
-EMAIL_FROM = "RAWMIN Skinology Staging <leads@rawminskinology.com>"
+EMAIL_FROM = "RAWMIN Skinology <info@rawminskinology.com>"
 ALLOW_DEV_FALLBACK = "false"
 STAGING_NOINDEX = "true"

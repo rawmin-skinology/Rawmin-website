@@ -9,7 +9,7 @@ import {
   deleteInquiryById,
   checkAndRecordRateLimit,
 } from "@/lib/inquiries";
-import { sendInquiryNotification } from "@/lib/email";
+import { sendInquiryEmails, sendInquiryNotification } from "@/lib/email";
 import { isAuthorizedAdmin } from "@/lib/auth";
 
 export const runtime = "nodejs";
@@ -128,11 +128,28 @@ export async function POST(req: Request) {
 
     const rec = await saveInquiry(v.data);
 
+    const rawSource =
+      typeof rawBody?.sourcePage === "string" ? rawBody.sourcePage.trim().slice(0, 300) : "";
+    let sourcePage = rawSource;
+    if (!sourcePage) {
+      const referer = req.headers.get("referer");
+      if (referer) {
+        try {
+          sourcePage = new URL(referer).pathname;
+        } catch {
+          sourcePage = "";
+        }
+      }
+    }
+
     try {
-      const emailRes = await sendInquiryNotification(rec);
-      await updateInquiryEmailStatus(rec.id, emailRes.success ? "sent" : "failed");
+      const emailRes = await sendInquiryEmails(rec, { sourcePage });
+      await updateInquiryEmailStatus(rec.id, emailRes.ownerSent ? "sent" : "failed");
     } catch (mailErr) {
-      console.error("[EMAIL NOTIFICATION FAILED]", mailErr);
+      console.error(
+        "[EMAIL NOTIFICATION FAILED]",
+        mailErr instanceof Error ? mailErr.message.slice(0, 120) : "Unknown error"
+      );
       try {
         await updateInquiryEmailStatus(rec.id, "failed");
       } catch {
