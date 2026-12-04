@@ -175,14 +175,22 @@ export default function PetCareInteractiveView() {
               {/* Main Category Banner Card */}
               <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Category Visual Media */}
-                <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] overflow-hidden bg-[#F5F2EB] group">
+                <div
+                  className={`lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] overflow-hidden group ${
+                    category.imageFit === "contain" ? "bg-[#F7FAFA]" : "bg-[#F5F2EB]"
+                  }`}
+                >
                   <Image
                     src={category.image}
                     alt={`${category.name} — RAWMIN Skinology private label pet care formulations`}
                     fill
                     unoptimized
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                    className={`${
+                      category.imageFit === "contain"
+                        ? "object-contain p-2 sm:p-3"
+                        : "object-cover object-center"
+                    } group-hover:scale-105 transition-transform duration-700 ease-out`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent lg:hidden" />
                   <div className="absolute bottom-4 left-4 right-4 lg:hidden text-white">
@@ -281,14 +289,14 @@ export default function PetCareInteractiveView() {
                             className="bg-white rounded-2xl p-5 sm:p-6 border border-[#B2E8EB] shadow-2xs hover:shadow-md hover:border-[#2CB6C4] transition-all duration-200 flex flex-col justify-between space-y-4"
                           >
                             <div className="space-y-3">
-                              <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-[#F5F2EB] border border-[#B2E8EB]/60">
+                              <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#F7FAFA] border border-[#B2E8EB]/60">
                                 <Image
                                   src={product.image}
                                   alt={`${product.name} — ${category.name} private label cosmetic formulation`}
                                   fill
                                   unoptimized
                                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                  className="object-cover object-center"
+                                  className="object-contain p-1.5"
                                 />
                               </div>
 

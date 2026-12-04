@@ -11,9 +11,11 @@ interface ProductGalleryProps {
 
 export default function ProductGallery({
   productName,
+  categoryName,
   images,
 }: ProductGalleryProps) {
   const mainImage = images && images.length > 0 ? images[0] : "/images/products/categories/skin-care.jpg";
+  const isPetCare = categoryName === "Pet Care";
 
   return (
     <div className="w-full">
@@ -26,7 +28,9 @@ export default function ProductGallery({
           priority
           unoptimized
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
-          className="object-cover object-center group-hover:scale-[1.025] transition-transform duration-700 ease-out"
+          className={`${
+            isPetCare ? "object-contain p-2 sm:p-3" : "object-cover object-center"
+          } group-hover:scale-[1.025] transition-transform duration-700 ease-out`}
         />
       </div>
     </div>
