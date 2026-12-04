@@ -4,20 +4,13 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  ShieldCheck,
-  Award,
   Sparkles,
   CheckCircle2,
-  HeartPulse,
-  Leaf,
-  Layers,
-  FlaskConical,
-  Clock,
 } from "lucide-react";
 import BreadcrumbNav from "@/components/products/breadcrumb-nav";
 import PetCareInteractiveView from "@/components/products/pet-care-interactive-view";
 import { AeoFaqSection } from "@/components/seo/aeo-sections";
-import { PET_CARE_SUBCATEGORIES, PET_CARE_CATEGORY_META } from "@/data/pet-care-data";
+import { PET_CARE_SUBCATEGORIES } from "@/data/pet-care-data";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -200,71 +193,8 @@ export default function PetCareCategoryPage() {
         </div>
       </section>
 
-      {/* 03. Interactive Categories & Formulations Explorer */}
-      <section id="categories" className="py-16 sm:py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 sm:mb-14">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#144246] leading-tight">
-              Explore Pet Care Categories
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#2C5256] max-w-2xl leading-relaxed font-normal">
-              Browse through our 6 specialized pet-care cosmetic categories. Each category features proven base formulations, custom active infusions, and scalable batch compounding.
-            </p>
-          </div>
-
-          {/* Interactive Client View with Category Cards, In-Page Expansion, & Filter Controls */}
-          <PetCareInteractiveView />
-        </div>
-      </section>
-
-      {/* 04. Pet Care Cosmetic Formulation Science */}
-      <section className="py-16 sm:py-20 bg-[#EDF8F9] border-y border-[#B2E8EB]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12 sm:mb-16">
-            <span className="text-xs uppercase tracking-widest font-semibold text-[#136B75] bg-white border border-[#B2E8EB] px-3.5 py-1 rounded-full inline-block mb-3 font-mono">
-              Formulation Standards
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#144246]">
-              Why Pet Care Requires Dedicated Formulation Science
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#2C5256] leading-relaxed">
-              Pet physiology differs fundamentally from human skin. At RAWMIN Skinology, we formulate pet products specifically for animal coat and skin requirements rather than repackaging human cosmetics.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-7 bg-white rounded-3xl border border-[#B2E8EB] shadow-xs space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#EDF8F9] text-[#144246] flex items-center justify-center font-bold">
-                <HeartPulse className="w-6 h-6 text-[#2CB6C4]" />
-              </div>
-              <h3 className="text-lg font-bold text-[#144246]">Epidermal pH Buffering</h3>
-              <p className="text-xs sm:text-sm text-[#2C5256] leading-relaxed font-normal">
-                Human skin has an acidic pH of 5.5, while canine and feline epidermis requires pH 6.5–7.5. Human shampoos strip pet skin barriers, causing severe itching. Our formulations maintain precise animal-neutral pH.
-              </p>
-            </div>
-
-            <div className="p-7 bg-white rounded-3xl border border-[#B2E8EB] shadow-xs space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#EDF8F9] text-[#144246] flex items-center justify-center font-bold">
-                <ShieldCheck className="w-6 h-6 text-[#2CB6C4]" />
-              </div>
-              <h3 className="text-lg font-bold text-[#144246]">100% Lick-Safe Toxicology</h3>
-              <p className="text-xs sm:text-sm text-[#2C5256] leading-relaxed font-normal">
-                Pets inevitably groom and ingest topical products. Our leave-on balms, mists, and cleansers utilize food-grade botanical waxes, safe edible emollients, and zero toxic essential oils.
-              </p>
-            </div>
-
-            <div className="p-7 bg-white rounded-3xl border border-[#B2E8EB] shadow-xs space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#EDF8F9] text-[#144246] flex items-center justify-center font-bold">
-                <FlaskConical className="w-6 h-6 text-[#2CB6C4]" />
-              </div>
-              <h3 className="text-lg font-bold text-[#144246]">Low MOQ to Multi-Ton Scaling</h3>
-              <p className="text-xs sm:text-sm text-[#2C5256] leading-relaxed font-normal">
-                We support ambitious pet-care founders from initial pilot batches (1,000 units) through to automated commercial compounding with complete COA, stability, and challenge testing.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 03 & 04. Interactive Categories Explorer & Formulation Standards */}
+      <PetCareInteractiveView />
 
       {/* 05. Bottom B2B Call to Action */}
       <section className="py-20 sm:py-24 bg-[#144246] text-white">

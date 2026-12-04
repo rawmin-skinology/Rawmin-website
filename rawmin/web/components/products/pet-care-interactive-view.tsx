@@ -1,23 +1,44 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  Sparkles,
+  HeartPulse,
   ShieldCheck,
   CheckCircle2,
   FlaskConical,
-  Package,
   Layers,
-  SlidersHorizontal,
 } from "lucide-react";
-import { PET_CARE_SUBCATEGORIES, PetCareSubCategory, PetCareSubProduct } from "@/data/pet-care-data";
+import { PET_CARE_SUBCATEGORIES } from "@/data/pet-care-data";
 import { useInquiryModal } from "@/components/ui/inquiry-modal-context";
+
+const FORMULATION_STANDARDS = [
+  {
+    icon: HeartPulse,
+    title: "Epidermal pH Buffering",
+    description:
+      "Human skin has an acidic pH of 5.5, while canine and feline epidermis requires pH 6.5–7.5. Human shampoos strip pet skin barriers, causing severe itching. Our formulations maintain precise animal-neutral pH.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "100% Lick-Safe Toxicology",
+    description:
+      "Pets inevitably groom and ingest topical products. Our leave-on balms, mists, and cleansers utilize food-grade botanical waxes, safe edible emollients, and zero toxic essential oils.",
+  },
+  {
+    icon: FlaskConical,
+    title: "Low MOQ to Multi-Ton Scaling",
+    description:
+      "We support ambitious pet-care founders from initial pilot batches (1,000 units) through to automated commercial compounding with complete COA, stability, and challenge testing.",
+  },
+];
 
 export default function PetCareInteractiveView() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
@@ -26,6 +47,40 @@ export default function PetCareInteractiveView() {
   });
 
   const { openInquiryModal } = useInquiryModal();
+  const isIndividualCategory = activeFilter !== "all";
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Sync ScrollTrigger heights after filter/accordion DOM changes; in individual category view,
+    // immediately reveal heading/intro so stale initial triggers never leave a blank gap.
+    const syncLayout = () => {
+      if (isIndividualCategory) {
+        const targets = document.querySelectorAll(
+          "#categories section h2, #pet-formulation-standards h2, #pet-formulation-standards h2 + p"
+        );
+        targets.forEach((el) => {
+          ScrollTrigger.getAll().forEach((st) => {
+            if (st.trigger === el || st.vars?.trigger === el) {
+              st.kill(false);
+            }
+          });
+          gsap.set(el, { opacity: 1, y: 0, clearProps: "transform" });
+        });
+      }
+      ScrollTrigger.refresh();
+    };
+
+    const rafId = window.requestAnimationFrame(syncLayout);
+    const timerId = window.setTimeout(syncLayout, 380);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
+  }, [activeFilter, expandedCategories, isIndividualCategory]);
 
   const toggleCategory = (slug: string) => {
     setExpandedCategories((prev) => ({
@@ -50,7 +105,27 @@ export default function PetCareInteractiveView() {
   };
 
   return (
-    <div className="w-full font-helvetica">
+    <>
+      {/* 03. Interactive Categories & Formulations Explorer */}
+      <section
+        id="categories"
+        className={
+          isIndividualCategory
+            ? "pt-16 sm:pt-20 lg:pt-24 pb-12 sm:pb-16"
+            : "py-16 sm:py-20 lg:py-24"
+        }
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 sm:mb-14">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#144246] leading-tight">
+              Explore Pet Care Categories
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#2C5256] max-w-2xl leading-relaxed font-normal">
+              Browse through our 6 specialized pet-care cosmetic categories. Each category features proven base formulations, custom active infusions, and scalable batch compounding.
+            </p>
+          </div>
+
+          <div className="w-full font-helvetica">
       {/* 01. Filter Bar */}
       <div className="mb-10 flex items-center border-b border-[#B2E8EB]/60 pb-6">
         {/* Horizontal Category Filter Pills */}
@@ -272,6 +347,89 @@ export default function PetCareInteractiveView() {
           );
         })}
       </div>
-    </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 04. Pet Care Cosmetic Formulation Science */}
+      <section
+        id="pet-formulation-standards"
+        className={`${
+          isIndividualCategory ? "py-12 sm:py-16" : "py-16 sm:py-20"
+        } bg-[#EDF8F9] border-y border-[#B2E8EB]`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            className={`max-w-3xl ${
+              isIndividualCategory ? "mb-6 sm:mb-8" : "mb-12 sm:mb-16"
+            }`}
+          >
+            <span className="text-xs uppercase tracking-widest font-semibold text-[#136B75] bg-white border border-[#B2E8EB] px-3.5 py-1 rounded-full inline-block mb-3 font-mono">
+              Formulation Standards
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#144246]">
+              Why Pet Care Requires Dedicated Formulation Science
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-[#2C5256] leading-relaxed">
+              Pet physiology differs fundamentally from human skin. At RAWMIN Skinology, we formulate pet products specifically for animal coat and skin requirements rather than repackaging human cosmetics.
+            </p>
+          </div>
+
+          <div
+            className={`grid grid-cols-1 md:grid-cols-3 ${
+              isIndividualCategory ? "gap-6 lg:gap-7" : "gap-8"
+            }`}
+          >
+            {FORMULATION_STANDARDS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className={
+                    isIndividualCategory
+                      ? "group p-7 bg-white rounded-3xl border border-[#B2E8EB] shadow-xs space-y-3 transition-all duration-300 ease-out hover:bg-[#144246] hover:border-[#2CB6C4] hover:-translate-y-1 hover:shadow-[0_14px_34px_-10px_rgba(44,182,196,0.42),0_8px_20px_-8px_rgba(20,66,70,0.35)]"
+                      : "p-7 bg-white rounded-3xl border border-[#B2E8EB] shadow-xs space-y-3"
+                  }
+                >
+                  <div
+                    className={
+                      isIndividualCategory
+                        ? "w-12 h-12 rounded-2xl bg-[#EDF8F9] border border-transparent text-[#144246] flex items-center justify-center font-bold transition-colors duration-300 group-hover:bg-[#2CB6C4]/20 group-hover:border-[#2CB6C4]/40"
+                        : "w-12 h-12 rounded-2xl bg-[#EDF8F9] text-[#144246] flex items-center justify-center font-bold"
+                    }
+                  >
+                    <Icon
+                      className={
+                        isIndividualCategory
+                          ? "w-6 h-6 text-[#2CB6C4] transition-colors duration-300 group-hover:text-white"
+                          : "w-6 h-6 text-[#2CB6C4]"
+                      }
+                    />
+                  </div>
+                  <h3
+                    className={
+                      isIndividualCategory
+                        ? "text-lg font-bold text-[#144246] transition-colors duration-300 group-hover:text-white"
+                        : "text-lg font-bold text-[#144246]"
+                    }
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    className={
+                      isIndividualCategory
+                        ? "text-xs sm:text-sm text-[#2C5256] leading-relaxed font-normal transition-colors duration-300 group-hover:text-[#EDF8F9]/90"
+                        : "text-xs sm:text-sm text-[#2C5256] leading-relaxed font-normal"
+                    }
+                  >
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
