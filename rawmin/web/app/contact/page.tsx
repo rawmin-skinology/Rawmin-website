@@ -230,7 +230,7 @@ export default function ContactPage() {
 
                 <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <a
-                    href="https://maps.google.com/?q=Plot+No.+2,+Site+No.+2,+14/3,+Sector-31,+Mathura+Road,+Faridabad,+Haryana+121003"
+                    href="https://www.google.com/maps/search/?api=1&query=14%2F3%2C%201st%20Floor%2C%20Plot%20No.2%2C%20NH-19%2C%20Block%20A%2C%20DLF%20Industrial%20Area%2C%20Sector%2032%2C%20Faridabad%2C%20Haryana%20121003%2C%20India"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 bg-[#144246] hover:bg-[#1C585D] text-white px-5 py-3 rounded-full text-xs font-semibold uppercase tracking-wider transition-all shadow-sm active:scale-95"
@@ -252,8 +252,8 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <div className="w-full h-[400px] sm:h-[480px] lg:h-full min-h-[400px] rounded-3xl border border-[#B2E8EB] overflow-hidden shadow-sm bg-[#F8FAF9] relative">
                 <iframe
-                  title="Rawmin Skinology Sector-31 Faridabad Location Map"
-                  src="https://maps.google.com/maps?q=Plot+No.+2,+Site+No.+2,+14/3,+Sector-31,+Mathura+Road,+Faridabad,+Haryana+121003&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                  title="Rawmin Skinology Sector 32 Faridabad Location Map"
+                  src="https://maps.google.com/maps?q=14%2F3%2C%201st%20Floor%2C%20Plot%20No.2%2C%20NH-19%2C%20Block%20A%2C%20DLF%20Industrial%20Area%2C%20Sector%2032%2C%20Faridabad%2C%20Haryana%20121003%2C%20India&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
                   className="w-full h-full min-h-[400px] border-0"
