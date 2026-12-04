@@ -181,12 +181,6 @@ export default function PetCareCategoryPage() {
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#144246]/40 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-white/60 shadow-sm flex items-center justify-between text-xs text-[#144246]">
-                  <span className="font-semibold">B2B Pet Care Formulations</span>
-                  <span className="font-mono text-[#136B75]">
-                    {PET_CARE_SUBCATEGORIES.reduce((total, cat) => total + cat.products.length, 0)} Tested Bases
-                  </span>
-                </div>
               </div>
             </div>
           </div>
