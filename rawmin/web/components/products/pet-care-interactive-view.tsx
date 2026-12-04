@@ -34,18 +34,6 @@ export default function PetCareInteractiveView() {
     }));
   };
 
-  const expandAll = () => {
-    const allExpanded: Record<string, boolean> = {};
-    PET_CARE_SUBCATEGORIES.forEach((cat) => {
-      allExpanded[cat.slug] = true;
-    });
-    setExpandedCategories(allExpanded);
-  };
-
-  const collapseAll = () => {
-    setExpandedCategories({});
-  };
-
   const filteredCategories =
     activeFilter === "all"
       ? PET_CARE_SUBCATEGORIES
@@ -63,8 +51,8 @@ export default function PetCareInteractiveView() {
 
   return (
     <div className="w-full font-helvetica">
-      {/* 01. Filter Bar & Quick Controls */}
-      <div className="mb-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#B2E8EB]/60 pb-6">
+      {/* 01. Filter Bar */}
+      <div className="mb-10 flex items-center border-b border-[#B2E8EB]/60 pb-6">
         {/* Horizontal Category Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
           <button
@@ -76,7 +64,7 @@ export default function PetCareInteractiveView() {
                 : "bg-white text-[#2C5256] border border-[#B2E8EB] hover:border-[#2CB6C4] hover:text-[#144246]"
             }`}
           >
-            All Categories ({PET_CARE_SUBCATEGORIES.length})
+            All Categories
           </button>
           {PET_CARE_SUBCATEGORIES.map((cat) => (
             <button
@@ -92,27 +80,9 @@ export default function PetCareInteractiveView() {
                   : "bg-white text-[#2C5256] border border-[#B2E8EB] hover:border-[#2CB6C4] hover:text-[#144246]"
               }`}
             >
-              {cat.name} ({cat.products.length})
+              {cat.name}
             </button>
           ))}
-        </div>
-
-        {/* Global Expand/Collapse Toggle */}
-        <div className="flex items-center gap-2 shrink-0 self-end md:self-auto">
-          <button
-            type="button"
-            onClick={expandAll}
-            className="text-xs uppercase tracking-wider font-semibold text-[#136B75] hover:text-[#144246] px-3 py-1.5 rounded-lg border border-[#B2E8EB]/60 hover:bg-[#EDF8F9] transition-colors cursor-pointer"
-          >
-            Expand All
-          </button>
-          <button
-            type="button"
-            onClick={collapseAll}
-            className="text-xs uppercase tracking-wider font-semibold text-[#136B75] hover:text-[#144246] px-3 py-1.5 rounded-lg border border-[#B2E8EB]/60 hover:bg-[#EDF8F9] transition-colors cursor-pointer"
-          >
-            Collapse All
-          </button>
         </div>
       </div>
 
@@ -141,9 +111,6 @@ export default function PetCareInteractiveView() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent lg:hidden" />
                   <div className="absolute bottom-4 left-4 right-4 lg:hidden text-white">
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-[#2CB6C4] font-bold block mb-1">
-                      {category.products.length} Formulations
-                    </span>
                     <h2 className="text-2xl font-bold tracking-tight text-white">{category.name}</h2>
                   </div>
                 </div>
@@ -153,7 +120,7 @@ export default function PetCareInteractiveView() {
                   <div className="space-y-4">
                     <div className="hidden lg:flex items-center justify-between">
                       <span className="text-xs font-mono uppercase tracking-widest text-[#136B75] bg-[#EDF8F9] border border-[#B2E8EB] px-3.5 py-1 rounded-full font-semibold">
-                        Formulation Range ({category.products.length} Products)
+                        Formulation Range
                       </span>
                       <span className="text-xs font-mono uppercase tracking-wider text-[#2C5256]/70">
                         RAWMIN Skinology Lab

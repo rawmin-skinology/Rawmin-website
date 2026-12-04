@@ -125,56 +125,6 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         seoDescription: "Contract manufacturing of private label anti-dandruff and anti-scaling pet shampoos. pH-balanced active formulations for healthy pet skin."
       },
       {
-        id: "deodorizing-shampoo",
-        slug: "deodorizing-shampoo",
-        name: "Deodorizing Shampoo",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-shampoos",
-        subCategoryName: "Pet Shampoos",
-        shortDescription: "Odor-eliminating surfactant matrix with zinc ricinoleate and botanical enzymes that neutralize wet-fur odors at the molecular level.",
-        detailedDescription: "Engineered specifically to eliminate tough pet odors rather than merely masking them with heavy fragrances. Zinc ricinoleate traps sulfurous and amine malodor molecules permanently while citrus and lavender extracts leave a fresh, natural aura.",
-        formulationPossibilities: [
-          "Zinc Ricinoleate molecular odor-lock formula",
-          "Enzymatic bio-cleansing base with green apple extract",
-          "Activated Charcoal deep-clarifying detox shampoo"
-        ],
-        texturesAndFormats: ["Jet black charcoal gel", "Translucent crisp green gel", "Foaming spray-wash"],
-        keyActives: ["Zinc Ricinoleate", "Activated Bamboo Charcoal", "Baking Soda complex", "Rosemary & Lavender Hydrosol"],
-        packagingOptions: ["400ml / 500ml Matte black HDPE bottle", "1 Litre groomer jug with pump"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-shampoos.jpg",
-        gallery: ["/images/products/pet-care/pet-shampoos.jpg"],
-        seoTitle: "Deodorizing Pet Shampoo Formulation & Manufacturing | RAWMIN",
-        seoDescription: "Private label deodorizing pet shampoo manufacturer. Molecular odor-neutralizing formulations with zinc ricinoleate and activated charcoal."
-      },
-      {
-        id: "sensitive-skin-shampoo",
-        slug: "sensitive-skin-shampoo",
-        name: "Sensitive Skin Shampoo",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-shampoos",
-        subCategoryName: "Pet Shampoos",
-        shortDescription: "Gentle, fragrance-free colloidal oatmeal formulation designed for sensitive, reactive pet skin.",
-        detailedDescription: "Strictly formulated without synthetic dyes, artificial perfumes, sulfates, or harsh irritants. Mild botanical ingredients soothe dry skin, seasonal itchiness, and sensitive skin folds.",
-        formulationPossibilities: [
-          "Fragrance-free colloidal oat & calendula soothing wash",
-          "Lipid-replenishing milk shampoo with organic coconut milk",
-          "Pure prebiotic bio-ferment skin-calming formula"
-        ],
-        texturesAndFormats: ["Silky milky emulsion", "Cloud-like foam liquid", "Ultra-soft translucent gel"],
-        keyActives: ["Colloidal Oatmeal (USP Grade)", "Calendula Officinalis Extract", "Beta-Glucan", "Allantoin", "Bisabolol"],
-        packagingOptions: ["250ml / 400ml Pure white recyclable bottle with pump", "Airless dosing dispenser"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-shampoos.jpg",
-        gallery: ["/images/products/pet-care/pet-shampoos.jpg"],
-        seoTitle: "Gentle Sensitive Skin Pet Shampoo Manufacturer | RAWMIN",
-        seoDescription: "B2B private label sensitive skin pet shampoo manufacturing. Gentle fragrance-free formulations for reactive dogs and cats."
-      },
-      {
         id: "medicated-anti-itch-shampoo",
         slug: "medicated-anti-itch-shampoo",
         name: "Medicated / Anti-Itch Shampoo",
@@ -242,56 +192,6 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         seoDescription: "Private label moisturizing pet conditioner contract manufacturing. Professional salon grade coat hydration formulations."
       },
       {
-        id: "detangling-conditioner",
-        slug: "detangling-conditioner",
-        name: "Detangling Conditioner",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-conditioners",
-        subCategoryName: "Pet Conditioners",
-        shortDescription: "High-slip conditioning formula designed to effortlessly loosen stubborn mats and knots during grooming.",
-        detailedDescription: "Engineered specifically for long-haired and double-coated breeds prone to severe tangles. Provides an ultra-slick microscopic lubricant layer on hair fibers, allowing combs and slicker brushes to glide smoothly without pulling skin.",
-        formulationPossibilities: [
-          "Marshmallow Root and Slippery Elm high-slip detangler",
-          "Vegetable silicone-alternative smooth glide formula",
-          "Argan and Flaxseed seed mucilage detangling balm"
-        ],
-        texturesAndFormats: ["High-slip fluid lotion", "Silky cream rinse"],
-        keyActives: ["Marshmallow Root Extract", "Behentrimonium Methosulfate (plant derived)", "Argan Oil", "Flaxseed Mucilage"],
-        packagingOptions: ["300ml / 500ml Bottle with disc-top cap", "Wide-mouth tub with scoop"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-conditioners.jpg",
-        gallery: ["/images/products/pet-care/pet-conditioners.jpg"],
-        seoTitle: "Detangling Pet Conditioner Manufacturer | High-Slip Formula | RAWMIN",
-        seoDescription: "Contract manufacturing of private label detangling pet conditioners. Formulated for effortless brush slip and knot release."
-      },
-      {
-        id: "coat-softening-conditioner",
-        slug: "coat-softening-conditioner",
-        name: "Coat-Softening Conditioner",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-conditioners",
-        subCategoryName: "Pet Conditioners",
-        shortDescription: "Plush softening balm with botanical squalane and jojoba oil to leave coats exceptionally soft, lustrous, and touchable.",
-        detailedDescription: "Formulated for pets with wiry, coarse, or weather-damaged fur. Infuses essential lipids into individual hair shafts, resulting in an exceptionally cashmere-soft hand feel without making the coat limp or greasy.",
-        formulationPossibilities: [
-          "Plant Squalane and Camellia seed softening elixir",
-          "Hydrolyzed Wheat Protein & Murumuru butter plush formula",
-          "Sweet Almond and Macadamia nut conditioning treatment"
-        ],
-        texturesAndFormats: ["Whipped conditioning butter", "Lustrous melting cream"],
-        keyActives: ["Olive Squalane", "Murumuru Seed Butter", "Hydrolyzed Wheat Protein", "Macadamia Ternifolia Oil"],
-        packagingOptions: ["250ml Cosmetic jar", "300ml Squeeze tube", "500ml Pump bottle"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-conditioners.jpg",
-        gallery: ["/images/products/pet-care/pet-conditioners.jpg"],
-        seoTitle: "Coat-Softening Pet Conditioner Contract Manufacturer | RAWMIN",
-        seoDescription: "Private label coat-softening pet conditioner manufacturing in India. Cashmere-soft fur finishes with plant squalane and jojoba."
-      },
-      {
         id: "leave-in-conditioner",
         slug: "leave-in-conditioner",
         name: "Leave-In Conditioner",
@@ -321,7 +221,7 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
   {
     id: "pet-skin-coat-care",
     slug: "pet-skin-coat-care",
-    name: "Pet Skin & Coat Care",
+    name: "Pet Skin Care",
     tagline: "Dermaceutical serums, anti-itch topicals & barrier repair salves",
     shortDescription: "Targeted botanical serums, calming sprays, and lick-safe dermal salves formulated to resolve chronic dryness, itching, hot spots, and coat dullness.",
     detailedDescription: "Skin and coat health directly reflects animal vitality. RAWMIN Skinology formulates clean dermaceutical solutions for pet brands, including omega-rich lipid dropper serums, non-stinging anti-itch mists, and lick-safe paw & nose salves built with food-grade botanical waxes and clinical active botanicals.",
@@ -334,38 +234,13 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
     ],
     products: [
       {
-        id: "skin-moisturizer",
-        slug: "skin-moisturizer",
-        name: "Skin Moisturizer",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-skin-coat-care",
-        subCategoryName: "Pet Skin & Coat Care",
-        shortDescription: "Fast-absorbing, non-sticky dermal barrier lotion formulated with ceramides, panthenol, and chamomile to soothe dry, flaking skin.",
-        detailedDescription: "Formulated for dry canine and feline skin prone to flaking and environmental dryness. Penetrates between fur strands directly to the dermal layer, locking in hydration without leaving fur matted or greasy.",
-        formulationPossibilities: [
-          "Ceramide NP & Colloidal Oat barrier repair lotion",
-          "Calming Aloe and Chamomile water-gel moisturizer",
-          "Niacinamide (2%) dermal barrier strengthening cream"
-        ],
-        texturesAndFormats: ["Featherlight lotion", "Cooling hydrogel", "Silky barrier cream"],
-        keyActives: ["Ceramides (EOP, NP, AP)", "Colloidal Oatmeal", "Provitamin B5", "Organic Chamomile Extract"],
-        packagingOptions: ["150ml / 250ml Airless pump bottle", "Squeeze bottle with precision nozzle"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-skin-coat-care.jpg",
-        gallery: ["/images/products/pet-care/pet-skin-coat-care.jpg"],
-        seoTitle: "Private Label Pet Skin Moisturizer Manufacturer | RAWMIN Skinology",
-        seoDescription: "Contract manufacturing of fast-absorbing pet skin moisturizers. Ceramide-infused barrier repair lotions for dogs and cats."
-      },
-      {
         id: "paw-nose-balm",
         slug: "paw-nose-balm",
         name: "Paw & Nose Balm",
         categorySlug: "pet-care",
         categoryName: "Pet Care",
         subCategorySlug: "pet-skin-coat-care",
-        subCategoryName: "Pet Skin & Coat Care",
+        subCategoryName: "Pet Skin Care",
         shortDescription: "Rich lick-safe beeswax and botanical butter salve that repairs cracked noses and calloused paw pads.",
         detailedDescription: "An all-natural, food-grade botanical salve created to nourish and protect dry, rough, or cracked noses and paw pads. Safe if licked, it forms a semi-occlusive breathable shield that locks in moisture and speeds skin regeneration.",
         formulationPossibilities: [
@@ -390,7 +265,7 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         categorySlug: "pet-care",
         categoryName: "Pet Care",
         subCategorySlug: "pet-skin-coat-care",
-        subCategoryName: "Pet Skin & Coat Care",
+        subCategoryName: "Pet Skin Care",
         shortDescription: "Concentrated lipid drops with camellia oil, vitamin E, and omega-3/6 fatty acids for mirror shine and cuticle repair.",
         detailedDescription: "A luxurious leave-in oil serum designed to nourish the coat shaft, tame unruly flyaways, and provide brilliant sheen for show dogs and family pets alike. Lightweight, non-greasy, and absorbed quickly into fur.",
         formulationPossibilities: [
@@ -415,7 +290,7 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         categorySlug: "pet-care",
         categoryName: "Pet Care",
         subCategorySlug: "pet-skin-coat-care",
-        subCategoryName: "Pet Skin & Coat Care",
+        subCategoryName: "Pet Skin Care",
         shortDescription: "Targeted topical mist combining witch hazel, aloe vera, and colloidal oatmeal to provide instant itch relief on contact.",
         detailedDescription: "Delivers immediate cooling comfort to itchy, inflamed pet skin. Convenient spray application penetrates dense fur without requiring rubbing or baths, calming hot spots and reducing compulsive licking.",
         formulationPossibilities: [
@@ -432,56 +307,6 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         gallery: ["/images/products/pet-care/pet-skin-coat-care.jpg"],
         seoTitle: "Pet Anti-Itch Spray Contract Manufacturing | Hot Spot Relief | RAWMIN",
         seoDescription: "Private label pet anti-itch spray contract manufacturing. Immediate cooling relief for itchy skin, allergies, and hot spots."
-      },
-      {
-        id: "skin-soothing-spray",
-        slug: "skin-soothing-spray",
-        name: "Skin Soothing Spray",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-skin-coat-care",
-        subCategoryName: "Pet Skin & Coat Care",
-        shortDescription: "Calming hydro-mist with bisabolol, allantoin, and centella asiatica to soothe post-grooming razor burns and red skin.",
-        detailedDescription: "An alcohol-free, non-stinging botanical hydromist developed for sensitive skin folds, post-shave clippering irritation, and minor skin reddening. Strengthens the skin's natural defense barrier while preventing bacterial proliferation.",
-        formulationPossibilities: [
-          "Centella Asiatica & Bisabolol barrier calming mist",
-          "Probiotic bio-ferment skin balance spray",
-          "Chamomile and Lavender gentle fold soothing water"
-        ],
-        texturesAndFormats: ["Micro-droplet soothing mist", "Hydro-active toner spray"],
-        keyActives: ["Bisabolol", "Centella Asiatica Extract", "Allantoin", "Niacinamide", "Cucumber Hydrosol"],
-        packagingOptions: ["150ml / 250ml Aluminum spray bottle", "Ergonomic trigger spray bottle"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-skin-coat-care.jpg",
-        gallery: ["/images/products/pet-care/pet-skin-coat-care.jpg"],
-        seoTitle: "Pet Skin Soothing Spray Manufacturer | Post-Grooming Relief | RAWMIN",
-        seoDescription: "Contract manufacturing of private label skin soothing pet sprays. Calms redness, clipper burns, and sensitive skin folds."
-      },
-      {
-        id: "deodorizing-spray",
-        slug: "deodorizing-spray",
-        name: "Deodorizing Spray",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-skin-coat-care",
-        subCategoryName: "Pet Skin & Coat Care",
-        shortDescription: "Between-bath leave-on refreshing mist powered by prebiotic odor absorbers and subtle pet-safe botanical extracts.",
-        detailedDescription: "Designed for daily freshening between grooming sessions. Decomposes odor molecules safely without interfering with pets' sensitive olfactory receptors, leaving a clean, light botanical scent.",
-        formulationPossibilities: [
-          "Zinc Ricinoleate molecular odor entrapment spray",
-          "Saccharomyces ferment enzymatic odor destroyer",
-          "Gentle crisp linen pet perfume mist"
-        ],
-        texturesAndFormats: ["Fine clear mist spray", "Aerosol-free continuous pump mist"],
-        keyActives: ["Zinc Ricinoleate", "Saccharomyces Ferment", "Aloe Vera", "Vegetable Glycerin"],
-        packagingOptions: ["200ml / 300ml Flairosol continuous spray bottle", "Standard trigger pump bottle"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-skin-coat-care.jpg",
-        gallery: ["/images/products/pet-care/pet-skin-coat-care.jpg"],
-        seoTitle: "Private Label Deodorizing Pet Spray Manufacturer | RAWMIN Skinology",
-        seoDescription: "Contract manufacturing of daily deodorizing pet sprays. Molecular odor-neutralizing leave-on mists for dogs and cats."
       }
     ]
   },
@@ -500,56 +325,6 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
       "Professional groomer dilution and salon packaging options"
     ],
     products: [
-      {
-        id: "grooming-spray",
-        slug: "grooming-spray",
-        name: "Grooming Spray",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-grooming-products",
-        subCategoryName: "Pet Grooming Products",
-        shortDescription: "Multi-action daily brush-in styling and finishing spray that delivers anti-static control, fluff, and natural coat sheen.",
-        detailedDescription: "A versatile grooming aid used during brushing and blow-drying. Tames flyaway hairs, adds volume and body to the coat, and cuts brushing time in half while depositing protective hair-conditioning agents.",
-        formulationPossibilities: [
-          "Anti-static volumizing blow-dry styling mist",
-          "Silicone-free finishing spray with Silk amino acids",
-          "Moisture-locking daily brush spray"
-        ],
-        texturesAndFormats: ["Micro-diffusion mist", "Lightweight styling spray"],
-        keyActives: ["Hydrolyzed Silk", "Panthenol", "Cetrimonium Chloride (plant-safe)", "Aloe Barbadensis"],
-        packagingOptions: ["250ml / 500ml Trigger spray bottle", "1 Litre professional refill container"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-grooming.jpg",
-        gallery: ["/images/products/pet-care/pet-grooming.jpg"],
-        seoTitle: "Private Label Pet Grooming Spray Manufacturer | Styling Mist | RAWMIN",
-        seoDescription: "Contract manufacturing of professional pet grooming sprays. Anti-static, finishing, and brush-in styling mists for dogs."
-      },
-      {
-        id: "detangling-spray",
-        slug: "detangling-spray",
-        name: "Detangling Spray",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-grooming-products",
-        subCategoryName: "Pet Grooming Products",
-        shortDescription: "Quick-release botanical slip spray that loosens tight knots, prevents matting, and protects hairs from breaking under the comb.",
-        detailedDescription: "Formulated for instant knot release on wet or dry coats. Penetrates deep into stubborn mats and tangles, allowing combs to glide freely without causing pain or skin pulling.",
-        formulationPossibilities: [
-          "Marshmallow Root and Aloe rapid knot-release mist",
-          "Botanical slip complex with Jojoba and Wheat protein",
-          "Heavy mat-breaker formula for professional grooming salons"
-        ],
-        texturesAndFormats: ["Ultra-slick liquid spray", "Quick-drying detangling mist"],
-        keyActives: ["Marshmallow Root Mucilage", "Jojoba Esters", "Hydrolyzed Keratin Substitute", "Vegetable Glycerin"],
-        packagingOptions: ["200ml / 350ml Trigger spray bottle", "500ml Ergonomic spray"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-grooming.jpg",
-        gallery: ["/images/products/pet-care/pet-grooming.jpg"],
-        seoTitle: "Private Label Pet Detangling Spray Manufacturer | RAWMIN Skinology",
-        seoDescription: "Contract manufacturing of knot-releasing pet detangling sprays. Professional high-slip formulas for dog and cat mat removal."
-      },
       {
         id: "dry-shampoo-waterless-shampoo",
         slug: "dry-shampoo-waterless-shampoo",
@@ -668,56 +443,6 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         seoDescription: "Contract manufacturing of private label pet paw balms. 100% lick-safe all-weather paw protection for dogs."
       },
       {
-        id: "paw-moisturizer",
-        slug: "paw-moisturizer",
-        name: "Paw Moisturizer",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-paw-care",
-        subCategoryName: "Pet Paw Care",
-        shortDescription: "Hydrating botanical cream with shea butter and vitamin E that quickly absorbs into rough, calloused pads without leaving floor marks.",
-        detailedDescription: "A fast-absorbing, non-greasy lotion engineered for everyday paw hydration. Unlike thick salves, it absorbs into pad tissue within seconds so pets can walk on hardwood and tiles without slipping or leaving oily footprints.",
-        formulationPossibilities: [
-          "Zero-residue fast-dry pad moisturizer with Mango butter",
-          "Aloe and Hyaluronic acid deep pad hydration lotion",
-          "Colloidal Oat and Jojoba soothing paw lotion"
-        ],
-        texturesAndFormats: ["Lightweight quick-dry lotion", "Hydrating gel-cream"],
-        keyActives: ["Mango Seed Butter", "Sodium Hyaluronate", "Jojoba Oil", "Panthenol", "Colloidal Oatmeal"],
-        packagingOptions: ["100ml / 150ml Squeeze tube with flip cap", "Pump bottle with lock"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-paw-care.jpg",
-        gallery: ["/images/products/pet-care/pet-paw-care.jpg"],
-        seoTitle: "Private Label Pet Paw Moisturizer Manufacturer | Non-Greasy | RAWMIN",
-        seoDescription: "Contract manufacturing of non-greasy pet paw moisturizers. Quick-absorbing pad hydration lotions for clean floors."
-      },
-      {
-        id: "paw-repair-cream",
-        slug: "paw-repair-cream",
-        name: "Paw Repair Cream",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-paw-care",
-        subCategoryName: "Pet Paw Care",
-        shortDescription: "Intensive regenerative treatment formulated with calendula and zinc to heal deep cracks, abrasions, and hyperkeratosis.",
-        detailedDescription: "Formulated for severe paw pad cracking, bleeding fissures, and digital hyperkeratosis. Features restorative botanical bio-actives and zinc oxide to stimulate cellular repair and soothe tenderness.",
-        formulationPossibilities: [
-          "Zinc Oxide and Calendula intensive fissure repair cream",
-          "Allantoin and Centella rapid tissue healing ointment",
-          "Manuka honey and Propolis regenerative pad balm"
-        ],
-        texturesAndFormats: ["Dense healing ointment", "Rich therapeutic cream"],
-        keyActives: ["Zinc Oxide", "Calendula Officinalis Extract", "Allantoin", "Centella Asiatica", "Shea Butter"],
-        packagingOptions: ["50ml / 100ml Aluminum tube with nozzle", "Wide-mouth amber glass jar"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-paw-care.jpg",
-        gallery: ["/images/products/pet-care/pet-paw-care.jpg"],
-        seoTitle: "Pet Paw Repair Cream Manufacturer | Cracked Pad Treatment | RAWMIN",
-        seoDescription: "Private label cracked paw repair cream contract manufacturing. Intensive restorative treatment with zinc and calendula."
-      },
-      {
         id: "paw-cleansing-solution",
         slug: "paw-cleansing-solution",
         name: "Paw Cleansing Solution",
@@ -759,31 +484,6 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
       "Dermatologically tested for frequent daily use"
     ],
     products: [
-      {
-        id: "pet-body-wipes",
-        slug: "pet-body-wipes",
-        name: "Pet Body Wipes",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-hygiene-odour-care",
-        subCategoryName: "Pet Hygiene & Odour Care",
-        shortDescription: "Ultra-thick textured wipes moistened with aloe and chamomile for full-body coat refreshes, mud cleanups, and everyday dander removal.",
-        detailedDescription: "Heavy-duty textured wipes designed to capture mud, loose fur, dander, and allergens from head to tail. Saturated with an ultra-mild, tear-free cleansing lotion that refreshes the coat without leaving soapy residue.",
-        formulationPossibilities: [
-          "Textured 100% Bamboo fiber wipes with Aloe & Vitamin E",
-          "Deodorizing body wipes with Zinc Ricinoleate & Green Tea",
-          "Gentle fragrance-free wipes for sensitive pet skin"
-        ],
-        texturesAndFormats: ["Heavyweight embossed non-woven wipes (60-80 GSM)"],
-        keyActives: ["Aloe Vera Leaf Extract", "Chamomile Extract", "Tocopheryl Acetate", "Decyl Glucoside", "Glycerin"],
-        packagingOptions: ["50 / 80 / 100 count soft pack with rigid flip-top lid", "Travel pack 20 count"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-hygiene.jpg",
-        gallery: ["/images/products/pet-care/pet-hygiene.jpg"],
-        seoTitle: "Private Label Pet Body Wipes Manufacturer | Contract Packaging | RAWMIN",
-        seoDescription: "Contract manufacturing of private label pet body wipes. Biodegradable plant-fiber cleansing wipes for dogs and cats in India."
-      },
       {
         id: "pet-cleaning-wipes",
         slug: "pet-cleaning-wipes",
@@ -833,31 +533,6 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         gallery: ["/images/products/pet-care/pet-hygiene.jpg"],
         seoTitle: "Pet Odour Neutralizing Spray Manufacturer | Private Label | RAWMIN",
         seoDescription: "Contract manufacturing of molecular pet odor neutralizing sprays. Eliminates wet dog odors and pet bed smells."
-      },
-      {
-        id: "hygiene-spray",
-        slug: "hygiene-spray",
-        name: "Hygiene Spray",
-        categorySlug: "pet-care",
-        categoryName: "Pet Care",
-        subCategorySlug: "pet-hygiene-odour-care",
-        subCategoryName: "Pet Hygiene & Odour Care",
-        shortDescription: "Broad-spectrum antibacterial coat and surface mist with benzalkonium chloride / thymol blend for sanitary maintenance.",
-        detailedDescription: "A gentle yet powerful antimicrobial spray formulated to disinfect grooming tools, crates, dog beds, and pet coats after outdoor exposure. Kills 99.9% of common bacteria without harsh bleach or alcohol.",
-        formulationPossibilities: [
-          "Alcohol-free Benzalkonium Chloride antimicrobial mist",
-          "Botanical thymol and tea tree sanitizing spray",
-          "Hypochlorous acid (HOCl) veterinary grade physiological spray"
-        ],
-        texturesAndFormats: ["Crystal clear antiseptic mist", "Fine aerosol-free pump spray"],
-        keyActives: ["Benzalkonium Chloride (0.13%)", "Thymol (plant derived)", "Purified Water", "Glycerin"],
-        packagingOptions: ["250ml / 500ml Trigger spray bottle", "Refill pouches"],
-        moq: "1,000 units",
-        leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-hygiene.jpg",
-        gallery: ["/images/products/pet-care/pet-hygiene.jpg"],
-        seoTitle: "Pet Hygiene & Sanitizing Spray Manufacturer | Contract Formulator | RAWMIN",
-        seoDescription: "Private label pet hygiene spray manufacturing. Antibacterial, alcohol-free sanitize mists for pets and grooming environments."
       }
     ]
   }
