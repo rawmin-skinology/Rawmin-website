@@ -178,7 +178,7 @@ export default function PetCareInteractiveView() {
                 <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-[380px] overflow-hidden bg-[#F5F2EB] group">
                   <Image
                     src={category.image}
-                    alt={category.name}
+                    alt={`${category.name} — RAWMIN Skinology private label pet care formulations`}
                     fill
                     unoptimized
                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -281,6 +281,17 @@ export default function PetCareInteractiveView() {
                             className="bg-white rounded-2xl p-5 sm:p-6 border border-[#B2E8EB] shadow-2xs hover:shadow-md hover:border-[#2CB6C4] transition-all duration-200 flex flex-col justify-between space-y-4"
                           >
                             <div className="space-y-3">
+                              <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-[#F5F2EB] border border-[#B2E8EB]/60">
+                                <Image
+                                  src={product.image}
+                                  alt={`${product.name} — ${category.name} private label cosmetic formulation`}
+                                  fill
+                                  unoptimized
+                                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                  className="object-cover object-center"
+                                />
+                              </div>
+
                               <div className="flex items-start justify-between gap-2">
                                 <h4 className="text-lg font-bold text-[#144246] tracking-tight leading-snug">
                                   {product.name}

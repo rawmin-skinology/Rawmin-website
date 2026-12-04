@@ -40,7 +40,7 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
     tagline: "pH-balanced, tear-free & dermatologically safe cleansing formulations",
     shortDescription: "Custom formulated pet shampoo bases engineered with veterinary-grade pH (6.5–7.5), biodegradable amino acid surfactants, and targeted therapeutic actives.",
     detailedDescription: "Canine and feline skin is significantly thinner than human skin and has a neutral-to-alkaline pH (6.5 to 7.5). RAWMIN Skinology formulates ultra-gentle, tear-free pet shampoos using plant-derived glucosides and amino acid surfactant systems. Our contract manufacturing capabilities span daily maintenance washes to specialized clinical anti-itch and antifungal suspensions.",
-    image: "/images/products/pet-care/pet-shampoos.jpg",
+    image: "/images/products/pet-care/Pet Shampoo.png",
     highlights: [
       "Physiological pet pH 6.5–7.5 formulation balance",
       "Sulfate-free, paraben-free & 100% biodegradable surfactants",
@@ -69,8 +69,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["250ml / 500ml HDPE bottle with disc-top cap", "1 Litre professional salon pump bottle", "5 Litre salon refill can"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-shampoos.jpg",
-        gallery: ["/images/products/pet-care/pet-shampoos.jpg"],
+        image: "/images/products/pet-care/shampoo.png",
+        gallery: ["/images/products/pet-care/shampoo.png"],
         seoTitle: "Private Label Regular Pet Cleansing Shampoo | Contract Manufacturer | RAWMIN",
         seoDescription: "Contract manufacturing of private label everyday pet shampoos. Gentle sulfate-free coconut surfactant formula for dogs and cats."
       },
@@ -94,8 +94,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["300ml / 500ml Soft-touch cylinder bottle", "Boston round pump dispenser"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-shampoos.jpg",
-        gallery: ["/images/products/pet-care/pet-shampoos.jpg"],
+        image: "/images/products/pet-care/Moisturising Shampoo with Coconut and Lime.png",
+        gallery: ["/images/products/pet-care/Moisturising Shampoo with Coconut and Lime.png"],
         seoTitle: "Moisturizing Pet Shampoo Manufacturer | Private Label Pet Care | RAWMIN",
         seoDescription: "Private label moisturizing pet shampoo contract manufacturing. Premium argan oil and ceramide hydration for dry canine and feline coats."
       },
@@ -119,8 +119,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["200ml / 350ml Amber PET bottle with flip-top", "Pharmaceutical style dosing bottle"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-shampoos.jpg",
-        gallery: ["/images/products/pet-care/pet-shampoos.jpg"],
+        image: "/images/products/pet-care/anti dandruff shampoo.png",
+        gallery: ["/images/products/pet-care/anti dandruff shampoo.png"],
         seoTitle: "Pet Anti-Dandruff Shampoo Contract Manufacturing | RAWMIN Skinology",
         seoDescription: "Contract manufacturing of private label anti-dandruff and anti-scaling pet shampoos. pH-balanced active formulations for healthy pet skin."
       },
@@ -144,8 +144,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["200ml / 350ml Clinical dispensing bottle", "Tamper-evident pharmaceutical PET bottle"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-shampoos.jpg",
-        gallery: ["/images/products/pet-care/pet-shampoos.jpg"],
+        image: "/images/products/pet-care/Pet Shampoo.png",
+        gallery: ["/images/products/pet-care/Pet Shampoo.png"],
         seoTitle: "Medicated Anti-Itch Pet Shampoo Manufacturer | Private Label | RAWMIN",
         seoDescription: "Contract manufacturing of soothing anti-itch and specialty pet shampoos in India under GMP-aligned quality systems."
       }
@@ -158,7 +158,7 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
     tagline: "Nourishing, cuticle-smoothing & detangling conditioning formulations",
     shortDescription: "Deeply moisturizing rinse-out and leave-in conditioners crafted to replenish natural oils, seal hair cuticles, and leave coats tangle-free and silky.",
     detailedDescription: "Grooming and shampooing can temporarily open fur cuticles and cause matting. RAWMIN Skinology formulates ultra-smooth pet conditioning creams and leave-in emulsions with plant-derived conditioning agents, botanical butters, and hydrolyzed keratin substitutes that impart electrostatic control, radiant gloss, and weightless hydration.",
-    image: "/images/products/pet-care/pet-conditioners.jpg",
+    image: "/images/products/pet-care/conditioner.png",
     highlights: [
       "Quat-free and pet-safe conditioning lipid matrix",
       "Immediate brush-slip for effortless mat de-tangling",
@@ -186,8 +186,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["250ml / 500ml Wide squeeze tube with flip cap", "Pump dispenser bottle", "1 Litre salon jar"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-conditioners.jpg",
-        gallery: ["/images/products/pet-care/pet-conditioners.jpg"],
+        image: "/images/products/pet-care/conditioner.png",
+        gallery: ["/images/products/pet-care/conditioner.png"],
         seoTitle: "Moisturizing Pet Conditioner Manufacturer | Private Label Pet Care | RAWMIN",
         seoDescription: "Private label moisturizing pet conditioner contract manufacturing. Professional salon grade coat hydration formulations."
       },
@@ -211,8 +211,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["150ml / 250ml Fine mist trigger spray bottle", "Continuous spray bottle"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-conditioners.jpg",
-        gallery: ["/images/products/pet-care/pet-conditioners.jpg"],
+        image: "/images/products/pet-care/conditioner.png",
+        gallery: ["/images/products/pet-care/conditioner.png"],
         seoTitle: "Leave-In Pet Conditioner Spray Manufacturer | Private Label | RAWMIN",
         seoDescription: "Contract manufacturing of private label leave-in pet conditioner mists. Lightweight non-greasy formulas for daily grooming."
       }
@@ -225,7 +225,7 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
     tagline: "Dermaceutical serums, anti-itch topicals & barrier repair salves",
     shortDescription: "Targeted botanical serums, calming sprays, and lick-safe dermal salves formulated to resolve chronic dryness, itching, hot spots, and coat dullness.",
     detailedDescription: "Skin and coat health directly reflects animal vitality. RAWMIN Skinology formulates clean dermaceutical solutions for pet brands, including omega-rich lipid dropper serums, non-stinging anti-itch mists, and lick-safe paw & nose salves built with food-grade botanical waxes and clinical active botanicals.",
-    image: "/images/products/pet-care/pet-skin-coat-care.jpg",
+    image: "/images/products/categories/pet-care.jpg",
     highlights: [
       "100% Lick-safe food grade ingredients for salves & balms",
       "Steroid-free botanical anti-inflammatory active complexes",
@@ -253,8 +253,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["50g / 100g Aluminum screw tin", "15g / 30g Twist-up stick applicator", "Biodegradable paperboard tube"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-skin-coat-care.jpg",
-        gallery: ["/images/products/pet-care/pet-skin-coat-care.jpg"],
+        image: "/images/products/pet-care/Paw Care.png",
+        gallery: ["/images/products/pet-care/Paw Care.png"],
         seoTitle: "Lick-Safe Pet Paw & Nose Balm Manufacturer | RAWMIN Skinology",
         seoDescription: "Private label pet paw and nose balm manufacturing. 100% lick-safe food-grade botanical balms for cracked dog paws and noses."
       },
@@ -278,8 +278,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["50ml / 100ml Glass or PET dropper bottle", "Fine mist oil spray bottle"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-skin-coat-care.jpg",
-        gallery: ["/images/products/pet-care/pet-skin-coat-care.jpg"],
+        image: "/images/products/categories/pet-care.jpg",
+        gallery: ["/images/products/categories/pet-care.jpg"],
         seoTitle: "Private Label Pet Coat Serum Manufacturer | Shine Drops | RAWMIN",
         seoDescription: "Contract manufacturing of private label pet coat serums. Omega-rich botanical shine drops for canine and feline fur."
       },
@@ -303,8 +303,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["120ml / 240ml Spray bottle with fine-mist pump", "360-degree continuous spray bottle"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-skin-coat-care.jpg",
-        gallery: ["/images/products/pet-care/pet-skin-coat-care.jpg"],
+        image: "/images/products/categories/pet-care.jpg",
+        gallery: ["/images/products/categories/pet-care.jpg"],
         seoTitle: "Pet Anti-Itch Spray Contract Manufacturing | Hot Spot Relief | RAWMIN",
         seoDescription: "Private label pet anti-itch spray contract manufacturing. Immediate cooling relief for itchy skin, allergies, and hot spots."
       }
@@ -317,7 +317,7 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
     tagline: "Professional salon styling mists, waterless foams & hygiene flushes",
     shortDescription: "High-performance styling sprays, brush glides, rinse-free waterless shampoos, and gentle ophthalmic and aural cleansers engineered for professional groomers and home pet care.",
     detailedDescription: "Professional pet groomers require formulations that work quickly, safely, and without unnecessary animal stress. RAWMIN Skinology manufactures waterless foam cleansers, knot-releasing detangling sprays, non-stinging ear canal flushes, and isotonic eye cleansing washes that comply with the highest veterinary hygiene protocols.",
-    image: "/images/products/pet-care/pet-grooming.jpg",
+    image: "/images/products/pet-care/Pet Grooming.png",
     highlights: [
       "No-rinse waterless formulations for low-stress grooming",
       "Isotonic pH 7.2 eye-safe non-stinging cleansing flushes",
@@ -345,8 +345,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["150ml / 200ml Instant foamer pump bottle", "Powder puff squeeze bottle"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-grooming.jpg",
-        gallery: ["/images/products/pet-care/pet-grooming.jpg"],
+        image: "/images/products/pet-care/Pet Grooming.png",
+        gallery: ["/images/products/pet-care/Pet Grooming.png"],
         seoTitle: "Waterless Pet Shampoo & Dry Foam Manufacturer | RAWMIN Skinology",
         seoDescription: "Private label waterless pet shampoo manufacturing. Self-foaming no-rinse micellar mousse for dogs and cats."
       },
@@ -370,8 +370,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["100ml / 125ml Squeeze bottle with flexible applicator tip"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-grooming.jpg",
-        gallery: ["/images/products/pet-care/pet-grooming.jpg"],
+        image: "/images/products/pet-care/Pet Grooming.png",
+        gallery: ["/images/products/pet-care/Pet Grooming.png"],
         seoTitle: "Pet Ear Cleaning Solution Manufacturer | Ear Flush | RAWMIN",
         seoDescription: "Contract manufacturing of private label pet ear cleansers. Non-stinging wax-dissolving aural flushes for veterinary and grooming brands."
       },
@@ -395,8 +395,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["60ml / 100ml Dropper bottle with sterile dropper tip"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-grooming.jpg",
-        gallery: ["/images/products/pet-care/pet-grooming.jpg"],
+        image: "/images/products/pet-care/Pet Grooming.png",
+        gallery: ["/images/products/pet-care/Pet Grooming.png"],
         seoTitle: "Pet Eye Cleaning Solution Manufacturer | Tear Stain Flush | RAWMIN",
         seoDescription: "Contract manufacturing of sterile, isotonic pet eye cleaning solutions. Gentle tear stain remover for dogs and cats."
       }
@@ -409,7 +409,7 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
     tagline: "Protective weather waxes, regenerative balms & sanitizing paw washes",
     shortDescription: "Specialized barrier repair salves, fast-absorbing pad lotions, cracked pad creams, and no-rinse paw cleansing foams for active outdoor pets.",
     detailedDescription: "Paw pads endure intense friction, hot asphalt, icy salt, and rough terrain. RAWMIN Skinology formulates durable wax shields, rich regenerative creams, and antimicrobial paw foams that soften tough calluses, heal deep cracks, and cleanse dirty paws without water.",
-    image: "/images/products/pet-care/pet-paw-care.jpg",
+    image: "/images/products/pet-care/Paw Care.png",
     highlights: [
       "100% Lick-safe natural waxes & plant butters",
       "All-weather thermal protection against hot pavement & winter ice",
@@ -437,8 +437,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["60g / 100g Matte aluminum tin", "30g Twist-up stick", "Wide opening tin"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-paw-care.jpg",
-        gallery: ["/images/products/pet-care/pet-paw-care.jpg"],
+        image: "/images/products/pet-care/Paw Care.png",
+        gallery: ["/images/products/pet-care/Paw Care.png"],
         seoTitle: "Private Label Pet Paw Balm Manufacturer | Protective Wax | RAWMIN",
         seoDescription: "Contract manufacturing of private label pet paw balms. 100% lick-safe all-weather paw protection for dogs."
       },
@@ -462,8 +462,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["150ml Foam bottle with detachable silicone brush cap", "200ml Trigger bottle"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-paw-care.jpg",
-        gallery: ["/images/products/pet-care/pet-paw-care.jpg"],
+        image: "/images/products/pet-care/Paw Care.png",
+        gallery: ["/images/products/pet-care/Paw Care.png"],
         seoTitle: "No-Rinse Pet Paw Cleansing Solution Manufacturer | RAWMIN Skinology",
         seoDescription: "Contract manufacturing of no-rinse pet paw cleansing foam with silicone scrubber brush. Post-walk paw sanitization."
       }
@@ -476,7 +476,7 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
     tagline: "Eco-friendly wipes, enzymatic odor destroyers & sanitizing mists",
     shortDescription: "Pre-moistened biodegradable body and spot-cleaning wipes, molecular odor-trapping room and coat mists, and antimicrobial hygiene sprays.",
     detailedDescription: "Modern pet parenting requires quick, hygienic, and convenient maintenance products. RAWMIN Skinology formulates ultra-soft plant-fiber wipes saturated with skin-soothing botanicals, as well as enzymatic odor-destroying sprays that chemically decompose volatile fatty acids from pets and pet bedding.",
-    image: "/images/products/pet-care/pet-hygiene.jpg",
+    image: "/images/products/categories/pet-care.jpg",
     highlights: [
       "100% Biodegradable bamboo & viscose plant-fiber wipes",
       "Alcohol-free, bleach-free & lick-safe formulations",
@@ -504,8 +504,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["60 count cannister with pop-up lid", "50 count resealable pouch"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-hygiene.jpg",
-        gallery: ["/images/products/pet-care/pet-hygiene.jpg"],
+        image: "/images/products/categories/pet-care.jpg",
+        gallery: ["/images/products/categories/pet-care.jpg"],
         seoTitle: "Private Label Pet Cleaning & Spot Wipes Manufacturer | RAWMIN",
         seoDescription: "Contract manufacturing of specialized pet cleaning wipes for facial folds, paws, and sanitary areas."
       },
@@ -529,8 +529,8 @@ export const PET_CARE_SUBCATEGORIES: PetCareSubCategory[] = [
         packagingOptions: ["300ml / 500ml Heavy-duty trigger spray bottle", "1 Gallon bulk refill jug"],
         moq: "1,000 units",
         leadTime: "3-4 weeks",
-        image: "/images/products/pet-care/pet-hygiene.jpg",
-        gallery: ["/images/products/pet-care/pet-hygiene.jpg"],
+        image: "/images/products/categories/pet-care.jpg",
+        gallery: ["/images/products/categories/pet-care.jpg"],
         seoTitle: "Pet Odour Neutralizing Spray Manufacturer | Private Label | RAWMIN",
         seoDescription: "Contract manufacturing of molecular pet odor neutralizing sprays. Eliminates wet dog odors and pet bed smells."
       }

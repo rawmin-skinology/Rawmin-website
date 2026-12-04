@@ -170,10 +170,10 @@ export default function PetCareCategoryPage() {
 
             {/* Right Hero Image Showcase */}
             <div className="lg:col-span-5">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#B2E8EB] aspect-[4/3] bg-[#F5F2EB] group">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#B2E8EB] aspect-[2/1] bg-[#F5F2EB] group">
                 <Image
-                  src="/images/products/categories/pet-care.jpg"
-                  alt="RAWMIN Skinology luxury pet care cosmetic formulation manufacturing"
+                  src="/images/products/pet-care/hero section image for pet care.png"
+                  alt="RAWMIN Skinology private label pet care formulation range including bathing shampoos, coat grooming, paw balm, and skincare bottles"
                   fill
                   priority
                   unoptimized
@@ -181,7 +181,7 @@ export default function PetCareCategoryPage() {
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#144246]/40 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 shadow-sm flex items-center justify-between text-xs text-[#144246]">
+                <div className="absolute bottom-3 left-3 right-3 bg-white/90 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-white/60 shadow-sm flex items-center justify-between text-xs text-[#144246]">
                   <span className="font-semibold">B2B Pet Care Formulations</span>
                   <span className="font-mono text-[#136B75]">
                     {PET_CARE_SUBCATEGORIES.reduce((total, cat) => total + cat.products.length, 0)} Tested Bases
